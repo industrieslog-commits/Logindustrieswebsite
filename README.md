@@ -79,3 +79,4 @@ cd web && npm run build
 ```
 
 Without Supabase values, `/health` works and database-backed routes intentionally return `503`; they do not return fake catalog or order data. Apply the SQL migration to a real Supabase project to enable persistence.
+
