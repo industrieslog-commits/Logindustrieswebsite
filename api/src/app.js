@@ -384,6 +384,18 @@ app.get("/api/categories", requireDatabase, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+// Groups products by category, in the order set under Admin -> Categories, newest first inside each group.
+function orderByCategory(rows, categories) {
+  const rank = new Map((categories || []).map((category) => [category.slug, Number(category.sort_order) || 0]));
+  return rows
+    .map((row, index) => ({ row, index }))
+    .sort((a, b) => (rank.get(a.row.category_slug) ?? 1e9) - (rank.get(b.row.category_slug) ?? 1e9)
+      || String(a.row.category_slug).localeCompare(String(b.row.category_slug))
+      || a.index - b.index)
+    .map(({ row }) => row);
+}
+app.locals.orderByCategory = orderByCategory;
+
 app.get("/api/products", requireDatabase, async (req, res, next) => {
   const page = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
   const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 12, 1), 100);
@@ -392,9 +404,23 @@ app.get("/api/products", requireDatabase, async (req, res, next) => {
     if (req.query.category) query = query.eq("category_slug", String(req.query.category));
     const search = buildSearchFilter(req.query.q);
     if (search) query = query.or(search);
-    const { data, error, count } = await query.order("created_at", { ascending: false }).range((page - 1) * limit, page * limit - 1);
+    const sort = String(req.query.sort || "");
+    // Unpriced ("price on request") products sort last either way.
+    if (sort === "price_asc" || sort === "price_desc") {
+      query = query.order("price", { ascending: sort === "price_asc", nullsFirst: false });
+      const { data, error, count } = await query.order("created_at", { ascending: false }).range((page - 1) * limit, page * limit - 1);
+      if (error) return next(error);
+      return res.json({ items: data.map(toProduct), count, page, limit });
+    }
+    // Default order: by category, then newest. The catalogue is small, so it is ordered here and then paged.
+    const [{ data, error, count }, { data: categories, error: categoryError }] = await Promise.all([
+      query.order("created_at", { ascending: false }).range(0, 999),
+      serviceClient.from("categories").select("slug, sort_order"),
+    ]);
     if (error) return next(error);
-    res.json({ items: data.map(toProduct), count, page, limit });
+    if (categoryError) return next(categoryError);
+    const ordered = orderByCategory(data, categories).slice((page - 1) * limit, page * limit);
+    res.json({ items: ordered.map(toProduct), count, page, limit });
   } catch (error) { next(error); }
 });
 

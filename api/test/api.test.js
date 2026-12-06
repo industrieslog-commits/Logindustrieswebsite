@@ -159,6 +159,17 @@ test("add-on photo, description and YouTube link are validated", () => {
   assert.deepEqual(validateProductExtras({ addon_name: "", addon_price: null, addon_image: null }).value, { addon_name: null, addon_price: null, addon_image: null, addon_description: null });
 });
 
+test("products are grouped by category in the admin-set order, newest first inside a group", () => {
+  const categories = [
+    { slug: "door", sort_order: 4 }, { slug: "water", sort_order: 1 }, { slug: "lock", sort_order: 2 }, { slug: "sanitizer", sort_order: 3 },
+  ];
+  const rows = [
+    { id: 1, category_slug: "door" }, { id: 2, category_slug: "sanitizer" }, { id: 3, category_slug: "water" },
+    { id: 4, category_slug: "lock" }, { id: 5, category_slug: "water" }, { id: 6, category_slug: "unknown" },
+  ];
+  assert.deepEqual(app.locals.orderByCategory(rows, categories).map((row) => row.id), [3, 5, 4, 2, 1, 6]);
+});
+
 test("unknown API paths return a JSON 404", async () => {
   const response = await fetch(`${baseUrl}/api/not-a-route`);
   const body = await response.json();
