@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -8,94 +8,127 @@ import { ProductPhoto } from "@/components/product-photo";
 import type { Product } from "@/lib/mock-data";
 
 export function FeaturedProductCarousel({ products }: { products: Product[] }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const slides = products.filter((product) => product.image || product.images?.length).slice(0, 8);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const featuredProducts = products.filter((product) => product.image || product.images?.length);
-  const activeProduct = featuredProducts[activeIndex];
+
+  const goTo = useCallback((index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const next = (index + slides.length) % slides.length;
+    track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+  }, [slides.length]);
 
   useEffect(() => {
-    if (paused || featuredProducts.length < 2) return;
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => {
-        const offset = 1 + Math.floor(Math.random() * (featuredProducts.length - 1));
-        return (current + offset) % featuredProducts.length;
-      });
-    }, 5000);
-
+    if (paused || slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => goTo(active + 1), 4500);
     return () => window.clearInterval(timer);
-  }, [featuredProducts.length, paused]);
+  }, [active, goTo, paused, slides.length]);
 
-  function move(direction: -1 | 1) {
-    setActiveIndex((current) => (current + direction + featuredProducts.length) % featuredProducts.length);
+  function handleScroll() {
+    const track = trackRef.current;
+    if (!track || !track.clientWidth) return;
+    setActive(Math.round(track.scrollLeft / track.clientWidth));
   }
 
-  if (!activeProduct) {
-    return <div aria-label="Product image unavailable" role="img" className="min-h-[300px] rounded-2xl bg-blue-100 sm:min-h-[420px]" />;
+  if (slides.length === 0) {
+    return <div aria-label="Product images unavailable" role="img" className="h-[220px] rounded-xl bg-blue-100 sm:h-[320px]" />;
   }
-
-  const image = activeProduct.images?.[0] || activeProduct.image;
 
   return (
     <div
-      className="group relative block min-h-[300px] overflow-hidden rounded-2xl border border-white bg-white shadow-[0_20px_60px_-32px_rgba(16,43,67,0.45)] sm:min-h-[420px]"
+      className="group/slider relative overflow-hidden rounded-lg shadow-sm"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured products"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
       }}
     >
-      <Link href={`/product/${activeProduct.slug}`} aria-label={`View ${activeProduct.name}`} className="absolute inset-0">
-        <div key={`background-${image}`} className="absolute inset-0 animate-[hero-image-in_700ms_ease-out]">
-          <ProductPhoto
-            src={image}
-            alt=""
-            width={1200}
-            height={900}
-            className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl"
-          />
-        </div>
-        <div className="absolute inset-0 bg-slate-950/15" />
-        <div key={`product-${image}`} className="absolute inset-0 animate-[hero-image-in_700ms_ease-out]">
-          <ProductPhoto
-            src={image}
-            alt={activeProduct.name}
-            width={1200}
-            height={900}
-            className="absolute inset-0 h-full w-full object-contain p-5 transition-transform duration-500 group-hover:scale-[1.03] sm:p-8"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#102b43]/80 via-transparent via-40% to-transparent" />
-        <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-7 sm:left-7 sm:right-7">
-          <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100">{activeProduct.category}</p>
-            <p className="mt-1 truncate text-base font-bold text-white sm:text-lg">{activeProduct.name}</p>
-            <span className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#102b43]/75 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition group-hover:bg-[#102b43] sm:text-sm">
-              Explore product <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
-            </span>
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        className="category-carousel-track flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+      >
+        {slides.map((product, index) => {
+          const image = product.images?.[0] || product.image;
+          const discount = product.originalPrice != null && product.price != null && product.originalPrice > product.price
+            ? Math.round((1 - product.price / product.originalPrice) * 100)
+            : 0;
+          return (
+            <Link
+              key={product.id}
+              href={`/product/${product.slug}`}
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${slides.length}: ${product.name}`}
+              className="relative block h-[210px] w-full shrink-0 snap-center overflow-hidden bg-slate-100 sm:h-[300px] lg:h-[360px]"
+            >
+              <ProductPhoto
+                src={image}
+                alt=""
+                width={800}
+                height={600}
+                className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-3xl"
+              />
+              <div className="absolute inset-0 bg-white/40" />
+              <ProductPhoto
+                src={image}
+                alt={product.name}
+                width={1000}
+                height={800}
+                className="absolute inset-0 h-full w-full object-contain p-3 sm:p-6"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-slate-900/70 to-transparent px-4 pb-6 pt-10 text-white sm:px-8 sm:pb-7">
+                <p className="min-w-0 truncate text-sm font-semibold sm:text-lg">{product.name}</p>
+                {product.price != null && (
+                  <p className="flex shrink-0 items-center gap-2 text-sm font-bold sm:text-lg">
+                    {discount > 0 && <span className="rounded bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold sm:text-xs">{discount}% off</span>}
+                    ₹{product.price.toLocaleString("en-IN")}
+                  </p>
+                )}
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      {slides.length > 1 && (
+        <>
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() => goTo(active - 1)}
+            className="absolute left-0 top-1/2 z-10 hidden h-20 w-9 -translate-y-1/2 place-items-center rounded-r-md bg-white/90 text-[#102b43] shadow-md transition hover:bg-white sm:grid"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            onClick={() => goTo(active + 1)}
+            className="absolute right-0 top-1/2 z-10 hidden h-20 w-9 -translate-y-1/2 place-items-center rounded-l-md bg-white/90 text-[#102b43] shadow-md transition hover:bg-white sm:grid"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+          <div className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
+            {slides.map((product, index) => (
+              <button
+                key={product.id}
+                type="button"
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={index === active}
+                onClick={() => goTo(index)}
+                className={`h-1.5 rounded-full transition-all ${index === active ? "w-5 bg-white" : "w-1.5 bg-white/50"}`}
+              />
+            ))}
           </div>
-        </div>
-      </Link>
-      {featuredProducts.length > 1 && (
-        <div className="absolute right-4 top-4 z-10 flex items-center gap-2 sm:right-5 sm:top-5">
-          <button
-            type="button"
-            aria-label="Previous featured product"
-            onClick={() => move(-1)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/90 text-[#102b43] shadow-sm backdrop-blur transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next featured product"
-            onClick={() => move(1)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/90 text-[#102b43] shadow-sm backdrop-blur transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+        </>
       )}
     </div>
   );

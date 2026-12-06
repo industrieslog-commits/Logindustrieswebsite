@@ -21,34 +21,19 @@ export default async function HomePage() {
 
   return (
     <main className="bg-white text-slate-950">
-      <section className="border-b border-blue-100 bg-gradient-to-br from-white via-blue-50 to-sky-100/70">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-14">
-          <div className="order-1 lg:order-1">
-            <p className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-800 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" /> LOG Industries · Smart hardware
-            </p>
-            <h1 className="mt-5 max-w-xl text-4xl font-extrabold leading-[1.08] text-[#101c2c] sm:text-5xl">
-              Practical products for <span className="text-blue-800">safer, smarter spaces.</span>
-            </h1>
-            <p className="mt-5 max-w-lg text-base leading-7 text-slate-600">
-              Explore automatic water controllers, sanitizer dispensers, smart locks, and door closers from LOG Industries.
-            </p>
-            <Link
-              href="/products"
-              className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-[#102b43] px-6 text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-            >
-              Shop all products <ArrowRight className="h-4 w-4" />
-            </Link>
-            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-xs font-medium text-slate-600">
-              <span className="inline-flex items-center gap-2"><Boxes className="h-4 w-4 text-cyan-800" /> {categories.length} specialist collections</span>
-              <span className="inline-flex items-center gap-2"><PackageSearch className="h-4 w-4 text-cyan-800" /> {products.length} products listed</span>
-            </div>
-          </div>
-
-          <div className="order-2 lg:order-2">
-            <FeaturedProductCarousel products={products} />
-          </div>
+      <section className="border-b border-blue-100 bg-blue-50/60">
+        <div className="mx-auto max-w-7xl px-3 py-3 sm:px-8 sm:py-5">
+          <FeaturedProductCarousel products={products} />
         </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pt-10 text-center sm:px-8">
+        <h1 className="text-2xl font-extrabold leading-tight text-[#101c2c] sm:text-4xl">
+          Practical products for <span className="text-blue-800">safer, smarter spaces.</span>
+        </h1>
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
+          Explore automatic water controllers, sanitizer dispensers, smart locks, and door closers from LOG Industries.
+        </p>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
