@@ -80,7 +80,7 @@ export async function getCatalogProducts(query: CatalogQuery = {}): Promise<Prod
   const fallback = { items: fallbackItems.slice(fallbackStart, fallbackStart + limit), count: fallbackItems.length, page, limit };
 
   try {
-    const response = await fetch(`${apiBaseUrl}/api/products?${params}`, { next: { revalidate: 60 } });
+    const response = await fetch(`${apiBaseUrl}/api/products?${params}`, { next: { revalidate: 60, tags: ["catalog"] } });
     if (!response.ok) return process.env.NODE_ENV !== "production" ? fallback : { items: [], count: 0, page, limit };
     const result = (await response.json()) as Partial<ProductPage>;
     if (!Array.isArray(result.items)) return process.env.NODE_ENV !== "production" ? fallback : { items: [], count: 0, page, limit };
@@ -99,7 +99,7 @@ export async function getCatalogProducts(query: CatalogQuery = {}): Promise<Prod
 export async function getCatalogProduct(slug: string): Promise<Product | null> {
   const apiBaseUrl = getApiBaseUrl();
   try {
-    const response = await fetch(`${apiBaseUrl}/api/products/${encodeURIComponent(slug)}`, { next: { revalidate: 60 } });
+    const response = await fetch(`${apiBaseUrl}/api/products/${encodeURIComponent(slug)}`, { next: { revalidate: 60, tags: ["catalog"] } });
     if (response.status === 404) return null;
     if (!response.ok) return process.env.NODE_ENV !== "production" ? products.find((product) => product.slug === slug) ?? null : null;
     const result = (await response.json()) as Partial<ProductResponse>;
@@ -115,7 +115,7 @@ export type Category = { slug: string; name: string; image: string };
 export async function getCategories(): Promise<Category[]> {
   const fallback = categories.map(({ slug, name, image }) => ({ slug, name, image }));
   try {
-    const response = await fetch(`${getApiBaseUrl()}/api/categories`, { next: { revalidate: 60 } });
+    const response = await fetch(`${getApiBaseUrl()}/api/categories`, { next: { revalidate: 60, tags: ["catalog"] } });
     if (!response.ok) return fallback;
     const result = (await response.json()) as { items?: { slug?: unknown; name?: unknown; image?: unknown }[] };
     const items = (result.items ?? [])

@@ -29,5 +29,10 @@ export async function adminRequest<T>(path: string, token: string, init?: Reques
   });
   const result = response.status === 204 ? null : await response.json();
   if (!response.ok) throw new Error(result?.error || `Admin API failed (${response.status}).`);
+  // A saved product or category must show on the storefront at once, not after the cache expires.
+  const method = (init?.method ?? "GET").toUpperCase();
+  if (method !== "GET" && /^\/api\/admin\/(products|categories)/.test(path)) {
+    await fetch("/api/revalidate", { method: "POST", headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
+  }
   return result as T;
 }
