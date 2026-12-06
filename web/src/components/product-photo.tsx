@@ -9,9 +9,10 @@ type ProductPhotoProps = {
   width: number;
   height: number;
   className?: string;
+  onLoad?: (event: React.SyntheticEvent<HTMLImageElement>) => void;
 };
 
-export function ProductPhoto({ src, alt, width, height, className = "" }: ProductPhotoProps) {
+export function ProductPhoto({ src, alt, width, height, className = "", onLoad }: ProductPhotoProps) {
   // Remember which source failed, so a new src gets a fresh attempt without an effect.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const failed = failedSrc === src;
@@ -25,6 +26,7 @@ export function ProductPhoto({ src, alt, width, height, className = "" }: Produc
       width={width}
       height={height}
       unoptimized
+      onLoad={onLoad}
       onError={() => setFailedSrc(src ?? null)}
       className={className}
     />

@@ -13,7 +13,9 @@ export type Product = {
   faqs?: { question: string; answer: string }[];
   stock?: number | null;
   availability?: "available" | "coming_soon" | "sold_out";
-  addon?: { name: string; price: number } | null;
+  addon?: { name: string; price: number; image?: string; description?: string } | null;
+  videoUrl?: string;
+  videoId?: string | null;
   active?: boolean;
 };
 

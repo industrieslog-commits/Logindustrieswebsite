@@ -9,6 +9,7 @@ import { ProductDescription } from "@/components/product-description";
 import { ProductFaqs } from "@/components/product-faqs";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductReviews } from "@/components/product-reviews";
+import { ProductVideo } from "@/components/product-video";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { StockBadge } from "@/components/stock-badge";
 import { StickyBuyBar } from "@/components/sticky-buy-bar";
@@ -101,6 +102,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
       </div>
+
+      {product.videoId && <ProductVideo videoId={product.videoId} name={product.name} />}
 
       <ProductReviews slug={product.slug} productName={product.name} />
 

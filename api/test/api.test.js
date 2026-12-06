@@ -143,6 +143,22 @@ test("stock status and add-on are validated", () => {
   assert.ok(validateProductExtras({ addon_name: "Electric lock", addon_price: -1 }).error);
 });
 
+test("add-on photo, description and YouTube link are validated", () => {
+  const { validateProductExtras, parseYoutubeId } = app.locals;
+  assert.equal(parseYoutubeId("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5"), "dQw4w9WgXcQ");
+  assert.equal(parseYoutubeId("https://youtu.be/dQw4w9WgXcQ?si=x"), "dQw4w9WgXcQ");
+  assert.equal(parseYoutubeId("https://www.youtube.com/shorts/dQw4w9WgXcQ"), "dQw4w9WgXcQ");
+  assert.equal(parseYoutubeId("https://evil.example/watch?v=dQw4w9WgXcQ"), null);
+  assert.equal(parseYoutubeId("javascript:alert(1)"), null);
+  assert.deepEqual(validateProductExtras({ video_url: "https://youtu.be/dQw4w9WgXcQ" }).value, { video_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
+  assert.deepEqual(validateProductExtras({ video_url: " " }).value, { video_url: null });
+  assert.match(validateProductExtras({ video_url: "https://vimeo.com/1" }).error, /YouTube/);
+  assert.deepEqual(validateProductExtras({ addon_name: "Cover", addon_price: 299, addon_description: " Soft case " }).value, { addon_name: "Cover", addon_price: 299, addon_description: "Soft case" });
+  assert.match(validateProductExtras({ addon_name: "Cover", addon_price: 299, addon_image: "https://example.com/a.jpg" }).error, /add-on photo/);
+  assert.match(validateProductExtras({ addon_name: "Cover", addon_price: 299, addon_description: "x".repeat(1001) }).error, /description/);
+  assert.deepEqual(validateProductExtras({ addon_name: "", addon_price: null, addon_image: null }).value, { addon_name: null, addon_price: null, addon_image: null, addon_description: null });
+});
+
 test("unknown API paths return a JSON 404", async () => {
   const response = await fetch(`${baseUrl}/api/not-a-route`);
   const body = await response.json();

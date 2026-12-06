@@ -6,8 +6,14 @@ type ProductResponse = { item: Product };
 export type CatalogQuery = { category?: string; q?: string; page?: number; limit?: number };
 
 function normalizeAddon(value: unknown): Product["addon"] {
-  const addon = value as { name?: unknown; price?: unknown } | null | undefined;
-  return typeof addon?.name === "string" && typeof addon.price === "number" ? { name: addon.name, price: addon.price } : null;
+  const addon = value as { name?: unknown; price?: unknown; image?: unknown; description?: unknown } | null | undefined;
+  if (typeof addon?.name !== "string" || typeof addon.price !== "number") return null;
+  return {
+    name: addon.name,
+    price: addon.price,
+    image: typeof addon.image === "string" ? addon.image : "",
+    description: typeof addon.description === "string" ? addon.description : "",
+  };
 }
 
 function normalizeProduct(value: unknown): Product | null {
@@ -54,6 +60,8 @@ function normalizeProduct(value: unknown): Product | null {
     stock: typeof row.stock === "number" ? row.stock : null,
     availability: row.availability === "coming_soon" || row.availability === "sold_out" ? row.availability : "available",
     addon: normalizeAddon(row.addon),
+    videoUrl: typeof row.videoUrl === "string" ? row.videoUrl : "",
+    videoId: typeof row.videoId === "string" && /^[A-Za-z0-9_-]{11}$/.test(row.videoId) ? row.videoId : null,
     active: typeof row.active === "boolean" ? row.active : true,
   };
 }

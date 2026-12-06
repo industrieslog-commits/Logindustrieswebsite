@@ -90,6 +90,24 @@ app.locals.validateProductReview = validateProductReview;
 
 const maxTaglineLength = 200;
 const maxFaqs = 20;
+const maxAddonDescriptionLength = 1000;
+
+// Accepts watch, youtu.be, shorts, embed and live links, and returns the 11-character video id.
+function parseYoutubeId(value) {
+  let url;
+  try { url = new URL(String(value).trim()); } catch { return null; }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const host = url.hostname.replace(/^www\.|^m\./, "");
+  let id = null;
+  if (host === "youtu.be") id = url.pathname.split("/")[1];
+  else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+    const [, kind, second] = url.pathname.split("/");
+    if (kind === "watch") id = url.searchParams.get("v");
+    else if (["shorts", "embed", "live", "v"].includes(kind)) id = second;
+  }
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+app.locals.parseYoutubeId = parseYoutubeId;
 
 // Checks the optional tagline and FAQs, returning trimmed values for the fields that were sent.
 function validateProductExtras(input) {
@@ -113,7 +131,7 @@ function validateProductExtras(input) {
       value.faqs.push({ question, answer });
     }
   }
-  const { availability, addon_name: addonName, addon_price: addonPrice } = input || {};
+  const { availability, addon_name: addonName, addon_price: addonPrice, addon_image: addonImage, addon_description: addonDescription, video_url: videoUrl } = input || {};
   if (availability !== undefined) {
     if (!["available", "coming_soon", "sold_out"].includes(availability)) return { error: "availability must be available, coming_soon, or sold_out." };
     value.availability = availability;
@@ -121,9 +139,31 @@ function validateProductExtras(input) {
   if (addonName !== undefined || addonPrice !== undefined) {
     const name = typeof addonName === "string" ? addonName.trim() : "";
     const hasPrice = typeof addonPrice === "number" && Number.isFinite(addonPrice) && addonPrice >= 0;
-    if (!name && (addonPrice === null || addonPrice === undefined)) Object.assign(value, { addon_name: null, addon_price: null });
-    else if (!name || name.length > 100 || !hasPrice) return { error: "An add-on needs both a name (up to 100 characters) and an extra price." };
-    else Object.assign(value, { addon_name: name, addon_price: addonPrice });
+    if (!name && (addonPrice === null || addonPrice === undefined)) {
+      Object.assign(value, { addon_name: null, addon_price: null });
+      if (addonImage !== undefined || addonDescription !== undefined) Object.assign(value, { addon_image: null, addon_description: null });
+    } else if (!name || name.length > 100 || !hasPrice) return { error: "An add-on needs both a name (up to 100 characters) and an extra price." };
+    else {
+      Object.assign(value, { addon_name: name, addon_price: addonPrice });
+      if (addonImage !== undefined) {
+        if (addonImage !== null && addonImage !== "" && !isProductStorageImage(addonImage)) return { error: "The add-on photo must be an uploaded product image." };
+        value.addon_image = addonImage || null;
+      }
+      if (addonDescription !== undefined) {
+        if (addonDescription !== null && (typeof addonDescription !== "string" || addonDescription.trim().length > maxAddonDescriptionLength)) {
+          return { error: `The add-on description must be ${maxAddonDescriptionLength} characters or fewer.` };
+        }
+        value.addon_description = addonDescription?.trim() || null;
+      }
+    }
+  }
+  if (videoUrl !== undefined) {
+    if (videoUrl === null || (typeof videoUrl === "string" && !videoUrl.trim())) value.video_url = null;
+    else {
+      const id = typeof videoUrl === "string" ? parseYoutubeId(videoUrl) : null;
+      if (!id) return { error: "Enter a valid YouTube link, for example https://www.youtube.com/watch?v=..." };
+      value.video_url = `https://www.youtube.com/watch?v=${id}`;
+    }
   }
   return { value };
 }
@@ -170,7 +210,14 @@ function toProduct(row) {
     faqs: Array.isArray(row.faqs) ? row.faqs : [],
     stock: row.stock,
     availability: row.availability || "available",
-    addon: row.addon_name && row.addon_price != null ? { name: row.addon_name, price: Number(row.addon_price) } : null,
+    addon: row.addon_name && row.addon_price != null ? {
+      name: row.addon_name,
+      price: Number(row.addon_price),
+      image: isProductStorageImage(row.addon_image) ? row.addon_image : "",
+      description: row.addon_description || "",
+    } : null,
+    videoUrl: row.video_url || "",
+    videoId: row.video_url ? parseYoutubeId(row.video_url) : null,
     active: row.is_active,
   };
 }
@@ -658,7 +705,7 @@ app.post("/api/admin/products", requireDatabase, admin, async (req, res, next) =
 });
 
 app.patch("/api/admin/products/:id", requireDatabase, admin, async (req, res, next) => {
-  const fields = ["slug", "name", "category_slug", "price", "original_price", "image_url", "images", "description", "stock", "is_active", "tagline", "faqs", "availability", "addon_name", "addon_price"];
+  const fields = ["slug", "name", "category_slug", "price", "original_price", "image_url", "images", "description", "stock", "is_active", "tagline", "faqs", "availability", "addon_name", "addon_price", "addon_image", "addon_description", "video_url"];
   const patch = Object.fromEntries(Object.entries(req.body || {}).filter(([key]) => fields.includes(key)));
   if (!Object.keys(patch).length) return res.status(400).json({ error: "No editable product fields provided." });
   if (patch.slug !== undefined && (typeof patch.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(patch.slug))) return res.status(400).json({ error: "slug must contain lowercase letters, numbers, and hyphens." });
@@ -936,6 +983,12 @@ app.use((error, req, res, next) => {
       && /\b(availability|addon_name|addon_price)\b/i.test(errorDetails)) {
     return res.status(503).json({
       error: "Stock status and add-ons are not set up. Run migration 202612040002_product_availability_addon.sql in Supabase.",
+    });
+  }
+  if ((error.code === "42703" || error.code === "PGRST204")
+      && /\b(video_url|addon_image|addon_description)\b/i.test(errorDetails)) {
+    return res.status(503).json({
+      error: "Product videos and add-on photos are not set up. Run migration 202612060001_product_video_addon_details.sql in Supabase.",
     });
   }
   if ((error.code === "42703" || error.code === "PGRST204")
