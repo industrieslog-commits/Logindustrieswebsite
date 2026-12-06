@@ -7,7 +7,11 @@ Until they are done, the features listed under "Needs this" will not work.
 ## 0. Run these migrations first  (≈ 2 minutes)
 **Needs this:** product reviews, tagline, FAQs, Coming soon / Sold out, add-ons, product videos and add-on photos.
 
-In Supabase → **SQL Editor**, run each file once, in this order:
+**Quickest way:** open `api/supabase/run-all-pending.sql`, copy everything, paste it into Supabase → **SQL Editor**
+and click **Run** once. It contains all the files below (plus the store-operations one from step 1), in the right order.
+Without it, saving "Coming soon" / "Sold out", videos and add-ons from the admin panel is refused by the database.
+
+Or run each file once, in this order:
 
 1. `api/supabase/migrations/202611210001_product_reviews.sql`
 2. `api/supabase/migrations/202612040001_product_tagline_faqs.sql`

@@ -68,18 +68,25 @@ function ProductEditorForm({
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
+
+  // Shows the message beside the Save button as well, because the page-level banner is far above a long list.
+  function reportError(message: string) {
+    setFormError(message);
+    onError(message);
+  }
 
   async function uploadFiles(event: React.ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(event.currentTarget.files ?? []);
     event.currentTarget.value = "";
     if (!selected.length) return;
     if (images.length + selected.length > maxProductImages) {
-      onError(`A product can have up to ${maxProductImages} photos.`);
+      reportError(`A product can have up to ${maxProductImages} photos.`);
       return;
     }
     const invalid = selected.find((file) => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024);
     if (invalid) {
-      onError(`${invalid.name}: choose a JPG, PNG, or WebP image no larger than 2 MB.`);
+      reportError(`${invalid.name}: choose a JPG, PNG, or WebP image no larger than 2 MB.`);
       return;
     }
     setUploading(true);
@@ -90,9 +97,9 @@ function ProductEditorForm({
         const result = await adminRequest<UploadedImages>("/api/admin/uploads", token, { method: "POST", body });
         setImages((current) => [...current, ...result.items.map((item) => item.url)]);
       }
-      onError("");
+      reportError("");
     } catch (reason) {
-      onError(reason instanceof Error ? reason.message : "Could not upload product photos.");
+      reportError(reason instanceof Error ? reason.message : "Could not upload product photos.");
     } finally {
       setUploading(false);
     }
@@ -103,7 +110,7 @@ function ProductEditorForm({
     event.currentTarget.value = "";
     if (!file) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
-      onError(`${file.name}: choose a JPG, PNG, or WebP image no larger than 2 MB.`);
+      reportError(`${file.name}: choose a JPG, PNG, or WebP image no larger than 2 MB.`);
       return;
     }
     setUploadingAddon(true);
@@ -113,9 +120,9 @@ function ProductEditorForm({
       const result = await adminRequest<UploadedImages>("/api/admin/uploads", token, { method: "POST", body });
       if (addonImage && isStorageImage(addonImage)) setPendingImageDeletes((current) => [...current, addonImage]);
       setAddonImage(result.items[0].url);
-      onError("");
+      reportError("");
     } catch (reason) {
-      onError(reason instanceof Error ? reason.message : "Could not upload the add-on photo.");
+      reportError(reason instanceof Error ? reason.message : "Could not upload the add-on photo.");
     } finally {
       setUploadingAddon(false);
     }
@@ -157,6 +164,7 @@ function ProductEditorForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaving(true);
+    setFormError("");
     const form = new FormData(event.currentTarget);
     const priceValue = String(form.get("price") || "").trim();
     const originalPriceValue = String(form.get("original_price") || "").trim();
@@ -210,10 +218,10 @@ function ProductEditorForm({
           cleanupFailed = true;
         }
       }
-      onError(cleanupFailed ? "Product saved, but one or more removed photos could not be deleted from storage." : "");
+      reportError(cleanupFailed ? "Product saved, but one or more removed photos could not be deleted from storage." : "");
       await onSaved();
     } catch (reason) {
-      onError(reason instanceof Error ? reason.message : "Could not save product.");
+      reportError(reason instanceof Error ? reason.message : "Could not save product.");
     } finally {
       setSaving(false);
     }
@@ -352,6 +360,7 @@ function ProductEditorForm({
         <input name="is_active" type="checkbox" defaultChecked={product?.active !== false} className="h-4 w-4 accent-cyan-800" />
         Active on storefront
       </label>
+      {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800 sm:col-span-2">{formError}</p>}
       <div className="flex flex-wrap gap-2 sm:col-span-2">
         <button disabled={saving || uploading || uploadingAddon} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">
           <Save className="h-4 w-4" />{saving ? "Saving..." : product ? "Save changes" : "Create product"}
