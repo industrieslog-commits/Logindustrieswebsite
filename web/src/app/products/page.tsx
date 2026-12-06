@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ProductSearch } from "@/components/product-search";
+import { ChevronRight } from "lucide-react";
+
 import { ProductCard } from "@/components/product-card";
 import { getCatalogProducts, getCategories } from "@/lib/store-api";
 import { publicRoutes } from "@/lib/seo";
@@ -21,84 +22,107 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   };
 }
 
+const sortOptions = [
+  { value: "relevance", label: "Relevance" },
+  { value: "price_asc", label: "Price -- Low to High" },
+  { value: "price_desc", label: "Price -- High to Low" },
+] as const;
+
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; page?: string; q?: string }>;
+  searchParams: Promise<{ category?: string; page?: string; q?: string; sort?: string }>;
 }) {
-  const { category: categorySlug, page: pageParam, q: rawQuery } = await searchParams;
+  const { category: categorySlug, page: pageParam, q: rawQuery, sort: rawSort } = await searchParams;
   const searchTerm = (rawQuery ?? "").trim().slice(0, 100);
+  const sort = sortOptions.find((option) => option.value === rawSort)?.value ?? "relevance";
   const categories = await getCategories();
   const selectedCategory = categories.find((category) => category.slug === categorySlug);
 
   if (categorySlug && !selectedCategory) notFound();
 
   const page = Math.max(1, Number.parseInt(pageParam || "1", 10) || 1);
-  const result = await getCatalogProducts({ category: selectedCategory?.slug, q: searchTerm || undefined, page, limit: 12 });
+  const result = await getCatalogProducts({ category: selectedCategory?.slug, q: searchTerm || undefined, page, limit: 12, sort });
   const pageCount = Math.ceil(result.count / result.limit);
-  const categoryQuery = `${selectedCategory ? `category=${encodeURIComponent(selectedCategory.slug)}&` : ""}${searchTerm ? `q=${encodeURIComponent(searchTerm)}&` : ""}`;
-  const searchSuffix = searchTerm ? `&q=${encodeURIComponent(searchTerm)}` : "";
+  const firstShown = result.count === 0 ? 0 : (page - 1) * result.limit + 1;
+  const lastShown = (page - 1) * result.limit + result.items.length;
+
+  // Every link keeps the category, search word and sort the customer already chose.
+  const hrefWith = (changes: { category?: string | null; sort?: string; page?: number }) => {
+    const params = new URLSearchParams();
+    const category = changes.category === undefined ? selectedCategory?.slug : changes.category;
+    const nextSort = changes.sort ?? sort;
+    if (category) params.set("category", category);
+    if (searchTerm) params.set("q", searchTerm);
+    if (nextSort !== "relevance") params.set("sort", nextSort);
+    if (changes.page && changes.page > 1) params.set("page", String(changes.page));
+    const query = params.toString();
+    return query ? `/products?${query}` : "/products";
+  };
+  const chip = (active: boolean) => `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${active ? "border-[#102b43] bg-[#102b43] text-white" : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"}`;
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-800">LOG Industries · Catalog</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#102b43] sm:text-4xl">{searchTerm ? `Results for “${searchTerm}”` : selectedCategory?.name ?? "All products"}</h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">Explore dependable products designed to make everyday spaces safer and smarter.</p>
-        </div>
-        <div className="flex items-center gap-3 rounded-full border border-blue-100 bg-blue-50/70 px-4 py-2 text-sm text-blue-900">
-          <span className="h-2 w-2 rounded-full bg-cyan-500" />
-          <span className="font-semibold">{result.count} products available</span>
+    <main className="min-h-screen bg-white pb-10">
+      <div className="mx-auto max-w-7xl px-0 sm:px-4 lg:px-6">
+        <nav aria-label="Breadcrumb" className="px-4 py-3 text-xs text-slate-500 sm:px-0">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li><Link href="/" className="hover:text-blue-800">Home</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
+            <li><Link href="/products" className={selectedCategory ? "hover:text-blue-800" : "font-medium text-slate-700"}>Products</Link></li>
+            {selectedCategory && <><li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li><li className="font-medium text-slate-700">{selectedCategory.name}</li></>}
+          </ol>
+        </nav>
+
+        <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-3">
+          <aside aria-label="Filters" className="hidden bg-white border border-slate-200 lg:sticky lg:top-24 lg:block lg:rounded-2xl">
+            <h2 className="border-b border-slate-200 px-4 py-3 text-lg font-semibold text-slate-900">Filters</h2>
+            <div className="px-4 py-4">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">Categories</h3>
+              <ul className="mt-3 space-y-1">
+                <li><Link href={hrefWith({ category: null })} aria-current={!selectedCategory ? "page" : undefined} className={`block rounded px-2 py-2 text-sm ${!selectedCategory ? "bg-blue-50 font-semibold text-blue-900" : "text-slate-700 hover:bg-slate-50"}`}>All products</Link></li>
+                {categories.map((category) => (
+                  <li key={category.slug}><Link href={hrefWith({ category: category.slug })} aria-current={selectedCategory?.slug === category.slug ? "page" : undefined} className={`block rounded px-2 py-2 text-sm ${selectedCategory?.slug === category.slug ? "bg-blue-50 font-semibold text-blue-900" : "text-slate-700 hover:bg-slate-50"}`}>{category.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+
+          <section aria-label="Product results" className="min-w-0 border-slate-200 bg-white sm:rounded-2xl sm:border">
+            <div className="border-b border-slate-200 px-4 pb-0 pt-4 sm:px-5">
+              <h1 className="text-lg font-semibold text-slate-900">{searchTerm ? `Results for “${searchTerm}”` : selectedCategory?.name ?? "All products"}</h1>
+              <p className="mt-0.5 text-xs text-slate-500">{result.count === 0 ? "No products" : `Showing ${firstShown} – ${lastShown} of ${result.count} products`}</p>
+              <div className="mt-3 flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <span className="shrink-0 pr-2 text-sm font-semibold text-slate-900">Sort By</span>
+                {sortOptions.map((option) => (
+                  <Link key={option.value} href={hrefWith({ sort: option.value })} aria-current={sort === option.value ? "true" : undefined} className={`shrink-0 border-b-2 px-3 py-2.5 text-sm transition ${sort === option.value ? "border-blue-700 font-semibold text-blue-700" : "border-transparent text-slate-700 hover:text-blue-700"}`}>{option.label}</Link>
+                ))}
+              </div>
+            </div>
+
+            <nav aria-label="Product categories" className="flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+              <Link href={hrefWith({ category: null })} aria-current={!selectedCategory ? "page" : undefined} className={chip(!selectedCategory)}>All</Link>
+              {categories.map((category) => <Link key={category.slug} href={hrefWith({ category: category.slug })} aria-current={selectedCategory?.slug === category.slug ? "page" : undefined} className={chip(selectedCategory?.slug === category.slug)}>{category.name}</Link>)}
+            </nav>
+
+            {result.items.length === 0 ? (
+              <div className="px-4 py-16 text-center"><p className="font-semibold text-slate-800">{searchTerm ? `No products found for “${searchTerm}”` : "No products yet."}</p>{searchTerm && <><p className="mt-1 text-sm text-slate-500">Check the spelling or try a shorter word.</p><Link href="/products" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white hover:bg-blue-900">View all products</Link></>}</div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 sm:gap-4 sm:p-4 xl:grid-cols-4">
+                {result.items.map((product) => <ProductCard key={product.id} product={product} />)}
+              </div>
+            )}
+
+            {pageCount > 1 && (
+              <nav aria-label="Catalog pages" className="flex flex-wrap items-center justify-center gap-2 border-t border-slate-200 px-4 py-5">
+                <span className="mr-2 text-sm text-slate-500">Page {page} of {pageCount}</span>
+                {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
+                  <Link key={pageNumber} href={hrefWith({ page: pageNumber })} aria-current={pageNumber === page ? "page" : undefined} className={`grid h-9 min-w-9 place-items-center rounded-full px-3 text-sm font-semibold ${pageNumber === page ? "bg-blue-700 text-white" : "text-slate-700 hover:bg-slate-100"}`}>{pageNumber}</Link>
+                ))}
+              </nav>
+            )}
+          </section>
         </div>
       </div>
-
-      <div className="mb-6 max-w-2xl"><ProductSearch /></div>
-
-      <nav aria-label="Product categories" className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-3 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-        <Link
-          href={searchTerm ? `/products?q=${encodeURIComponent(searchTerm)}` : "/products"}
-          aria-current={!selectedCategory ? "page" : undefined}
-          className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${!selectedCategory ? "border-[#102b43] bg-[#102b43] text-white shadow-sm" : "border-blue-100 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50"}`}
-        >
-          All products
-        </Link>
-        {categories.map((category) => (
-          <Link
-            key={category.name}
-            href={`/products?category=${category.slug}${searchSuffix}`}
-            aria-current={selectedCategory?.slug === category.slug ? "page" : undefined}
-            className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${selectedCategory?.slug === category.slug ? "border-[#102b43] bg-[#102b43] text-white shadow-sm" : "border-blue-100 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50"}`}
-          >
-            {category.name}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="mb-6 flex items-center justify-between">
-        <p className="text-sm text-slate-500">Showing {result.items.length} of {result.count} products</p>
-        {searchTerm && <Link href="/products" className="text-sm font-semibold text-blue-900 transition hover:text-blue-700">Clear search</Link>}
-      </div>
-
-      {result.items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 px-4 py-14 text-center"><p className="font-semibold text-slate-800">{searchTerm ? `No products found for “${searchTerm}”` : "No products yet."}</p>{searchTerm && <><p className="mt-1 text-sm text-slate-500">Check the spelling or try a shorter word.</p><Link href="/products" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white hover:bg-blue-900">View all products</Link></>}</div>
-      ) : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {result.items.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>}
-      {pageCount > 1 && <nav aria-label="Catalog pages" className="mt-10 flex flex-wrap justify-center gap-2">
-        {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
-          <Link
-            key={pageNumber}
-            href={`/products?${categoryQuery}page=${pageNumber}`}
-            aria-current={pageNumber === page ? "page" : undefined}
-            className={`grid h-10 min-w-10 place-items-center rounded-lg border px-3 text-sm font-semibold ${pageNumber === page ? "border-[#102b43] bg-[#102b43] text-white" : "border-blue-100 text-slate-700 hover:border-blue-400 hover:bg-blue-50"}`}
-          >
-            {pageNumber}
-          </Link>
-        ))}
-      </nav>}
     </main>
   );
 }

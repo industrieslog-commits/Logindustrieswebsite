@@ -40,7 +40,7 @@ export function AddToCartButton({ product, compact = false }: { product: Product
       onClick={add}
       disabled={soldOut}
       aria-label={soldOut ? `${product.name}: ${unavailable}` : `Add ${product.name} to cart`}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold transition duration-200 active:scale-[0.98] ${compact ? "min-h-10 shrink-0" : "min-h-12 w-full text-base"} ${soldOut ? "border-slate-200 bg-slate-100 text-slate-500" : limitHit ? "border-amber-600 bg-amber-600 text-white" : added ? "border-emerald-700 bg-emerald-700 text-white" : "border-[#102b43] bg-[#102b43] text-white hover:border-blue-900 hover:bg-blue-900"}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold transition duration-200 active:scale-[0.98] ${compact ? "min-h-10 w-full" : "min-h-12 w-full text-base"} ${soldOut ? "border-slate-200 bg-slate-100 text-slate-500" : limitHit ? "border-amber-600 bg-amber-600 text-white" : added ? "border-emerald-700 bg-emerald-700 text-white" : "border-[#102b43] bg-[#102b43] text-white hover:border-blue-900 hover:bg-blue-900"}`}
     >
       {added && !soldOut ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
       <span aria-live="polite">{unavailable ? unavailable : limitHit ? "Max in stock" : added ? "Added" : compact ? "Add" : "Add to cart"}</span>

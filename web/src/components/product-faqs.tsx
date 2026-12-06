@@ -2,9 +2,8 @@ import { ChevronDown } from "lucide-react";
 
 export function ProductFaqs({ faqs }: { faqs: { question: string; answer: string }[] }) {
   return (
-    <section className="mt-6 border-t border-slate-200 pt-6">
-      <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900">FAQs</h2>
-      <div className="mt-3 divide-y divide-slate-200">
+    <div>
+      <div className="divide-y divide-slate-200">
         {faqs.map((faq, index) => (
           <details key={index} className="group py-3">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-slate-800 [&::-webkit-details-marker]:hidden">
@@ -15,6 +14,6 @@ export function ProductFaqs({ faqs }: { faqs: { question: string; answer: string
           </details>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

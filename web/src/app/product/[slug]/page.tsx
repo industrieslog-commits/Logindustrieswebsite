@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ShieldCheck, Truck } from "lucide-react";
+import { ChevronRight, Headphones, PhoneCall, RotateCcw, Tag, Truck } from "lucide-react";
 
 import { ProductCard } from "@/components/product-card";
 import { AddonOptions, AddonProvider, ProductPrice } from "@/components/addon-choice";
@@ -10,11 +10,14 @@ import { ProductFaqs } from "@/components/product-faqs";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductReviews } from "@/components/product-reviews";
 import { ProductVideo } from "@/components/product-video";
-import { AddToCartButton } from "@/components/add-to-cart-button";
-import { StockBadge } from "@/components/stock-badge";
+import { PurchaseActions } from "@/components/purchase-actions";
+import { ShortDescription } from "@/components/short-description";
+import { DeliveryCheck } from "@/components/delivery-check";
+import { ProductRating } from "@/components/product-rating";
+import { ProductSection } from "@/components/product-section";
 import { StickyBuyBar } from "@/components/sticky-buy-bar";
 import { unavailableLabel } from "@/lib/availability";
-import { plainDescription } from "@/lib/description";
+import { parseDescription, plainDescription } from "@/lib/description";
 import { canonicalMetadata } from "@/lib/seo";
 import { getCatalogProduct, getCatalogProducts } from "@/lib/store-api";
 
@@ -57,69 +60,93 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     ...(product.price != null ? { offers: { "@type": "Offer", priceCurrency: "INR", price: product.price, availability: product.availability === "coming_soon" ? "https://schema.org/PreOrder" : unavailableLabel(product) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock", url: `https://www.logindustries.com/product/${product.slug}` } } : {}),
   };
 
+  const photos = product.images?.length ? product.images : (product.image ? [product.image] : []);
+  const discount = product.originalPrice != null && product.price != null && product.originalPrice > product.price
+    ? Math.round((1 - product.price / product.originalPrice) * 100)
+    : 0;
+  const unavailable = unavailableLabel(product);
+  const shortDescription = parseDescription(product.description ?? "").find((block) => block.type === "text");
+
   return (
     <AddonProvider key={product.slug}>
-    <main className="mx-auto max-w-7xl px-4 py-10 pb-28 sm:px-6 lg:px-8 lg:py-14 lg:pb-14">
-      <Link href={`/products?category=${categorySlug}`} className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-blue-900 transition hover:bg-blue-50">
-        <ArrowLeft className="h-4 w-4" /> Back to collection
-      </Link>
+    <main className="bg-white pb-24 lg:pb-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="py-4 text-xs text-slate-500">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li><Link href="/" className="hover:text-blue-800">Home</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
+            <li><Link href="/products" className="hover:text-blue-800">Products</Link></li>
+            {categorySlug && <><li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li><li><Link href={`/products?category=${categorySlug}`} className="hover:text-blue-800">{product.category}</Link></li></>}
+            <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
+            <li aria-current="page" className="max-w-[16rem] truncate font-medium text-slate-700">{product.name}</li>
+          </ol>
+        </nav>
 
-      <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-        <ProductGallery images={product.images?.length ? product.images : (product.image ? [product.image] : [])} name={product.name} />
-
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <span className="rounded-full bg-blue-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-800">
-            {product.category}
-          </span>
-          <h1 className="mt-5 text-3xl font-black tracking-tight text-[#102b43] sm:text-4xl">{product.name}</h1>
-          {product.tagline && <p className="mt-2 text-sm leading-6 text-slate-500">{product.tagline}</p>}
-
-          <div className="mt-6 flex items-end gap-3">
-            <ProductPrice product={product} />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <ProductGallery
+              images={photos}
+              name={product.name}
+              badge={discount > 0 && !unavailable ? <span className="rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white shadow-sm">{discount}% OFF</span> : undefined}
+            />
           </div>
 
-          <StockBadge product={product} className="mt-4" />
+          <div className="min-w-0">
+            <Link href={`/products?category=${categorySlug}`} className="text-xs font-bold uppercase tracking-[0.14em] text-blue-800 hover:underline">{product.category}</Link>
+            <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">{product.name}</h1>
+            {product.tagline && <p className="mt-2 text-sm leading-6 text-slate-500">{product.tagline}</p>}
 
-          <AddonOptions product={product} />
-
-          {product.description?.trim() && <ProductDescription description={product.description} />}
-          {!!product.faqs?.length && <ProductFaqs faqs={product.faqs} />}
-
-          <div className="mt-8 max-w-md rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
-            <AddToCartButton product={product} />
-            {product.price == null && <p className="mt-3 text-xs leading-5 text-slate-600">Add it to your cart to request the current price. Checkout is available once the price is confirmed.</p>}
-          </div>
-
-          <div className="mt-8 space-y-4 border-t border-blue-100 pt-6">
-            <div className="flex items-center gap-3 text-sm text-slate-700">
-              <Truck className="h-4 w-4 text-blue-700" />
-              Contact us for delivery details
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <ProductRating slug={product.slug} />
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-slate-300" />
+              {unavailable
+                ? <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700"><span className="h-1.5 w-1.5 rounded-full bg-rose-500" />{unavailable}</span>
+                : <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />In Stock{product.stock != null && <span className="font-medium text-slate-600"> · {product.stock} available</span>}</span>}
             </div>
-            <div className="flex items-center gap-3 text-sm text-slate-700">
-              <ShieldCheck className="h-4 w-4 text-blue-700" />
-              Contact LOG Industries for product support
+
+            {discount > 0 && !unavailable && <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-semibold text-amber-900"><Tag className="h-3.5 w-3.5" />Special Offer: {discount}% OFF</p>}
+
+            <div className="mt-4"><ProductPrice product={product} /></div>
+
+            {shortDescription && shortDescription.type === "text" && <ShortDescription text={shortDescription.text} />}
+
+            <AddonOptions product={product} />
+
+            <div className="mt-6"><PurchaseActions product={product} /></div>
+            {product.price == null && <p className="mt-3 rounded-lg bg-blue-50 p-3 text-xs leading-5 text-slate-600">Add it to your cart to request the current price. Checkout is available once the price is confirmed.</p>}
+
+            <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+              <li className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-3 text-sm font-medium text-slate-800"><Truck className="h-4 w-4 shrink-0 text-blue-800" />Home Delivery</li>
+              <li><Link href="/refund-policy" className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-3 text-sm font-medium text-slate-800 transition hover:border-blue-300"><RotateCcw className="h-4 w-4 shrink-0 text-blue-800" />Refund Policy</Link></li>
+              <li><a href="tel:+919910252510" className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-3 text-sm font-medium text-slate-800 transition hover:border-blue-300"><Headphones className="h-4 w-4 shrink-0 text-blue-800" />Product Support</a></li>
+            </ul>
+
+            <div className="mt-4 flex gap-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3.5">
+              <PhoneCall className="mt-0.5 h-4 w-4 shrink-0 text-blue-800" />
+              <div className="text-xs leading-5 text-slate-600">
+                <p className="text-sm font-semibold text-slate-900">We confirm every order by phone</p>
+                Our team calls to confirm delivery and payment. No online payment is taken at checkout. <Link href="/shipping-policy" className="font-semibold text-blue-800 hover:underline">Read Policy</Link>
+              </div>
             </div>
+
+            <div className="mt-6 rounded-xl border border-slate-200 px-4 py-4"><DeliveryCheck /></div>
           </div>
         </div>
+
+        {product.description?.trim() && <ProductSection title="Product Description"><div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><ProductDescription description={product.description} /></div></ProductSection>}
+        {!!product.faqs?.length && <ProductSection title="Questions & Answers"><div className="rounded-2xl border border-slate-200 bg-white px-5 py-2 sm:px-6"><ProductFaqs faqs={product.faqs} /></div></ProductSection>}
+        {product.videoId && <ProductSection title="Product Video"><ProductVideo videoId={product.videoId} name={product.name} /></ProductSection>}
+
+        <ProductReviews slug={product.slug} productName={product.name} />
+
+        {relatedProducts.length > 0 && (
+          <ProductSection title="You May Also Like">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {relatedProducts.map((item) => <ProductCard key={item.id} product={item} />)}
+            </div>
+          </ProductSection>
+        )}
       </div>
-
-      {product.videoId && <ProductVideo videoId={product.videoId} name={product.name} />}
-
-      <ProductReviews slug={product.slug} productName={product.name} />
-
-      {relatedProducts.length > 0 && <div className="mt-16 border-t border-blue-100 pt-12 sm:mt-20 sm:pt-16">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">You may also like</p><h2 className="mt-2 text-3xl font-black text-[#102b43]">Related products</h2></div>
-          <Link href="/products" className="text-sm font-semibold text-blue-900 transition hover:text-blue-700">
-            View catalog
-          </Link>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {relatedProducts.map((item) => (
-            <ProductCard key={item.id} product={item} />
-          ))}
-        </div>
-      </div>}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <StickyBuyBar product={product} />
     </main>

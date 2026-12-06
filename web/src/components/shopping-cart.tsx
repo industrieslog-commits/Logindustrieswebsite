@@ -125,21 +125,19 @@ export function ShoppingCartPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
-      <div className="mb-8 border-b border-slate-200 pb-7">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Your shopping cart</p>
-        <h1 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">Cart <span className="text-slate-400">({totalCount})</span></h1>
-      </div>
+    <main className="min-h-screen bg-slate-100">
+    <div className="mx-auto max-w-7xl px-0 py-4 sm:px-6 sm:py-6">
+      <h1 className="mb-3 px-4 text-lg font-semibold text-slate-900 sm:px-0">My Cart <span className="font-normal text-slate-500">({totalCount})</span></h1>
 
       {!lines.length ? (
-        <section className="rounded-2xl border border-blue-100 bg-gradient-to-br from-white to-blue-50/70 px-6 py-16 text-center">
+        <section className="bg-white px-6 py-16 text-center shadow-[0_1px_2px_rgba(15,23,42,0.12)] sm:rounded-md">
           <h2 className="text-lg font-semibold text-slate-900">Your cart is empty</h2>
           <p className="mt-2 text-sm text-slate-600">Add a product from the catalog to start an order.</p>
           <Link href="/products" className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-[#102b43] px-6 text-sm font-semibold text-white transition hover:bg-blue-900">Browse products</Link>
         </section>
       ) : (
-        <div className="grid items-start gap-8 lg:grid-cols-[1.4fr_0.8fr]">
-          <section aria-label="Cart items" className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-4 sm:px-6">
+        <div className="grid items-start gap-3 lg:grid-cols-[1.5fr_0.8fr]">
+          <section aria-label="Cart items" className="divide-y divide-slate-200 bg-white px-4 shadow-[0_1px_2px_rgba(15,23,42,0.12)] sm:rounded-md sm:px-6">
             {cartProducts.map(({ line, product }) => product ? (
               <article key={`${line.productId}-${Boolean(line.withAddon)}`} className="flex gap-4 py-5 sm:gap-6">
                 <Link href={`/product/${product.slug}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-white to-blue-50 sm:h-28 sm:w-28">
@@ -168,9 +166,9 @@ export function ShoppingCartPage() {
             ))}
           </section>
 
-          <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
-            <h2 className="text-lg font-bold text-slate-950">Order summary</h2>
-            <div className="mt-5 flex justify-between border-b border-slate-200 pb-4 text-sm text-slate-600"><span>Items subtotal</span><span className="font-semibold text-slate-900">₹{subtotal.toLocaleString("en-IN")}</span></div>
+          <aside className="bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.12)] sm:rounded-md sm:p-6 lg:sticky lg:top-24">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">Price details</h2>
+            <div className="mt-5 flex justify-between border-b border-slate-200 pb-4 text-sm text-slate-600"><span>Price ({totalCount} item{totalCount === 1 ? "" : "s"})</span><span className="font-semibold text-slate-900">₹{subtotal.toLocaleString("en-IN")}</span></div>
             {quoteItems.length > 0 && (
               <div className="mt-4 rounded-lg border border-blue-100 bg-blue-50 p-3">
                 <p className="text-xs leading-5 text-slate-700">Price is needed for {quoteItems.length} item{quoteItems.length === 1 ? "" : "s"} before checkout.</p>
@@ -182,7 +180,7 @@ export function ShoppingCartPage() {
             <div className="mt-4 flex justify-between text-sm text-slate-600"><span>Home delivery</span>{deliveryFee > 0 ? <span className="font-semibold text-slate-900">₹{deliveryFee.toLocaleString("en-IN")}</span> : <span className="font-semibold text-emerald-700">Free</span>}</div>
             {deliveryFee > 0 && storeConfig.freeDeliveryAbove > 0 && <p className="mt-1 text-xs text-emerald-700">Add ₹{(storeConfig.freeDeliveryAbove - subtotal).toLocaleString("en-IN")} more for free delivery.</p>}
             <p className="mt-2 text-xs leading-5 text-slate-500">Our team will call you to confirm delivery and payment. No online payment is taken.</p>
-            <div className="mt-5 border-t border-slate-200 pt-4 text-sm font-bold text-slate-950">Order total <span className="float-right">₹{(subtotal + deliveryFee).toLocaleString("en-IN")}</span></div>
+            <div className="mt-5 border-t border-dashed border-slate-300 pt-4 text-base font-bold text-slate-950">Total amount <span className="float-right">₹{(subtotal + deliveryFee).toLocaleString("en-IN")}</span></div>
 
             <form onSubmit={submitOrder} className="mt-6 space-y-4 border-t border-slate-200 pt-5">
               <h3 className="text-sm font-bold text-slate-900">Home delivery details</h3>
@@ -206,6 +204,7 @@ export function ShoppingCartPage() {
         <Link href="/products" className="text-sm font-semibold text-slate-700 underline underline-offset-4 hover:text-blue-900">Continue shopping</Link>
         {lines.length > 0 && <button type="button" onClick={clearCart} className="text-sm text-slate-500 underline underline-offset-4 hover:text-red-700">Clear cart</button>}
       </div>
+    </div>
     </main>
   );
 }

@@ -42,16 +42,16 @@ export function writeCart(lines: CartLine[]) {
   window.dispatchEvent(new Event(cartChangeEvent));
 }
 
-export function addCartItem(productId: string | number, withAddon = false) {
+export function addCartItem(productId: string | number, withAddon = false, quantity = 1) {
   const normalizedId = String(productId);
   const lines = parseCart(getCartSnapshot());
   if (lines.some((line) => isLine(line, normalizedId, withAddon))) {
     writeCart(lines.map((line) => isLine(line, normalizedId, withAddon)
-      ? { ...line, quantity: Math.min(line.quantity + 1, 99) }
+      ? { ...line, quantity: Math.min(line.quantity + quantity, 99) }
       : line));
     return;
   }
-  writeCart([...lines, { productId: normalizedId, quantity: 1, ...(withAddon ? { withAddon } : {}) }]);
+  writeCart([...lines, { productId: normalizedId, quantity: Math.min(Math.max(quantity, 1), 99), ...(withAddon ? { withAddon } : {}) }]);
 }
 
 export function setCartQuantity(productId: string, quantity: number, withAddon = false) {

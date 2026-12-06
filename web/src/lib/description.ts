@@ -30,3 +30,9 @@ export function parseDescription(description: string): DescriptionBlock[] {
 export function plainDescription(description: string) {
   return description.split(/\r?\n/).map((line) => line.trim().replace(heading, "").replace(bullet, "")).join("\n").trim();
 }
+
+/** The first few bullet points of a description, shown as "Highlights" near the price. */
+export function descriptionHighlights(description: string, max = 5) {
+  const list = parseDescription(description).find((block) => block.type === "list");
+  return list && list.type === "list" ? list.items.slice(0, max) : [];
+}

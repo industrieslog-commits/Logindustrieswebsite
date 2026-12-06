@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ExternalLink, LogOut } from "lucide-react";
 
+import { AnnouncementBar } from "@/components/announcement-bar";
 import { BrandLogo } from "@/components/brand-logo";
 import { FloatingContactActions, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -85,6 +86,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <a href="#main-content" className="skip-link">Skip to main content</a>
+      <AnnouncementBar />
       <SiteHeader />
       <div id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</div>
       {!hideReviews && <GoogleReviewsSection />}

@@ -19,12 +19,16 @@ const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
 export function ProductPrice({ product }: { product: Product }) {
   const { withAddon } = useAddonChoice();
   const extra = withAddon ? product.addon?.price ?? 0 : 0;
-  if (product.price == null) return <span className="text-2xl font-bold text-blue-900">Price on request</span>;
+  if (product.price == null) return <div className="rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4 text-2xl font-bold text-blue-900">Price on request</div>;
+  const price = product.price + extra;
+  const original = product.originalPrice != null ? product.originalPrice + extra : null;
+  const discount = original != null && original > price ? Math.round((1 - price / original) * 100) : 0;
   return (
-    <>
-      <span className="text-4xl font-black text-[#102b43]">{rupees(product.price + extra)}</span>
-      {product.originalPrice != null && <span className="text-lg text-slate-400 line-through">{rupees(product.originalPrice + extra)}</span>}
-    </>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
+      <span className="text-3xl font-bold tracking-tight text-[#102b43]">{rupees(price)}</span>
+      {original != null && original > price && <span className="text-lg text-slate-400 line-through">{rupees(original)}</span>}
+      {discount > 0 && <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">Save {discount}%</span>}
+    </div>
   );
 }
 

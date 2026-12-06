@@ -3,7 +3,8 @@ import { getApiBaseUrl } from "@/lib/api-url";
 
 export type ProductPage = { items: Product[]; count: number; page: number; limit: number };
 type ProductResponse = { item: Product };
-export type CatalogQuery = { category?: string; q?: string; page?: number; limit?: number };
+export type CatalogSort = "relevance" | "price_asc" | "price_desc";
+export type CatalogQuery = { category?: string; q?: string; page?: number; limit?: number; sort?: CatalogSort };
 
 function normalizeAddon(value: unknown): Product["addon"] {
   const addon = value as { name?: unknown; price?: unknown; image?: unknown; description?: unknown } | null | undefined;
@@ -73,9 +74,14 @@ export async function getCatalogProducts(query: CatalogQuery = {}): Promise<Prod
   const params = new URLSearchParams({ page: String(page), limit: String(limit) });
   if (query.category) params.set("category", query.category);
   if (query.q) params.set("q", query.q);
+  if (query.sort === "price_asc" || query.sort === "price_desc") params.set("sort", query.sort);
   const fallbackCategory = categories.find((item) => item.slug === query.category)?.name;
   const fallbackItems = products.filter((product) => !fallbackCategory || product.category === fallbackCategory)
     .filter((product) => !query.q || `${product.name} ${product.description ?? ""} ${product.category}`.toLowerCase().includes(query.q.toLowerCase()));
+  if (query.sort === "price_asc" || query.sort === "price_desc") {
+    fallbackItems.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    if (query.sort === "price_desc") fallbackItems.reverse();
+  }
   const fallbackStart = (page - 1) * limit;
   const fallback = { items: fallbackItems.slice(fallbackStart, fallbackStart + limit), count: fallbackItems.length, page, limit };
 

@@ -8,10 +8,8 @@ export function ProductVideo({ videoId, name }: { videoId: string; name: string 
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section aria-labelledby="product-video-heading" className="mt-14 border-t border-blue-100 pt-10 sm:mt-16 sm:pt-12">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">See it in action</p>
-      <h2 id="product-video-heading" className="mt-2 text-2xl font-black text-[#102b43] sm:text-3xl">Product video</h2>
-      <div className="relative mt-6 aspect-video w-full max-w-4xl overflow-hidden rounded-2xl border border-blue-100 bg-slate-900 shadow-sm">
+    <div>
+      <div className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-md border border-slate-200 bg-slate-900">
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
@@ -32,6 +30,6 @@ export function ProductVideo({ videoId, name }: { videoId: string; name: string 
           </button>
         )}
       </div>
-    </section>
+    </div>
   );
 }

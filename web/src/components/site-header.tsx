@@ -48,13 +48,15 @@ export function SiteHeader() {
           })}
         </nav>
 
+        <div className="hidden min-w-0 max-w-md flex-1 xl:block"><ProductSearch compact /></div>
+
         <div className="flex items-center gap-1 sm:gap-2">
           <button
             type="button"
             aria-label={searchOpen ? "Close search" : "Search products"}
             aria-expanded={searchOpen}
             onClick={() => { setSearchPath(searchOpen ? null : pathname); setOpenPath(null); }}
-            className={`${iconButton} w-11 ${searchOpen ? "bg-blue-50 text-blue-900" : ""}`}
+            className={`${iconButton} w-11 xl:hidden ${searchOpen ? "bg-blue-50 text-blue-900" : ""}`}
           >
             {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
           </button>
@@ -82,7 +84,7 @@ export function SiteHeader() {
         </div>
       </div>
       {searchOpen && (
-        <div className="border-t border-blue-100 bg-white px-4 py-3 shadow-lg sm:px-8">
+        <div className="border-t xl:hidden border-blue-100 bg-white px-4 py-3 shadow-lg sm:px-8">
           <div className="mx-auto max-w-2xl"><ProductSearch autoFocus onNavigate={() => setSearchPath(null)} /></div>
         </div>
       )}

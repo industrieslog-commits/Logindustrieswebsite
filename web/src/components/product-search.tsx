@@ -10,7 +10,7 @@ import { getApiBaseUrl } from "@/lib/api-url";
 
 type Suggestion = { slug: string; name: string; category?: string; image?: string; images?: string[]; price: number | null };
 
-export function ProductSearch({ onNavigate, autoFocus = false }: { onNavigate?: () => void; autoFocus?: boolean }) {
+export function ProductSearch({ onNavigate, autoFocus = false, compact = false }: { onNavigate?: () => void; autoFocus?: boolean; compact?: boolean }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -52,25 +52,29 @@ export function ProductSearch({ onNavigate, autoFocus = false }: { onNavigate?: 
   return (
     <div className="relative w-full">
       <form role="search" onSubmit={submit} className="relative">
-        <label htmlFor="site-search" className="sr-only">Search products</label>
+        <label htmlFor={compact ? "site-search-header" : "site-search"} className="sr-only">Search products</label>
         <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
         <input
           ref={inputRef}
-          id="site-search"
+          id={compact ? "site-search-header" : "site-search"}
           type="search"
           value={query}
           onChange={(event) => { setQuery(event.target.value); if (event.target.value.trim().length < 2) setResults([]); }}
           placeholder="Search water controllers, locks, dispensers…"
           autoComplete="off"
           enterKeyHint="search"
-          className="min-h-12 w-full rounded-full border border-slate-300 bg-white pl-12 pr-24 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-200"
+          className={compact
+            ? "min-h-10 w-full rounded-lg border border-transparent bg-slate-100 pl-12 pr-20 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-blue-700 focus:bg-white focus:ring-2 focus:ring-blue-200"
+            : "min-h-12 w-full rounded-full border border-slate-300 bg-white pl-12 pr-24 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-200"}
         />
         {query && (
-          <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setResults([]); inputRef.current?.focus(); }} className="absolute right-[4.25rem] top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-slate-500 hover:bg-slate-100">
+          <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setResults([]); inputRef.current?.focus(); }} className={`absolute ${compact ? "right-10" : "right-[4.25rem]"} top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-slate-500 hover:bg-slate-100`}>
             <X className="h-4 w-4" />
           </button>
         )}
-        <button type="submit" className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-[#102b43] px-4 text-sm font-semibold text-white transition hover:bg-blue-900">Search</button>
+        {compact
+          ? <button type="submit" aria-label="Search" className="absolute right-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-md text-blue-800 transition hover:bg-blue-50"><Search className="h-4 w-4" /></button>
+          : <button type="submit" className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-[#102b43] px-4 text-sm font-semibold text-white transition hover:bg-blue-900">Search</button>}
       </form>
 
       {showPanel && (

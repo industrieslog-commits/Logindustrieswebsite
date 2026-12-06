@@ -6,6 +6,7 @@ import { ExternalLink, Star } from "lucide-react";
 
 import { getCustomerToken, getServerCustomerToken, subscribeToCustomerAuth } from "@/lib/auth-store";
 import { getApiBaseUrl } from "@/lib/api-url";
+import { ProductSection } from "@/components/product-section";
 import { googleProfileUrl } from "@/lib/google-reviews";
 
 type Review = {
@@ -105,28 +106,23 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
   const ownReview = ownReviewEntry?.token === token ? ownReviewEntry.review : null;
 
   return (
-    <section aria-labelledby="product-reviews-heading" className="mt-14 border-t border-blue-100 pt-10 sm:mt-16 sm:pt-14">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.65fr)] lg:gap-12">
-        <div>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Customer feedback</p>
-              <h2 id="product-reviews-heading" className="mt-2 text-2xl font-black text-[#102b43] sm:text-3xl">Ratings & reviews</h2>
+    <ProductSection id="reviews" title="Customer Reviews & Feedback">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h3 className="border-b border-slate-100 pb-4 text-lg font-bold text-slate-900">Verified Reviews ({reviews.length})</h3>
+          {reviews.length > 0 && (
+            <div className="mt-4 flex items-center gap-3">
+              <span className="inline-flex items-center gap-1 rounded bg-emerald-700 px-2 py-1 text-lg font-bold text-white">{average.toFixed(1)} <Star aria-hidden="true" className="h-4 w-4 fill-current" /></span>
+              <div><Stars rating={Math.round(average)} /><p className="text-xs text-slate-500">{reviews.length} review{reviews.length === 1 ? "" : "s"}</p></div>
             </div>
-            {reviews.length > 0 && (
-              <div className="flex items-center gap-2 rounded-xl bg-blue-50 px-3 py-2">
-                <span className="text-2xl font-black text-[#102b43]">{average.toFixed(1)}</span>
-                <div><Stars rating={Math.round(average)} /><p className="text-xs text-slate-500">{reviews.length} review{reviews.length === 1 ? "" : "s"}</p></div>
-              </div>
-            )}
-          </div>
+          )}
 
           {loadError ? (
-            <p role="alert" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{loadError}</p>
+            <p role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{loadError}</p>
           ) : reviews.length ? (
-            <div className="mt-6 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white px-5">
+            <div className="mt-4 divide-y divide-slate-100 border-t border-slate-200">
               {reviews.map((review) => (
-                <article key={review.id} className="py-5">
+                <article key={review.id} className="py-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Stars rating={review.rating} />
                     <time className="text-xs text-slate-500" dateTime={review.created_at}>{new Date(review.created_at).toLocaleDateString("en-IN")}</time>
@@ -138,7 +134,7 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
               ))}
             </div>
           ) : (
-            <div className="mt-6 rounded-2xl border border-dashed border-blue-200 bg-blue-50/50 px-5 py-8 text-center">
+            <div className="mt-4 rounded-xl bg-slate-50 px-5 py-10 text-center">
               <Stars rating={0} />
               <p className="mt-2 font-semibold text-slate-800">No reviews yet</p>
               <p className="mt-1 text-sm text-slate-600">Be the first customer to share your experience.</p>
@@ -146,8 +142,8 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
           )}
         </div>
 
-        <aside className="h-fit rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-5 sm:p-6">
-          <h3 className="text-lg font-bold text-[#102b43]">{ownReview ? "Update your review" : "Rate this product"}</h3>
+        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h3 className="border-b border-slate-100 pb-4 text-lg font-bold text-slate-900">{ownReview ? "Update your review" : "Write a Review"}</h3>
           <p className="mt-1 text-sm leading-5 text-slate-600">Only customers whose order was delivered can review {productName}. Reviews appear after approval.</p>
           <a href={googleProfileUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 text-xs font-semibold text-blue-900 transition hover:border-blue-400 hover:bg-blue-50">
             Also review us on Google <ExternalLink className="h-3.5 w-3.5" />
@@ -181,6 +177,6 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
           )}
         </aside>
       </div>
-    </section>
+    </ProductSection>
   );
 }
