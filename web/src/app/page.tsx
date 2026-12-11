@@ -7,7 +7,7 @@ import { ProductPhoto } from "@/components/product-photo";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { getCatalogProducts, getCategories } from "@/lib/store-api";
-import { canonicalMetadata, publicRoutes } from "@/lib/seo";
+import { BASE_URL, canonicalMetadata, publicRoutes } from "@/lib/seo";
 
 export const metadata = canonicalMetadata(publicRoutes.home);
 
@@ -16,6 +16,51 @@ const heroChips = [
   { icon: PhoneCall, label: "Call-confirmed orders" },
   { icon: ShieldCheck, label: "Product support" },
 ];
+
+const orderSteps = ["Choose a product", "Check the details", "Call or WhatsApp to confirm", "Get delivery and support"];
+
+const organizationId = `${BASE_URL}/#organization`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "LOG Industries",
+      url: BASE_URL,
+      logo: `${BASE_URL}/logindustries.png`,
+      email: "industrieslog@gmail.com",
+      telephone: "+919910252510",
+      parentOrganization: { "@type": "Organization", name: "Raja Engineering Works" },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${BASE_URL}/#localbusiness`,
+      name: "LOG Industries",
+      url: BASE_URL,
+      image: `${BASE_URL}/logindustries.png`,
+      email: "industrieslog@gmail.com",
+      telephone: "+919910252510",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "172 Chand Nagar",
+        addressLocality: "New Delhi",
+        postalCode: "110018",
+        addressCountry: "IN",
+      },
+      parentOrganization: { "@id": organizationId },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${BASE_URL}/#website`,
+      name: "LOG Industries",
+      url: BASE_URL,
+      inLanguage: "en-IN",
+      publisher: { "@id": organizationId },
+    },
+  ],
+};
 
 export default async function HomePage() {
   const { items: products } = await getCatalogProducts({ limit: 100 });
@@ -33,6 +78,7 @@ export default async function HomePage() {
 
   return (
     <main className="overflow-x-clip bg-white text-slate-950">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section className="border-b border-blue-100 bg-gradient-to-br from-white via-blue-50 to-sky-100/70">
         <div className="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
           <div className="order-1 self-center px-5 py-10 sm:px-8 lg:py-14 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10">
@@ -40,17 +86,17 @@ export default async function HomePage() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" /> LOG Industries · Smart hardware
             </p>
             <h1 className="fade-up mt-5 max-w-xl font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.02] tracking-tight text-[#101c2c] sm:text-6xl" style={{ animationDelay: "120ms" }}>
-              Practical products for <span className="text-blue-800">safer, smarter spaces.</span>
+              Stop tank overflow. <span className="text-blue-800">Secure every entrance.</span>
             </h1>
             <p className="fade-up mt-5 max-w-lg text-base leading-7 text-slate-600" style={{ animationDelay: "240ms" }}>
-              Explore automatic water controllers, sanitizer dispensers, smart locks, and door closers from LOG Industries.
+              Reliable water controllers, smart locks, sanitizer dispensers, and hydraulic door closers for homes and businesses in New Delhi.
             </p>
             <div className="fade-up mt-7 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
               <Link href="/products" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#102b43] px-7 text-sm font-semibold uppercase tracking-wide text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-900">
-                Explore collection <ArrowRight className="h-4 w-4" />
+                Shop products <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/about" className="inline-flex min-h-12 items-center rounded-full border border-slate-300 bg-white/80 px-7 text-sm font-semibold uppercase tracking-wide text-slate-800 transition duration-200 hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">
-                About us
+              <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-slate-300 bg-white/80 px-7 text-sm font-semibold uppercase tracking-wide text-slate-800 transition duration-200 hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">
+                Talk to an expert
               </Link>
             </div>
             <ul className="fade-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: "480ms" }}>
@@ -66,9 +112,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section aria-labelledby="order-steps-heading" className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-14">
+        <h2 id="order-steps-heading" className="text-center text-xs font-bold uppercase tracking-[0.2em] text-blue-800">How ordering works</h2>
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {orderSteps.map((step, index) => (
+            <li key={step} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#102b43] text-sm font-bold text-white">{index + 1}</span>
+              <span className="text-sm font-semibold text-slate-800">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="bg-gradient-to-b from-white to-blue-50/50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal><SectionHeading eyebrow="Explore our collection" title="Shop by Category" subtitle="Find the right solution for your home, business, and everyday needs." /></Reveal>
+          <Reveal><SectionHeading eyebrow="Shop by the problem you want to solve" title="Choose the right product category" subtitle="Compare controllers, dispensers, locks, and door closers for homes, offices, shops, and public spaces." /></Reveal>
           <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {categoryCards.map((category, index) => (
               <Reveal key={category.slug} delay={index * 90}>
@@ -94,7 +152,7 @@ export default async function HomePage() {
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal><SectionHeading eyebrow="Handpicked for you" title="Featured Products" subtitle="Our most popular products, selected for everyday use." /></Reveal>
+          <Reveal><SectionHeading eyebrow="Handpicked for you" title="Popular products for everyday spaces" subtitle="Check common water-control, hygiene, security, and door-closing solutions." /></Reveal>
           {featured.length === 0 ? (
             <p className="mt-10 border border-dashed border-slate-300 px-4 py-12 text-center text-sm text-slate-500">No products yet.</p>
           ) : (
@@ -121,8 +179,8 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-800">About us</p>
-            <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">Smart hardware, made for everyday spaces</h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">LOG Industries is a unit of Raja Engineering Works in New Delhi. We bring together automatic water-level controllers, sanitizer dispensers, smartphone security locks, and automatic hydraulic door closers for homes, workplaces, and other spaces.</p>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">Practical hardware for homes and businesses</h2>
+            <p className="mt-5 text-base leading-7 text-slate-600">LOG Industries is a unit of Raja Engineering Works in New Delhi. We supply automatic water controllers, sanitizer dispensers, smart lock controllers, and hydraulic door closers for homes, offices, shops, and public spaces.</p>
             <p className="mt-4 text-base leading-7 text-slate-600">Browse product details, photos, and listed prices, then order for home delivery. Our team calls to confirm every order.</p>
             <dl className="mt-8 grid grid-cols-3 gap-4 text-center">
               {[
