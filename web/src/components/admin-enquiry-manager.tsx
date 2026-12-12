@@ -55,7 +55,7 @@ export function AdminEnquiryManager() {
           <div className="mt-4 flex flex-wrap gap-2">
             {item.phone && <><a href={`tel:${item.phone}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-blue-50"><Phone className="h-4 w-4" />{item.phone}</a><a href={`https://wa.me/91${item.phone.slice(-10)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><MessageCircle className="h-4 w-4" />WhatsApp</a></>}
             {item.email && <a href={`mailto:${item.email}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-blue-50"><Mail className="h-4 w-4" />{item.email}</a>}
-            <button type="button" onClick={() => mark(item, item.status === "new" ? "handled" : "new")} className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-blue-900"><CheckCircle2 className="h-4 w-4" />{item.status === "new" ? "Mark handled" : "Reopen"}</button>
+            <button type="button" onClick={() => mark(item, item.status === "new" ? "handled" : "new")} className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-soft"><CheckCircle2 className="h-4 w-4" />{item.status === "new" ? "Mark handled" : "Reopen"}</button>
           </div>
         </article>
       ))}

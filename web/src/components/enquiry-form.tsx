@@ -55,7 +55,7 @@ export function EnquiryForm({ productSlug, defaultMessage = "" }: { productSlug?
       </div>
       <label className="block text-sm font-medium text-slate-700">Email <span className="font-normal text-slate-400">(optional if you gave a mobile number)</span><input name="email" type="email" autoComplete="email" className={field} /></label>
       <label className="block text-sm font-medium text-slate-700">How can we help?<textarea name="message" required minLength={10} maxLength={2000} rows={4} defaultValue={defaultMessage} placeholder="Tell us the product and what you need to know" className={field} /></label>
-      <button disabled={state === "sending"} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60 sm:w-auto"><Send className="h-4 w-4" />{state === "sending" ? "Sending…" : "Send message"}</button>
+      <button disabled={state === "sending"} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-soft disabled:opacity-60 sm:w-auto"><Send className="h-4 w-4" />{state === "sending" ? "Sending…" : "Send message"}</button>
       {error && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">{error}</p>}
     </form>
   );

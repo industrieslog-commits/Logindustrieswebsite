@@ -73,10 +73,10 @@ export function OrderDetail({ orderId }: { orderId: string }) {
   const shell = "mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14";
 
   if (!token) {
-    return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Sign in to view this order</h1><Link href={`/user?next=/user/orders/${orderId}`} className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-blue-900">Sign in</Link></div></main>;
+    return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Sign in to view this order</h1><Link href={`/user?next=/user/orders/${orderId}`} className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-brand-soft">Sign in</Link></div></main>;
   }
   if (loading) return <main className={shell}><p className="py-20 text-center text-sm text-slate-500">Loading your order…</p></main>;
-  if (!order) return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Order not available</h1><p className="mt-2 text-sm text-slate-600">{error}</p><Link href="/user" className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-blue-900">Back to my account</Link></div></main>;
+  if (!order) return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Order not available</h1><p className="mt-2 text-sm text-slate-600">{error}</p><Link href="/user" className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-brand-soft">Back to my account</Link></div></main>;
 
   const cancelled = order.status === "cancelled";
   const currentIndex = steps.findIndex((step) => step.status === order.status);

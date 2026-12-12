@@ -133,7 +133,7 @@ export function ShoppingCartPage() {
         <section className="bg-white px-6 py-16 text-center shadow-[0_1px_2px_rgba(15,23,42,0.12)] sm:rounded-md">
           <h2 className="text-lg font-semibold text-slate-900">Your cart is empty</h2>
           <p className="mt-2 text-sm text-slate-600">Add a product from the catalog to start an order.</p>
-          <Link href="/products" className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white transition hover:bg-blue-900">Browse products</Link>
+          <Link href="/products" className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-soft">Browse products</Link>
         </section>
       ) : (
         <div className="grid items-start gap-3 lg:grid-cols-[1.5fr_0.8fr]">
@@ -191,9 +191,9 @@ export function ShoppingCartPage() {
                 <label className="block text-xs font-medium text-slate-600">PIN code<input required inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} title="6-digit PIN code" value={address.postalCode} onChange={(event) => setAddress((current) => ({ ...current, postalCode: event.target.value }))} autoComplete="postal-code" className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" /></label>
               </div>
               {token ? (
-                <button type="submit" disabled={submitting || !cartProducts.length || quoteItems.length > 0 || stockProblems.length > 0 || belowMinimum} className="min-h-12 w-full rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-50">{submitting ? "Submitting order..." : quoteItems.length ? "Price confirmation required" : stockProblems.length ? "Adjust quantities to continue" : belowMinimum ? `Minimum order ₹${storeConfig.minOrder.toLocaleString("en-IN")}` : "Place order · home delivery"}</button>
+                <button type="submit" disabled={submitting || !cartProducts.length || quoteItems.length > 0 || stockProblems.length > 0 || belowMinimum} className="min-h-12 w-full rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-soft disabled:opacity-50">{submitting ? "Submitting order..." : quoteItems.length ? "Price confirmation required" : stockProblems.length ? "Adjust quantities to continue" : belowMinimum ? `Minimum order ₹${storeConfig.minOrder.toLocaleString("en-IN")}` : "Place order · home delivery"}</button>
               ) : (
-                <Link href="/user?next=/cart" className="flex min-h-12 items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900">Sign in to place order</Link>
+                <Link href="/user?next=/cart" className="flex min-h-12 items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-soft">Sign in to place order</Link>
               )}
               {message && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs leading-5 text-amber-900">{message}</p>}
             </form>

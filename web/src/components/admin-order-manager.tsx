@@ -225,7 +225,7 @@ export function AdminOrderManager() {
                 <OrderNote order={order} busy={busy} onSave={(note) => update(order, { admin_note: note })} />
 
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-                  {step && <button type="button" disabled={busy} onClick={() => update(order, { status: step.status })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60"><CheckCircle2 className="h-4 w-4" />{busy ? "Updating…" : step.label}</button>}
+                  {step && <button type="button" disabled={busy} onClick={() => update(order, { status: step.status })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand-soft disabled:opacity-60"><CheckCircle2 className="h-4 w-4" />{busy ? "Updating…" : step.label}</button>}
                   {order.status !== "cancelled" && order.payment_status !== "paid" && order.payment_status !== "refunded" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "paid" })} className="inline-flex min-h-11 items-center rounded-xl border border-emerald-300 px-4 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-60">Mark payment received</button>}
                   {order.payment_status === "paid" && order.status === "cancelled" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "refunded" })} className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60">Mark refunded</button>}
                   <button type="button" onClick={() => printSlip(order)} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"><Printer className="h-4 w-4" />Packing slip</button>
@@ -253,7 +253,7 @@ function OrderNote({ order, busy, onSave }: { order: AdminOrder; busy: boolean; 
       <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Internal note <span className="font-normal normal-case tracking-normal">(only your team sees this)</span>
         <textarea value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={1000} rows={2} placeholder="e.g. Customer asked to deliver after 6 pm" className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
       </label>
-      {draft.trim() !== saved.trim() && <button type="button" disabled={busy} onClick={() => onSave(draft)} className="mt-2 inline-flex min-h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60">Save note</button>}
+      {draft.trim() !== saved.trim() && <button type="button" disabled={busy} onClick={() => onSave(draft)} className="mt-2 inline-flex min-h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-soft disabled:opacity-60">Save note</button>}
     </div>
   );
 }

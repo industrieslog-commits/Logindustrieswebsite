@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Boxes, Headphones, PackageSearch, PhoneCall, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, MessageCircle, PhoneCall, ShieldCheck, Truck } from "lucide-react";
 
 import { FeaturedProductCarousel } from "@/components/featured-product-carousel";
 import { ProductCard } from "@/components/product-card";
@@ -79,29 +79,27 @@ export default async function HomePage() {
   return (
     <main className="overflow-x-clip bg-white text-slate-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <section className="border-b border-blue-100 bg-surface">
+      <section className="border-b border-slate-200 bg-surface">
         <div className="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
           <div className="order-1 self-center px-5 py-10 sm:px-8 lg:py-14 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10">
-            <p className="fade-up inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-800 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" /> LOG Industries · Smart hardware
-            </p>
-            <h1 className="fade-up mt-5 max-w-xl font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl" style={{ animationDelay: "120ms" }}>
-              Stop tank overflow. <span className="text-blue-800">Secure every entrance.</span>
+            <p className="fade-up text-xs font-bold uppercase tracking-[0.2em] text-cyan-800">LOG Industries · Smart hardware</p>
+            <h1 className="fade-up mt-4 max-w-xl font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl" style={{ animationDelay: "120ms" }}>
+              Stop tank overflow. <span className="text-cyan-700">Secure every entrance.</span>
             </h1>
             <p className="fade-up mt-5 max-w-lg text-base leading-7 text-slate-600" style={{ animationDelay: "240ms" }}>
               Reliable water controllers, smart locks, sanitizer dispensers, and hydraulic door closers for homes and businesses in New Delhi.
             </p>
             <div className="fade-up mt-7 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
-              <Link href="/products" className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-brand px-7 text-sm font-semibold uppercase tracking-wide text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-900">
+              <Link href="/products" className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-brand px-7 text-sm font-semibold text-white transition duration-200 hover:bg-brand-soft">
                 Shop products <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/contact" className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 bg-white/80 px-7 text-sm font-semibold uppercase tracking-wide text-slate-800 transition duration-200 hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">
+              <Link href="/contact" className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 bg-white px-7 text-sm font-semibold text-slate-800 transition duration-200 hover:border-brand hover:text-brand">
                 Talk to an expert
               </Link>
             </div>
-            <ul className="fade-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: "480ms" }}>
+            <ul className="fade-up mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-6" style={{ animationDelay: "480ms" }}>
               {heroChips.map(({ icon: Icon, label }) => (
-                <li key={label} className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white/80 px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm"><Icon className="h-4 w-4 text-blue-800" />{label}</li>
+                <li key={label} className="inline-flex items-center gap-2 text-sm font-medium text-slate-700"><Icon className="h-4 w-4 text-cyan-700" />{label}</li>
               ))}
             </ul>
           </div>
@@ -112,8 +110,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="order-steps-heading" className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-14">
-        <h2 id="order-steps-heading" className="text-center text-xs font-bold uppercase tracking-[0.2em] text-blue-800">How ordering works</h2>
+      <section aria-labelledby="order-steps-heading" className="mx-auto max-w-7xl px-5 pt-12 sm:px-8 sm:pt-16">
+        <h2 id="order-steps-heading" className="text-center text-xs font-bold uppercase tracking-[0.2em] text-cyan-800">How ordering works</h2>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {orderSteps.map((step, index) => (
             <li key={step} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -139,7 +137,7 @@ export default async function HomePage() {
                       <p className="mt-1 text-xs font-semibold text-cyan-200">{category.count} Product{category.count === 1 ? "" : "s"}</p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-slate-800 transition group-hover:text-blue-800 sm:px-5">
+                  <div className="flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-slate-800 transition group-hover:text-brand sm:px-5">
                     Shop Now <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </div>
                 </Link>
@@ -167,18 +165,14 @@ export default async function HomePage() {
       <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <div className="relative">
-              <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
+            <div>
+              <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
                 <ProductPhoto src={aboutImage} alt="LOG Industries products" width={800} height={1000} className="h-full w-full object-cover" />
-              </div>
-              <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-5 py-4 shadow-xl sm:left-8">
-                <p className="text-2xl font-bold text-brand">{categories.length}</p>
-                <p className="text-xs font-medium text-slate-500">Product ranges</p>
               </div>
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-800">About us</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-800">About us</p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">Practical hardware for homes and businesses</h2>
             <p className="mt-5 text-base leading-7 text-slate-600">LOG Industries is a unit of Raja Engineering Works in New Delhi. We supply automatic water controllers, sanitizer dispensers, smart lock controllers, and hydraulic door closers for homes, offices, shops, and public spaces.</p>
             <p className="mt-4 text-base leading-7 text-slate-600">Browse product details, photos, and listed prices, then order for home delivery. Our team calls to confirm every order.</p>
@@ -194,24 +188,22 @@ export default async function HomePage() {
                 </div>
               ))}
             </dl>
-            <Link href="/about" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-900">Learn more about us <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/about" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-7 text-sm font-semibold text-white transition hover:bg-brand-soft">Learn more about us <ArrowRight className="h-4 w-4" /></Link>
           </Reveal>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-5 px-5 py-14 sm:px-8 md:grid-cols-3 lg:py-20">
-        {[
-          { icon: Boxes, title: `${categories.length} product collections`, body: `Browse ${categories.slice(0, 4).map((category) => category.name.toLowerCase()).join(", ")}.` },
-          { icon: PackageSearch, title: "Product information", body: "See listed product images and prices before contacting the team." },
-          { icon: Headphones, title: "Contact LOG Industries", body: "Call +91 99102 52510 or email industrieslog@gmail.com." },
-        ].map(({ icon: Icon, title, body }, index) => (
-          <Reveal key={title} delay={index * 100}>
-            <div className="flex h-full gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-800"><Icon className="h-5 w-5" /></span>
-              <div><h3 className="text-sm font-bold">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{body}</p></div>
-            </div>
-          </Reveal>
-        ))}
+      <section className="px-5 pb-16 sm:px-8 sm:pb-24">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl bg-brand px-6 py-10 text-white sm:px-10 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight sm:text-4xl">Not sure which product fits?</h2>
+            <p className="mt-2 max-w-xl text-base leading-7 text-cyan-50/90">Tell us about your tank, door or space. Our team will suggest the right product and confirm your order by phone.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="tel:+919910252510" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-brand transition hover:bg-cyan-50"><PhoneCall className="h-4 w-4" />Call +91 99102 52510</a>
+            <a href="https://wa.me/919910252540" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/40 px-6 text-sm font-semibold text-white transition hover:bg-white/10"><MessageCircle className="h-4 w-4" />WhatsApp us</a>
+          </div>
+        </div>
       </section>
     </main>
   );

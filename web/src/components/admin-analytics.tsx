@@ -64,7 +64,7 @@ export function AdminAnalytics() {
           <div role="img" aria-label="Bar chart of order value per day" className="mt-5 flex h-44 items-end gap-[3px]">
             {data.daily.map((day) => (
               <div key={day.date} title={`${new Date(day.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}: ${day.orders} orders · ${rupees(day.revenue)}`} className="group flex h-full min-w-0 flex-1 items-end">
-                <div className="w-full rounded-t bg-blue-700 transition group-hover:bg-blue-900" style={{ height: `${Math.max(day.revenue ? 4 : 1, (day.revenue / maxRevenue) * 100)}%`, opacity: day.revenue ? 1 : 0.2 }} />
+                <div className="w-full rounded-t bg-blue-700 transition group-hover:bg-brand-soft" style={{ height: `${Math.max(day.revenue ? 4 : 1, (day.revenue / maxRevenue) * 100)}%`, opacity: day.revenue ? 1 : 0.2 }} />
               </div>
             ))}
           </div>

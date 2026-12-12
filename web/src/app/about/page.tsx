@@ -58,7 +58,7 @@ export default async function AboutPage() {
               LOG Industries is a unit of Raja Engineering Works in New Delhi. We bring together smart water controllers, sanitizer dispensers, smartphone security locks and automatic door closers for homes, workplaces and other spaces.
             </p>
             <div className="fade-up mt-7 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
-              <Link href="/products" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition hover:-translate-y-0.5 hover:bg-blue-900">Shop Products <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/products" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition hover:-translate-y-0.5 hover:bg-brand-soft">Shop Products <ArrowRight className="h-4 w-4" /></Link>
               <Link href="/contact" className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">Get in Touch</Link>
             </div>
           </div>

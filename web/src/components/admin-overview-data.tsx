@@ -63,7 +63,7 @@ export function AdminOverviewData() {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div><h2 className="text-lg font-bold text-slate-950">Quick actions</h2><p className="mt-1 text-sm text-slate-600">Handle home delivery orders and keep the catalog up to date.</p></div>
-          <div className="flex flex-wrap gap-3"><Link href="/admin/orders" className="inline-flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900">Manage orders</Link><Link href="/admin/products" className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-800 transition hover:border-slate-500">Manage products</Link></div>
+          <div className="flex flex-wrap gap-3"><Link href="/admin/orders" className="inline-flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-soft">Manage orders</Link><Link href="/admin/products" className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-800 transition hover:border-slate-500">Manage products</Link></div>
         </div>
       </div>
     </section>
