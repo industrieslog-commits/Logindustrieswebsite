@@ -24,7 +24,7 @@ export function GoogleReviewsSection() {
   const filledStars = Math.round(summary.rating);
 
   return (
-    <section aria-labelledby="google-reviews-heading" className="border-y border-blue-100 bg-gradient-to-br from-white via-blue-50/70 to-sky-100/70">
+    <section aria-labelledby="google-reviews-heading" className="border-y border-blue-100 bg-surface">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-5 py-10 text-center sm:px-8 sm:py-12 md:flex-row md:justify-between md:text-left">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Trusted by our customers</p>

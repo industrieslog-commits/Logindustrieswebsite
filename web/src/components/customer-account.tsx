@@ -285,7 +285,7 @@ export function CustomerAccount() {
                   <p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{review.body}</p>
                   <p className="mt-2 text-xs text-slate-400">Submitted {new Date(review.created_at).toLocaleDateString("en-IN")}</p>
                 </article>)}
-              </div> : <div className="border border-dashed border-blue-200 bg-blue-50/40 px-6 py-12 text-center"><MessageSquareText className="mx-auto h-8 w-8 text-blue-400" /><h3 className="mt-4 text-base font-semibold text-slate-900">No reviews yet</h3><p className="mt-2 text-sm leading-6 text-slate-600">After ordering a product, you can leave a rating and review from its product page.</p><Link href="/products" className="mt-6 inline-flex min-h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white">Browse products</Link></div>}
+              </div> : <div className="border border-dashed border-blue-200 bg-blue-50/40 px-6 py-12 text-center"><MessageSquareText className="mx-auto h-8 w-8 text-blue-400" /><h3 className="mt-4 text-base font-semibold text-slate-900">No reviews yet</h3><p className="mt-2 text-sm leading-6 text-slate-600">After ordering a product, you can leave a rating and review from its product page.</p><Link href="/products" className="mt-6 inline-flex min-h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white">Browse products</Link></div>}
             </div>
           )}
           {message && <p role="alert" className="mt-5 max-w-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{message}</p>}

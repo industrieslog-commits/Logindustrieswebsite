@@ -19,7 +19,7 @@ export function BuyNowButton({ product }: { product: Product }) {
       type="button"
       disabled={unavailable !== null}
       onClick={() => { addCartItem(product.id, Boolean(product.addon) && choice.withAddon); router.push("/cart"); }}
-      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-amber-500 bg-amber-500 px-4 text-base font-bold text-slate-950 transition hover:bg-amber-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-amber-500 bg-amber-500 px-4 text-base font-bold text-slate-950 transition hover:bg-amber-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
     >
       <Zap className="h-4 w-4" />{unavailable ?? "Buy now"}
     </button>

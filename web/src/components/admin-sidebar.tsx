@@ -30,7 +30,7 @@ export function AdminSidebar() {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg px-3.5 text-sm font-semibold transition lg:w-full ${active ? "bg-brand text-white shadow-sm" : "text-slate-700 hover:bg-white hover:text-slate-950"}`}
+            className={`flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl px-3.5 text-sm font-semibold transition lg:w-full ${active ? "bg-brand text-white shadow-sm" : "text-slate-700 hover:bg-white hover:text-slate-950"}`}
           >
             <Icon className="h-4 w-4" />
             {label}

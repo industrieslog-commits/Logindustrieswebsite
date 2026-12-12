@@ -145,7 +145,7 @@ export function AdminOrderManager() {
     }
   }
 
-  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><ClipboardList className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage orders</h2><p className="mt-2 max-w-md text-sm text-slate-600">An admin account is required to view or update customer orders.</p><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
+  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><ClipboardList className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage orders</h2><p className="mt-2 max-w-md text-sm text-slate-600">An admin account is required to view or update customer orders.</p><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
 
   return (
     <section className="min-w-0 space-y-4">
@@ -158,7 +158,7 @@ export function AdminOrderManager() {
           <label className="relative block w-full sm:w-72">
             <span className="sr-only">Search orders</span>
             <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Order no., name, phone, city" className="min-h-11 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Order no., name, phone, city" className="min-h-11 w-full rounded-xl border border-slate-300 pl-9 pr-3 text-sm outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
           </label>
         </div>
         <div role="tablist" aria-label="Filter orders" className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -172,7 +172,7 @@ export function AdminOrderManager() {
         </div>
       </div>
 
-      {error && <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
+      {error && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
 
       {loading ? (
         <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-500">Loading orders…</div>
@@ -204,8 +204,8 @@ export function AdminOrderManager() {
                     {addressText ? <p className="mt-1 flex gap-2 text-sm leading-6 text-slate-600"><MapPin className="mt-1 h-4 w-4 shrink-0 text-slate-400" />{addressText}</p> : <p className="mt-1 text-sm text-slate-500">No address on file.</p>}
                     {phone ? (
                       <div className="mt-2 flex flex-wrap gap-2">
-                        <a href={`tel:${phone}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50"><Phone className="h-4 w-4" />{phone}</a>
-                        <a href={`https://wa.me/${whatsappNumber(phone)}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${order.profiles?.full_name || "customer"}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+                        <a href={`tel:${phone}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50"><Phone className="h-4 w-4" />{phone}</a>
+                        <a href={`https://wa.me/${whatsappNumber(phone)}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${order.profiles?.full_name || "customer"}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50"><MessageCircle className="h-4 w-4" />WhatsApp</a>
                       </div>
                     ) : <p className="mt-2 text-sm text-amber-700">No phone number on file.</p>}
                   </div>
@@ -221,15 +221,15 @@ export function AdminOrderManager() {
                   </div>
                 </div>
 
-                {order.status === "cancelled" && order.cancel_reason && <p className="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700"><span className="font-semibold">Reason given:</span> {order.cancel_reason}</p>}
+                {order.status === "cancelled" && order.cancel_reason && <p className="mt-4 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700"><span className="font-semibold">Reason given:</span> {order.cancel_reason}</p>}
                 <OrderNote order={order} busy={busy} onSave={(note) => update(order, { admin_note: note })} />
 
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-                  {step && <button type="button" disabled={busy} onClick={() => update(order, { status: step.status })} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60"><CheckCircle2 className="h-4 w-4" />{busy ? "Updating…" : step.label}</button>}
-                  {order.status !== "cancelled" && order.payment_status !== "paid" && order.payment_status !== "refunded" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "paid" })} className="inline-flex min-h-11 items-center rounded-lg border border-emerald-300 px-4 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-60">Mark payment received</button>}
-                  {order.payment_status === "paid" && order.status === "cancelled" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "refunded" })} className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60">Mark refunded</button>}
-                  <button type="button" onClick={() => printSlip(order)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"><Printer className="h-4 w-4" />Packing slip</button>
-                  {canCancel && <button type="button" disabled={busy} onClick={() => cancel(order)} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-60"><XCircle className="h-4 w-4" />Cancel order</button>}
+                  {step && <button type="button" disabled={busy} onClick={() => update(order, { status: step.status })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60"><CheckCircle2 className="h-4 w-4" />{busy ? "Updating…" : step.label}</button>}
+                  {order.status !== "cancelled" && order.payment_status !== "paid" && order.payment_status !== "refunded" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "paid" })} className="inline-flex min-h-11 items-center rounded-xl border border-emerald-300 px-4 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-60">Mark payment received</button>}
+                  {order.payment_status === "paid" && order.status === "cancelled" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "refunded" })} className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60">Mark refunded</button>}
+                  <button type="button" onClick={() => printSlip(order)} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"><Printer className="h-4 w-4" />Packing slip</button>
+                  {canCancel && <button type="button" disabled={busy} onClick={() => cancel(order)} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-60"><XCircle className="h-4 w-4" />Cancel order</button>}
                 </div>
               </article>
             );
@@ -251,9 +251,9 @@ function OrderNote({ order, busy, onSave }: { order: AdminOrder; busy: boolean; 
   return (
     <div className="mt-4">
       <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Internal note <span className="font-normal normal-case tracking-normal">(only your team sees this)</span>
-        <textarea value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={1000} rows={2} placeholder="e.g. Customer asked to deliver after 6 pm" className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
+        <textarea value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={1000} rows={2} placeholder="e.g. Customer asked to deliver after 6 pm" className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
       </label>
-      {draft.trim() !== saved.trim() && <button type="button" disabled={busy} onClick={() => onSave(draft)} className="mt-2 inline-flex min-h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60">Save note</button>}
+      {draft.trim() !== saved.trim() && <button type="button" disabled={busy} onClick={() => onSave(draft)} className="mt-2 inline-flex min-h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60">Save note</button>}
     </div>
   );
 }

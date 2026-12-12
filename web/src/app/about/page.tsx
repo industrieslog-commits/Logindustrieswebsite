@@ -47,7 +47,7 @@ export default async function AboutPage() {
 
   return (
     <main className="overflow-x-clip bg-white text-slate-900">
-      <section className="bg-gradient-to-br from-white via-blue-50 to-sky-100/70">
+      <section className="bg-surface">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <p className="fade-up inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-xs font-bold text-blue-800 shadow-sm"><BadgeCheck className="h-3.5 w-3.5" />Our Story</p>
@@ -63,7 +63,7 @@ export default async function AboutPage() {
             </div>
           </div>
           <div className="fade-up" style={{ animationDelay: "200ms" }}>
-            <div className="aspect-[5/4] overflow-hidden rounded-3xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
+            <div className="aspect-[5/4] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
               <ProductPhoto src={heroImage} alt="LOG Industries products" width={1000} height={800} className="h-full w-full object-cover" />
             </div>
           </div>
@@ -83,7 +83,7 @@ export default async function AboutPage() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-24">
         <Reveal>
-          <div className="aspect-[5/4] overflow-hidden rounded-3xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
+          <div className="aspect-[5/4] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
             <ProductPhoto src={storyImage} alt="Our products" width={1000} height={800} className="h-full w-full object-cover transition duration-700 hover:scale-105" />
           </div>
         </Reveal>
@@ -97,7 +97,7 @@ export default async function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="bg-gradient-to-b from-blue-50/60 to-white py-16 sm:py-24">
+      <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal><SectionHeading eyebrow="Why LOG Industries" title="What You Can Expect" subtitle="These principles guide how we sell, from product information to support after delivery." /></Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -127,13 +127,13 @@ export default async function AboutPage() {
           </div>
         </Reveal>
         <Reveal delay={120}>
-          <div className="aspect-[5/4] overflow-hidden rounded-3xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
+          <div className="aspect-[5/4] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
             <ProductPhoto src={approachImage} alt="LOG Industries product" width={1000} height={800} className="h-full w-full object-cover transition duration-700 hover:scale-105" />
           </div>
         </Reveal>
       </section>
 
-      <section className="bg-gradient-to-b from-blue-50/50 to-white py-16 sm:py-24">
+      <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <Reveal><SectionHeading eyebrow="Simple and clear" title="How Ordering Works" subtitle="From browsing to your doorstep in five steps." /></Reveal>
           <ol className="relative mt-14 space-y-6 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-0.5 before:bg-blue-200 md:space-y-0 md:before:left-1/2 md:before:-translate-x-1/2">
@@ -155,7 +155,7 @@ export default async function AboutPage() {
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-deep via-brand to-brand-soft px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-2xl bg-brand px-6 py-12 text-center text-white sm:px-12 sm:py-16">
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
             <h2 className="relative font-[family-name:var(--font-display)] text-4xl font-semibold sm:text-5xl">Need help choosing a product?</h2>
             <p className="relative mx-auto mt-4 max-w-xl text-base leading-7 text-slate-200/90">Talk to our team. We will help you pick the right controller, lock, dispenser or door closer.</p>

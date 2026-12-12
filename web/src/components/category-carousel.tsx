@@ -40,7 +40,7 @@ export function CategoryCarousel({ categories }: { categories: CategoryItem[] })
             href={`/products?category=${category.slug}`}
             className="group flex w-[132px] shrink-0 snap-start flex-col items-center gap-3 text-center sm:w-[164px]"
           >
-            <span className="relative aspect-square w-full overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-white to-blue-50 p-2 shadow-[0_10px_25px_-20px_rgba(16,43,67,0.6)] transition duration-300 group-hover:-translate-y-1 group-hover:border-blue-300 group-hover:shadow-[0_18px_30px_-18px_rgba(16,43,67,0.35)] sm:rounded-3xl sm:p-3">
+            <span className="relative aspect-square w-full overflow-hidden rounded-2xl border border-blue-100 bg-surface p-2 shadow-[0_10px_25px_-20px_rgba(16,43,67,0.6)] transition duration-300 group-hover:-translate-y-1 group-hover:border-blue-300 group-hover:shadow-[0_18px_30px_-18px_rgba(16,43,67,0.35)] sm:rounded-2xl sm:p-3">
               {category.image ? (
                 <Image
                   src={category.image}

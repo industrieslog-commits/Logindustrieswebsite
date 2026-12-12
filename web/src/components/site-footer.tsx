@@ -9,7 +9,7 @@ export function SiteFooter() {
   const informationLinks = quickLinks.slice(3);
 
   return (
-    <footer className="relative overflow-hidden border-t border-cyan-300/20 bg-gradient-to-br from-brand-deep via-brand to-brand-soft text-white">
+    <footer className="relative overflow-hidden border-t border-cyan-300/20 bg-brand text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:px-6 md:grid-cols-2 md:gap-x-8 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-14">
         <div className="md:col-span-2 lg:col-span-4">

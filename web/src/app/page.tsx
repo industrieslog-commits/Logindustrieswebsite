@@ -79,7 +79,7 @@ export default async function HomePage() {
   return (
     <main className="overflow-x-clip bg-white text-slate-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <section className="border-b border-blue-100 bg-gradient-to-br from-white via-blue-50 to-sky-100/70">
+      <section className="border-b border-blue-100 bg-surface">
         <div className="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
           <div className="order-1 self-center px-5 py-10 sm:px-8 lg:py-14 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10">
             <p className="fade-up inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-800 shadow-sm">
@@ -92,10 +92,10 @@ export default async function HomePage() {
               Reliable water controllers, smart locks, sanitizer dispensers, and hydraulic door closers for homes and businesses in New Delhi.
             </p>
             <div className="fade-up mt-7 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
-              <Link href="/products" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-brand px-7 text-sm font-semibold uppercase tracking-wide text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-900">
+              <Link href="/products" className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-brand px-7 text-sm font-semibold uppercase tracking-wide text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-900">
                 Shop products <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-slate-300 bg-white/80 px-7 text-sm font-semibold uppercase tracking-wide text-slate-800 transition duration-200 hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">
+              <Link href="/contact" className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 bg-white/80 px-7 text-sm font-semibold uppercase tracking-wide text-slate-800 transition duration-200 hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">
                 Talk to an expert
               </Link>
             </div>
@@ -124,7 +124,7 @@ export default async function HomePage() {
         </ol>
       </section>
 
-      <section className="bg-gradient-to-b from-white to-blue-50/50 py-16 sm:py-24">
+      <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal><SectionHeading eyebrow="Shop by the problem you want to solve" title="Choose the right product category" subtitle="Compare controllers, dispensers, locks, and door closers for homes, offices, shops, and public spaces." /></Reveal>
           <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
@@ -146,7 +146,7 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-brand px-7 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
+          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-brand px-7 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
         </div>
       </section>
 
@@ -160,15 +160,15 @@ export default async function HomePage() {
               {featured.map((product, index) => <Reveal key={product.id} delay={(index % 4) * 90} className="h-full"><ProductCard product={product} /></Reveal>)}
             </div>
           )}
-          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-brand px-7 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
+          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-brand px-7 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-blue-50/60 to-white py-16 sm:py-24">
+      <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div className="relative">
-              <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
+              <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(16,43,67,0.55)]">
                 <ProductPhoto src={aboutImage} alt="LOG Industries products" width={800} height={1000} className="h-full w-full object-cover" />
               </div>
               <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-5 py-4 shadow-xl sm:left-8">
@@ -194,7 +194,7 @@ export default async function HomePage() {
                 </div>
               ))}
             </dl>
-            <Link href="/about" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-900">Learn more about us <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/about" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-900">Learn more about us <ArrowRight className="h-4 w-4" /></Link>
           </Reveal>
         </div>
       </section>

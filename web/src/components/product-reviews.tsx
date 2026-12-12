@@ -145,11 +145,11 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
         <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
           <h3 className="border-b border-slate-100 pb-4 text-lg font-bold text-slate-900">{ownReview ? "Update your review" : "Write a Review"}</h3>
           <p className="mt-1 text-sm leading-5 text-slate-600">Only customers whose order was delivered can review {productName}. Reviews appear after approval.</p>
-          <a href={googleProfileUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 text-xs font-semibold text-blue-900 transition hover:border-blue-400 hover:bg-blue-50">
+          <a href={googleProfileUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl border border-blue-200 bg-white px-3 text-xs font-semibold text-blue-900 transition hover:border-blue-400 hover:bg-blue-50">
             Also review us on Google <ExternalLink className="h-3.5 w-3.5" />
           </a>
           {!token ? (
-            <Link href={`/user?next=${encodeURIComponent(`/product/${slug}`)}`} className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900">
+            <Link href={`/user?next=${encodeURIComponent(`/product/${slug}`)}`} className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900">
               Sign in to review
             </Link>
           ) : (
@@ -167,10 +167,10 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
                   })}
                 </div>
               </fieldset>
-              <label className="block text-sm font-semibold text-slate-800">Review title<input required minLength={3} maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="What stood out?" className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></label>
-              <label className="block text-sm font-semibold text-slate-800">Your experience<textarea required minLength={10} maxLength={2000} rows={4} value={body} onChange={(event) => setBody(event.target.value)} placeholder="Tell other customers about the product..." className="mt-1.5 w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></label>
-              {message && <p role="status" className="rounded-lg border border-blue-100 bg-white px-3 py-2.5 text-sm text-blue-900">{message}</p>}
-              <button type="submit" disabled={submitting || rating === 0} className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-50">
+              <label className="block text-sm font-semibold text-slate-800">Review title<input required minLength={3} maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="What stood out?" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></label>
+              <label className="block text-sm font-semibold text-slate-800">Your experience<textarea required minLength={10} maxLength={2000} rows={4} value={body} onChange={(event) => setBody(event.target.value)} placeholder="Tell other customers about the product..." className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></label>
+              {message && <p role="status" className="rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-sm text-blue-900">{message}</p>}
+              <button type="submit" disabled={submitting || rating === 0} className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-50">
                 {submitting ? "Submitting..." : ownReview ? "Resubmit for approval" : "Submit review"}
               </button>
             </form>

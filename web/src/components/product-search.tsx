@@ -64,8 +64,8 @@ export function ProductSearch({ onNavigate, autoFocus = false, compact = false }
           autoComplete="off"
           enterKeyHint="search"
           className={compact
-            ? "min-h-10 w-full rounded-lg border border-transparent bg-slate-100 pl-12 pr-20 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-blue-700 focus:bg-white focus:ring-2 focus:ring-blue-200"
-            : "min-h-12 w-full rounded-full border border-slate-300 bg-white pl-12 pr-24 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-200"}
+            ? "min-h-10 w-full rounded-xl border border-transparent bg-slate-100 pl-12 pr-20 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-blue-700 focus:bg-white focus:ring-2 focus:ring-blue-200"
+            : "min-h-12 w-full rounded-xl border border-slate-300 bg-white pl-12 pr-24 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-200"}
         />
         {query && (
           <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setResults([]); inputRef.current?.focus(); }} className={`absolute ${compact ? "right-10" : "right-[4.25rem]"} top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-slate-500 hover:bg-slate-100`}>
@@ -89,7 +89,7 @@ export function ProductSearch({ onNavigate, autoFocus = false, compact = false }
                 {results.map((item) => (
                   <li key={item.slug}>
                     <Link href={`/product/${item.slug}`} onClick={onNavigate} className="flex items-center gap-3 px-4 py-3 transition hover:bg-blue-50">
-                      <ProductPhoto src={item.images?.[0] || item.image || ""} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-lg bg-slate-100 object-contain p-1" />
+                      <ProductPhoto src={item.images?.[0] || item.image || ""} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-xl bg-slate-100 object-contain p-1" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-slate-900">{item.name}</span>
                         <span className="block text-xs text-slate-500">{item.price != null ? `₹${Number(item.price).toLocaleString("en-IN")}` : "Price on request"}</span>

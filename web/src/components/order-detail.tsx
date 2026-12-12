@@ -73,10 +73,10 @@ export function OrderDetail({ orderId }: { orderId: string }) {
   const shell = "mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14";
 
   if (!token) {
-    return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Sign in to view this order</h1><Link href={`/user?next=/user/orders/${orderId}`} className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-brand px-6 text-sm font-semibold text-white hover:bg-blue-900">Sign in</Link></div></main>;
+    return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Sign in to view this order</h1><Link href={`/user?next=/user/orders/${orderId}`} className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-blue-900">Sign in</Link></div></main>;
   }
   if (loading) return <main className={shell}><p className="py-20 text-center text-sm text-slate-500">Loading your order…</p></main>;
-  if (!order) return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Order not available</h1><p className="mt-2 text-sm text-slate-600">{error}</p><Link href="/user" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-brand px-6 text-sm font-semibold text-white hover:bg-blue-900">Back to my account</Link></div></main>;
+  if (!order) return <main className={shell}><div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h1 className="text-xl font-bold text-slate-950">Order not available</h1><p className="mt-2 text-sm text-slate-600">{error}</p><Link href="/user" className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-blue-900">Back to my account</Link></div></main>;
 
   const cancelled = order.status === "cancelled";
   const currentIndex = steps.findIndex((step) => step.status === order.status);
@@ -116,7 +116,7 @@ export function OrderDetail({ orderId }: { orderId: string }) {
         <ul className="mt-4 divide-y divide-slate-100">
           {order.order_items.map((item) => (
             <li key={item.id} className="flex items-center gap-4 py-3">
-              <ProductPhoto src={item.product_image || ""} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg bg-slate-100 object-contain p-1" />
+              <ProductPhoto src={item.product_image || ""} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-xl bg-slate-100 object-contain p-1" />
               <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-slate-900">{item.product_name}</p><p className="text-xs text-slate-500">₹{Number(item.unit_price).toLocaleString("en-IN")} × {item.quantity}</p></div>
               <p className="text-sm font-bold text-slate-900">₹{Number(item.line_total).toLocaleString("en-IN")}</p>
             </li>
@@ -136,10 +136,10 @@ export function OrderDetail({ orderId }: { orderId: string }) {
         {address?.phone && <p className="mt-1 flex gap-2 text-sm text-slate-700"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />{address.phone}</p>}
       </section>
 
-      {error && <p role="alert" className="mt-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</p>}
+      {error && <p role="alert" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</p>}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        {cancellable && <button type="button" disabled={cancelling} onClick={cancelOrder} className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-rose-200 px-5 text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-60"><XCircle className="h-4 w-4" />{cancelling ? "Cancelling…" : "Cancel order"}</button>}
+        {cancellable && <button type="button" disabled={cancelling} onClick={cancelOrder} className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-rose-200 px-5 text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-60"><XCircle className="h-4 w-4" />{cancelling ? "Cancelling…" : "Cancel order"}</button>}
         {!cancellable && !cancelled && order.status !== "delivered" && <p className="text-sm text-slate-500">Need to change something? Call us on <a className="font-semibold text-blue-900" href="tel:+919910252510">+91 99102 52510</a>.</p>}
         <Link href="/user" className="ml-auto text-sm font-semibold text-blue-900 underline underline-offset-4">All my orders</Link>
       </div>

@@ -31,8 +31,8 @@ export function AdminAnalytics() {
     return () => { active = false; };
   }, [token, days]);
 
-  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><ChartNoAxesCombined className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to see analytics</h2><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
-  if (error) return <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{error}</p>;
+  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><ChartNoAxesCombined className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to see analytics</h2><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
+  if (error) return <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{error}</p>;
   if (!data) return <p className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-500">Loading analytics…</p>;
 
   const maxRevenue = Math.max(1, ...data.daily.map((day) => day.revenue));

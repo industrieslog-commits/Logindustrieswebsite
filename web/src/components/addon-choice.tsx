@@ -45,7 +45,7 @@ export function AddonOptions({ product }: { product: Product }) {
       <legend className="text-sm font-semibold text-slate-800">Choose an option</legend>
       {(addon.image || addon.description) && (
         <div className="mt-2 flex gap-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3">
-          {addon.image && <ProductPhoto src={addon.image} alt={addon.name} width={160} height={160} className="h-20 w-20 shrink-0 rounded-lg border border-blue-100 bg-white object-contain p-1" />}
+          {addon.image && <ProductPhoto src={addon.image} alt={addon.name} width={160} height={160} className="h-20 w-20 shrink-0 rounded-xl border border-blue-100 bg-white object-contain p-1" />}
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-800">Optional add-on</p>
             <p className="mt-0.5 text-sm font-semibold text-slate-900">{addon.name} <span className="font-normal text-slate-500">· +{rupees(addon.price)}</span></p>

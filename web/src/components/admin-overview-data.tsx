@@ -59,11 +59,11 @@ export function AdminOverviewData() {
           <ul className="mt-3 divide-y divide-rose-100">{summary.lowStock.map((item) => <li key={item.id} className="flex items-center justify-between gap-3 py-2 text-sm"><Link href="/admin/products" className="min-w-0 truncate font-medium text-slate-900 hover:underline">{item.name}</Link><span className={`shrink-0 font-bold ${item.stock === 0 ? "text-rose-700" : "text-amber-700"}`}>{item.stock === 0 ? "Out of stock" : `${item.stock} left`}</span></li>)}</ul>
         </div>
       )}
-      {error ? <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{error}</p> : !summary && <p className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600">{token ? "Loading store summary…" : "Sign in with an admin account to load live numbers."}</p>}
+      {error ? <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{error}</p> : !summary && <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">{token ? "Loading store summary…" : "Sign in with an admin account to load live numbers."}</p>}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div><h2 className="text-lg font-bold text-slate-950">Quick actions</h2><p className="mt-1 text-sm text-slate-600">Handle home delivery orders and keep the catalog up to date.</p></div>
-          <div className="flex flex-wrap gap-3"><Link href="/admin/orders" className="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900">Manage orders</Link><Link href="/admin/products" className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-800 transition hover:border-slate-500">Manage products</Link></div>
+          <div className="flex flex-wrap gap-3"><Link href="/admin/orders" className="inline-flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900">Manage orders</Link><Link href="/admin/products" className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-800 transition hover:border-slate-500">Manage products</Link></div>
         </div>
       </div>
     </section>

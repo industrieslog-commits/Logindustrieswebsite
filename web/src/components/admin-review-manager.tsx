@@ -57,7 +57,7 @@ export function AdminReviewManager() {
         <MessageSquareText className="h-9 w-9 text-slate-400" />
         <h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage reviews</h2>
         <p className="mt-2 max-w-md text-sm text-slate-600">Admin access is required to approve or reject customer reviews.</p>
-        <Link href="/admin/login" className="mt-5 inline-flex min-h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white">Admin sign in</Link>
+        <Link href="/admin/login" className="mt-5 inline-flex min-h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white">Admin sign in</Link>
       </section>
     );
   }
@@ -67,12 +67,12 @@ export function AdminReviewManager() {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div><h2 className="text-lg font-bold text-slate-950">Product reviews</h2><p className="mt-1 text-sm text-slate-500">{reviews.length} {filter} reviews</p></div>
         <label className="text-xs font-semibold text-slate-500">Filter
-          <select value={filter} onChange={(event) => setFilter(event.target.value as ReviewStatus | "all")} className="ml-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
+          <select value={filter} onChange={(event) => setFilter(event.target.value as ReviewStatus | "all")} className="ml-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
             <option value="pending">Awaiting approval</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All reviews</option>
           </select>
         </label>
       </div>
-      {error && <p role="alert" className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
+      {error && <p role="alert" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
       {!reviews.length ? (
         <div className="rounded-xl border border-dashed border-slate-200 py-12 text-center"><MessageSquareText className="mx-auto h-8 w-8 text-slate-400" /><p className="mt-3 text-sm text-slate-600">{filter === "pending" ? "No reviews are waiting for approval." : "No reviews in this view."}</p></div>
       ) : (
@@ -91,8 +91,8 @@ export function AdminReviewManager() {
                   <p className="mt-2 text-xs text-slate-500">{review.profiles?.full_name || "Customer"} · {new Date(review.created_at).toLocaleDateString("en-IN")} · <span className="capitalize">{review.status}</span></p>
                 </div>
                 <div className="flex shrink-0 gap-2">
-                  {review.status !== "approved" && <button type="button" onClick={() => moderate(review.id, "approved")} aria-label="Approve review" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-emerald-700 px-3 text-xs font-semibold text-white transition hover:bg-emerald-800"><Check className="h-4 w-4" />Approve</button>}
-                  {review.status !== "rejected" && <button type="button" onClick={() => moderate(review.id, "rejected")} aria-label="Reject review" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rose-200 px-3 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"><X className="h-4 w-4" />Reject</button>}
+                  {review.status !== "approved" && <button type="button" onClick={() => moderate(review.id, "approved")} aria-label="Approve review" className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-emerald-700 px-3 text-xs font-semibold text-white transition hover:bg-emerald-800"><Check className="h-4 w-4" />Approve</button>}
+                  {review.status !== "rejected" && <button type="button" onClick={() => moderate(review.id, "rejected")} aria-label="Reject review" className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-rose-200 px-3 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"><X className="h-4 w-4" />Reject</button>}
                 </div>
               </div>
             </article>

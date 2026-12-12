@@ -105,7 +105,7 @@ export default async function ProductsPage({
             </nav>
 
             {result.items.length === 0 ? (
-              <div className="px-4 py-16 text-center"><p className="font-semibold text-slate-800">{searchTerm ? `No products found for “${searchTerm}”` : "No products yet."}</p>{searchTerm && <><p className="mt-1 text-sm text-slate-500">Check the spelling or try a shorter word.</p><Link href="/products" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-blue-900">View all products</Link></>}</div>
+              <div className="px-4 py-16 text-center"><p className="font-semibold text-slate-800">{searchTerm ? `No products found for “${searchTerm}”` : "No products yet."}</p>{searchTerm && <><p className="mt-1 text-sm text-slate-500">Check the spelling or try a shorter word.</p><Link href="/products" className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-blue-900">View all products</Link></>}</div>
             ) : (
               <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 sm:gap-4 sm:p-4 xl:grid-cols-4">
                 {result.items.map((product) => <ProductCard key={product.id} product={product} />)}

@@ -15,7 +15,7 @@ function isActive(pathname: string, href: string) {
 }
 
 const iconButton =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-900";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-900";
 
 export function SiteHeader() {
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -28,7 +28,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-blue-100 bg-white/95 shadow-[0_4px_18px_-16px_rgba(16,43,67,0.5)] backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-8">
-        <Link href="/" aria-label="LOG Industries home" className="flex shrink-0 items-center rounded-lg">
+        <Link href="/" aria-label="LOG Industries home" className="flex shrink-0 items-center rounded-xl">
           <BrandLogo compact />
         </Link>
 

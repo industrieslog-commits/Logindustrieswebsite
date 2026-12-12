@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
             {submitting ? "Signing in..." : "Sign in"}
           </button>
 
-          {message && <p role="alert" className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-center text-xs leading-5 text-amber-100">{message}</p>}
+          {message && <p role="alert" className="rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-center text-xs leading-5 text-amber-100">{message}</p>}
         </form>
 
         {process.env.NODE_ENV !== "production" && (

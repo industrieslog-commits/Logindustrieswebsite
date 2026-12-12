@@ -241,52 +241,52 @@ function ProductEditorForm({
           }}
           required
           maxLength={200}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm"
+          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm"
         />
       </label>
       <label className="text-xs font-semibold text-slate-600 sm:col-span-2">Tagline (optional, shown under the name)
-        <input name="tagline" maxLength={200} defaultValue={product?.tagline ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="tagline" maxLength={200} defaultValue={product?.tagline ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
       <label className="text-xs font-semibold text-slate-600 sm:col-span-2">YouTube video link (optional, shown on the product page)
-        <input name="video_url" type="url" inputMode="url" placeholder="https://www.youtube.com/watch?v=..." defaultValue={product?.videoUrl ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="video_url" type="url" inputMode="url" placeholder="https://www.youtube.com/watch?v=..." defaultValue={product?.videoUrl ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
       <label className="text-xs font-semibold text-slate-600">Slug
-        <input name="slug" value={slug} onChange={(event) => setSlug(event.currentTarget.value)} required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="slug" value={slug} onChange={(event) => setSlug(event.currentTarget.value)} required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
       <label className="text-xs font-semibold text-slate-600">Category
-        <select name="category_slug" value={categorySlug} onChange={(event) => setCategorySlug(event.currentTarget.value)} required className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm">
+        <select name="category_slug" value={categorySlug} onChange={(event) => setCategorySlug(event.currentTarget.value)} required className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm">
           {categories.map((category) => <option key={category.slug} value={category.slug}>{category.name}</option>)}
         </select>
       </label>
       <label className="text-xs font-semibold text-slate-600">Price (blank = quote)
-        <input name="price" type="number" min="0" step="0.01" defaultValue={product?.price ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="price" type="number" min="0" step="0.01" defaultValue={product?.price ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
       <label className="text-xs font-semibold text-slate-600">Original price
-        <input name="original_price" type="number" min="0" step="0.01" defaultValue={product?.originalPrice ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="original_price" type="number" min="0" step="0.01" defaultValue={product?.originalPrice ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
       <label className="text-xs font-semibold text-slate-600">Stock
-        <input name="stock" type="number" min="0" step="1" defaultValue={product?.stock ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="stock" type="number" min="0" step="1" defaultValue={product?.stock ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
       <fieldset className="sm:col-span-2">
         <legend className="mb-1.5 text-xs font-semibold text-slate-600">Stock status</legend>
         <div className="flex flex-wrap gap-2">
           {([["available", "Available"], ["coming_soon", "Coming soon"], ["sold_out", "Sold out"]] as const).map(([value, label]) =>
-            <button key={value} type="button" aria-pressed={availability === value} onClick={() => setAvailability(value)} className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${availability === value ? "border-brand bg-brand text-white" : "border-slate-300 bg-white text-slate-700"}`}>{label}</button>)}
+            <button key={value} type="button" aria-pressed={availability === value} onClick={() => setAvailability(value)} className={`min-h-9 rounded-xl border px-3 text-xs font-semibold ${availability === value ? "border-brand bg-brand text-white" : "border-slate-300 bg-white text-slate-700"}`}>{label}</button>)}
         </div>
       </fieldset>
       <label className="text-xs font-semibold text-slate-600">Add-on name (optional, e.g. Electric Lock)
-        <input name="addon_name" maxLength={100} defaultValue={product?.addon?.name ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="addon_name" maxLength={100} defaultValue={product?.addon?.name ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
       <label className="text-xs font-semibold text-slate-600">Add-on extra price (₹)
-        <input name="addon_price" type="number" min="0" step="0.01" defaultValue={product?.addon?.price ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <input name="addon_price" type="number" min="0" step="0.01" defaultValue={product?.addon?.price ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
       </label>
-      <div className="grid gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:col-span-2 sm:grid-cols-[auto_1fr]">
+      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-3 sm:col-span-2 sm:grid-cols-[auto_1fr]">
         <div>
           <p className="text-xs font-semibold text-slate-600">Add-on photo (optional)</p>
           <div className="mt-1.5 flex items-center gap-3">
             {addonImage
-              ? <ProductPhoto src={addonImage} alt="" width={96} height={96} className="h-24 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
-              : <div className="grid h-24 w-24 place-items-center rounded-lg border border-dashed border-slate-300 text-[10px] text-slate-400">No photo</div>}
+              ? <ProductPhoto src={addonImage} alt="" width={96} height={96} className="h-24 w-24 rounded-xl border border-slate-200 bg-white object-contain p-1" />
+              : <div className="grid h-24 w-24 place-items-center rounded-xl border border-dashed border-slate-300 text-[10px] text-slate-400">No photo</div>}
             <div className="flex flex-col gap-2">
               <label className="inline-flex min-h-9 cursor-pointer items-center border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-cyan-800">
                 {uploadingAddon ? "Uploading..." : addonImage ? "Change photo" : "Choose photo"}
@@ -297,7 +297,7 @@ function ProductEditorForm({
           </div>
         </div>
         <label className="text-xs font-semibold text-slate-600">Add-on description (optional, e.g. what the cover fits and its material)
-          <textarea name="addon_description" rows={4} maxLength={1000} defaultValue={product?.addon?.description ?? ""} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+          <textarea name="addon_description" rows={4} maxLength={1000} defaultValue={product?.addon?.description ?? ""} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
         </label>
       </div>
       <div className="sm:col-span-2">
@@ -308,24 +308,24 @@ function ProductEditorForm({
             <button type="button" onClick={() => insertInDescription("- ")} className="min-h-8 border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-700">+ Bullet</button>
           </div>
         </div>
-        <textarea ref={descriptionRef} id={`description-${product?.id ?? "new"}`} name="description" rows={10} maxLength={10000} defaultValue={product?.description ?? ""} placeholder={"## Key features\n- Automatic motor control\n- Easy installation\n\n## About\nShort description here."} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+        <textarea ref={descriptionRef} id={`description-${product?.id ?? "new"}`} name="description" rows={10} maxLength={10000} defaultValue={product?.description ?? ""} placeholder={"## Key features\n- Automatic motor control\n- Easy installation\n\n## About\nShort description here."} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
         <p className="mt-1 text-xs text-slate-500">Start a line with ## for a section heading, or - for a bullet point.</p>
       </div>
 
       <fieldset className="sm:col-span-2">
         <legend className="mb-2 text-xs font-semibold text-slate-600">FAQs (optional)</legend>
-        {faqs.map((faq, index) => <div key={faq.key} className="mb-3 rounded-lg border border-slate-200 bg-white p-3">
+        {faqs.map((faq, index) => <div key={faq.key} className="mb-3 rounded-xl border border-slate-200 bg-white p-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-600">FAQ {index + 1}</span>
-            <button type="button" onClick={() => setFaqs((current) => current.filter((item) => item.key !== faq.key))} aria-label={`Delete FAQ ${index + 1}`} className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-red-200 px-3 text-xs font-semibold text-red-700 transition hover:bg-red-50">
+            <button type="button" onClick={() => setFaqs((current) => current.filter((item) => item.key !== faq.key))} aria-label={`Delete FAQ ${index + 1}`} className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-red-200 px-3 text-xs font-semibold text-red-700 transition hover:bg-red-50">
               <Trash2 className="h-3.5 w-3.5" />Delete
             </button>
           </div>
           <label className="mt-2 block text-xs font-semibold text-slate-600">Question
-            <input required maxLength={300} value={faq.question} onChange={(event) => updateFaq(faq.key, "question", event.target.value)} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+            <input required maxLength={300} value={faq.question} onChange={(event) => updateFaq(faq.key, "question", event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
           </label>
           <label className="mt-2 block text-xs font-semibold text-slate-600">Answer
-            <textarea required rows={2} maxLength={2000} value={faq.answer} onChange={(event) => updateFaq(faq.key, "answer", event.target.value)} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
+            <textarea required rows={2} maxLength={2000} value={faq.answer} onChange={(event) => updateFaq(faq.key, "answer", event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
           </label>
         </div>)}
         <button type="button" disabled={faqs.length >= 20} onClick={() => setFaqs((current) => [...current, { question: "", answer: "", key: crypto.randomUUID() }])} className="inline-flex min-h-9 items-center gap-1.5 border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-cyan-800 disabled:opacity-60">
@@ -360,12 +360,12 @@ function ProductEditorForm({
         <input name="is_active" type="checkbox" defaultChecked={product?.active !== false} className="h-4 w-4 accent-cyan-800" />
         Active on storefront
       </label>
-      {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800 sm:col-span-2">{formError}</p>}
+      {formError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800 sm:col-span-2">{formError}</p>}
       <div className="flex flex-wrap gap-2 sm:col-span-2">
-        <button disabled={saving || uploading || uploadingAddon} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">
+        <button disabled={saving || uploading || uploadingAddon} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">
           <Save className="h-4 w-4" />{saving ? "Saving..." : product ? "Save changes" : "Create product"}
         </button>
-        {onCancel && <button type="button" onClick={onCancel} className="min-h-11 rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-700">Cancel</button>}
+        {onCancel && <button type="button" onClick={onCancel} className="min-h-11 rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700">Cancel</button>}
       </div>
     </form>
   );
@@ -420,7 +420,7 @@ export function AdminProductManager() {
           <h2 className="text-lg font-bold text-slate-950">{live ? "Product catalog" : "Catalog preview"}</h2>
           <p className="mt-1 text-sm text-slate-500">{live ? `${items.length} products from the connected database.` : "Preview only until admin sign-in and Supabase are configured."}</p>
         </div>
-        {token && <button type="button" onClick={() => setShowCreate((current) => !current)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900">
+        {token && <button type="button" onClick={() => setShowCreate((current) => !current)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900">
           {showCreate ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{showCreate ? "Close" : "Add product"}
         </button>}
       </div>
@@ -428,30 +428,30 @@ export function AdminProductManager() {
       <label className="relative mb-5 block">
         <span className="sr-only">Search products</span>
         <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products" className="min-h-11 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products" className="min-h-11 w-full rounded-xl border border-slate-300 pl-9 pr-3 text-sm outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
       </label>
 
-      {error && <p role="alert" className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
+      {error && <p role="alert" className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
       {showCreate && token && <div className="mb-6">
         <ProductEditorForm token={token} onSaved={async () => { setShowCreate(false); await reload(token); }} onCancel={() => setShowCreate(false)} onError={setError} />
       </div>}
 
-      {!visibleItems.length ? <p className="rounded-lg border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-500">No products in the catalog.</p> : <div className="divide-y divide-slate-200">
+      {!visibleItems.length ? <p className="rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-500">No products in the catalog.</p> : <div className="divide-y divide-slate-200">
         {visibleItems.map((product) => <div key={product.id} className="py-4">
           {token ? <div>
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <ProductPhoto src={product.images?.[0] || product.image} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg bg-slate-100 object-contain p-1" />
+                <ProductPhoto src={product.images?.[0] || product.image} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-xl bg-slate-100 object-contain p-1" />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-slate-900">{product.name}</p>
                   <p className="mt-0.5 text-xs text-slate-500">{product.category} · {product.price != null ? `₹${product.price.toLocaleString("en-IN")}` : "Price on request"} · {product.active === false ? "Hidden" : "Live"}{product.stock != null ? ` · ${product.stock} in stock` : ""}{product.availability === "coming_soon" ? " · Coming soon" : product.availability === "sold_out" ? " · Sold out" : ""}</p>
                 </div>
               </div>
               <div className="flex shrink-0 gap-2">
-                <button type="button" onClick={() => setEditingId(editingId === product.id ? null : product.id)} aria-expanded={editingId === product.id} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
+                <button type="button" onClick={() => setEditingId(editingId === product.id ? null : product.id)} aria-expanded={editingId === product.id} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-300 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
                   {editingId === product.id ? <X className="h-3.5 w-3.5" /> : <Pencil className="h-3.5 w-3.5" />}{editingId === product.id ? "Close" : "Edit"}
                 </button>
-                <button type="button" onClick={() => void deleteProduct(product)} aria-label={`Permanently delete ${product.name}`} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-red-200 px-3 text-xs font-semibold text-red-700 transition hover:bg-red-50">
+                <button type="button" onClick={() => void deleteProduct(product)} aria-label={`Permanently delete ${product.name}`} className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-red-200 px-3 text-xs font-semibold text-red-700 transition hover:bg-red-50">
                   <Trash2 className="h-3.5 w-3.5" /><span className="hidden sm:inline">Delete</span>
                 </button>
               </div>

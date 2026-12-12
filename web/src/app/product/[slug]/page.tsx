@@ -113,7 +113,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <AddonOptions product={product} />
 
             <div className="mt-6"><PurchaseActions product={product} /></div>
-            {product.price == null && <p className="mt-3 rounded-lg bg-blue-50 p-3 text-xs leading-5 text-slate-600">Add it to your cart to request the current price. Checkout is available once the price is confirmed.</p>}
+            {product.price == null && <p className="mt-3 rounded-xl bg-blue-50 p-3 text-xs leading-5 text-slate-600">Add it to your cart to request the current price. Checkout is available once the price is confirmed.</p>}
 
             <ul className="mt-6 grid gap-3 sm:grid-cols-3">
               <li className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-3 text-sm font-medium text-slate-800"><Truck className="h-4 w-4 shrink-0 text-blue-800" />Home Delivery</li>
