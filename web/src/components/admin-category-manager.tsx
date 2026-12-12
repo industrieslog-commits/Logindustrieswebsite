@@ -69,7 +69,7 @@ function CategoryRow({ category, token, onChanged, onError }: { category: Catego
         <label className="text-xs font-semibold text-slate-600">Order<input value={order} onChange={(event) => setOrder(event.target.value)} type="number" step="1" className={input} /></label>
       </div>
       <div className="flex items-center gap-2">
-        {dirty && <button type="button" disabled={busy || !name.trim()} onClick={save} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#102b43] px-4 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"><Save className="h-4 w-4" />Save</button>}
+        {dirty && <button type="button" disabled={busy || !name.trim()} onClick={save} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"><Save className="h-4 w-4" />Save</button>}
         <button type="button" disabled={busy} onClick={remove} aria-label={`Delete ${category.name}`} className="inline-flex min-h-11 items-center rounded-lg border border-red-200 px-3 text-red-700 hover:bg-red-50 disabled:opacity-60"><Trash2 className="h-4 w-4" /></button>
       </div>
       <p className="w-full text-xs text-slate-500">Link: /products?category={category.slug}</p>
@@ -109,7 +109,7 @@ export function AdminCategoryManager() {
     } catch (reason) { setError(reason instanceof Error ? reason.message : "Could not add category."); } finally { setCreating(false); }
   }
 
-  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><Tags className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage categories</h2><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
+  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><Tags className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage categories</h2><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
@@ -117,7 +117,7 @@ export function AdminCategoryManager() {
       <p className="mt-1 text-sm text-slate-500">These appear on the homepage and as filters on the products page. The image is shown in the homepage carousel — if you leave it empty, a product photo is used.</p>
       <form onSubmit={create} className="mt-5 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
         <label className="min-w-0 flex-1 text-xs font-semibold text-slate-600">New category name<input name="name" required maxLength={120} placeholder="e.g. Water Level Sensors" className={input} /></label>
-        <button disabled={creating} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"><Plus className="h-4 w-4" />{creating ? "Adding…" : "Add category"}</button>
+        <button disabled={creating} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"><Plus className="h-4 w-4" />{creating ? "Adding…" : "Add category"}</button>
       </form>
       {error && <p role="alert" className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
       {loading ? <p className="py-10 text-center text-sm text-slate-500">Loading…</p> : <ul className="mt-4 divide-y divide-slate-100">{items.map((category) => <CategoryRow key={`${category.slug}-${version}`} category={category} token={token} onChanged={() => setVersion((current) => current + 1)} onError={setError} />)}</ul>}

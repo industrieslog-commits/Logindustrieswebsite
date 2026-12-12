@@ -9,7 +9,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand-logo ${compact ? "compact" : ""}`}>
       {imageFailed ? (
-        <span className="text-lg font-bold text-[#102b43]">LOG Industries</span>
+        <span className="text-lg font-bold text-brand">LOG Industries</span>
       ) : (
         <Image
           src="/logindustries.png"

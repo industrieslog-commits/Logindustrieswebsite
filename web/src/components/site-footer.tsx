@@ -9,7 +9,7 @@ export function SiteFooter() {
   const informationLinks = quickLinks.slice(3);
 
   return (
-    <footer className="relative overflow-hidden border-t border-cyan-300/20 bg-gradient-to-br from-[#0a1d30] via-[#102b43] to-[#164767] text-white">
+    <footer className="relative overflow-hidden border-t border-cyan-300/20 bg-gradient-to-br from-brand-deep via-brand to-brand-soft text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:px-6 md:grid-cols-2 md:gap-x-8 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-14">
         <div className="md:col-span-2 lg:col-span-4">
@@ -21,14 +21,14 @@ export function SiteFooter() {
             LOG Industries brings together smart water controllers, sanitizer dispensers, smartphone security locks, and automatic door closers.
           </p>
           <div className="mt-6 flex items-center gap-3" aria-label="Social media">
-            <a href="https://www.instagram.com/industrieslog/" target="_blank" rel="noreferrer" aria-label="LOG Industries on Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-cyan-300 hover:text-[#102b43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200">
+            <a href="https://www.instagram.com/industrieslog/" target="_blank" rel="noreferrer" aria-label="LOG Industries on Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-cyan-300 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
                 <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
                 <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
                 <circle cx="18" cy="6" r="1" fill="currentColor" />
               </svg>
             </a>
-            <a href="https://www.facebook.com/61578339340286/" target="_blank" rel="noreferrer" aria-label="LOG Industries on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-cyan-300 hover:text-[#102b43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200">
+            <a href="https://www.facebook.com/61578339340286/" target="_blank" rel="noreferrer" aria-label="LOG Industries on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-cyan-300 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200">
               <span aria-hidden="true" className="text-lg font-bold leading-none">f</span>
             </a>
           </div>
@@ -59,7 +59,7 @@ export function SiteFooter() {
             <li className="flex items-start gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-cyan-200" /><a className="break-all transition-colors hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200" href="mailto:industrieslog@gmail.com">industrieslog@gmail.com</a></li>
             <li className="flex items-start gap-3"><MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-cyan-200" /><a className="transition-colors hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200" href="https://wa.me/919910252540" target="_blank" rel="noreferrer">WhatsApp +91 99102 52540</a></li>
             <li className="flex items-start gap-3 leading-6"><MapPin className="mt-1 h-4 w-4 shrink-0 text-cyan-200" /><span>172 Chand Nagar, New Delhi – 110018</span></li>
-            <li className="pt-1"><Link href="/contact" className="inline-flex min-h-10 items-center rounded-full border border-cyan-200/40 px-4 font-semibold text-cyan-100 transition duration-200 hover:border-cyan-200 hover:bg-cyan-200 hover:text-[#102b43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200">Contact us <span aria-hidden="true" className="ml-2">→</span></Link></li>
+            <li className="pt-1"><Link href="/contact" className="inline-flex min-h-10 items-center rounded-full border border-cyan-200/40 px-4 font-semibold text-cyan-100 transition duration-200 hover:border-cyan-200 hover:bg-cyan-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200">Contact us <span aria-hidden="true" className="ml-2">→</span></Link></li>
           </ul>
         </div>
       </div>

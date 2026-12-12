@@ -54,7 +54,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
 
   if (isAdmin) {
     return (
-      <div className="flex min-h-screen flex-col bg-[#f5f7f9]">
+      <div className="flex min-h-screen flex-col bg-surface">
         <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
           <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8">
             <Link href="/admin" aria-label="Admin dashboard" className="flex min-w-0 items-center gap-4">

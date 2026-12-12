@@ -74,7 +74,7 @@ export function ProductSearch({ onNavigate, autoFocus = false, compact = false }
         )}
         {compact
           ? <button type="submit" aria-label="Search" className="absolute right-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-md text-blue-800 transition hover:bg-blue-50"><Search className="h-4 w-4" /></button>
-          : <button type="submit" className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-[#102b43] px-4 text-sm font-semibold text-white transition hover:bg-blue-900">Search</button>}
+          : <button type="submit" className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900">Search</button>}
       </form>
 
       {showPanel && (

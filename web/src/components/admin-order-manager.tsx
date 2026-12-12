@@ -145,7 +145,7 @@ export function AdminOrderManager() {
     }
   }
 
-  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><ClipboardList className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage orders</h2><p className="mt-2 max-w-md text-sm text-slate-600">An admin account is required to view or update customer orders.</p><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
+  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><ClipboardList className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage orders</h2><p className="mt-2 max-w-md text-sm text-slate-600">An admin account is required to view or update customer orders.</p><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
 
   return (
     <section className="min-w-0 space-y-4">
@@ -164,7 +164,7 @@ export function AdminOrderManager() {
         <div role="tablist" aria-label="Filter orders" className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1">
           {filters.map((item) => (
             <button key={item.value} type="button" role="tab" aria-selected={filter === item.value} onClick={() => setFilter(item.value)}
-              className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition ${filter === item.value ? "border-[#102b43] bg-[#102b43] text-white" : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50"}`}>
+              className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition ${filter === item.value ? "border-brand bg-brand text-white" : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50"}`}>
               {item.label}
               <span className={`rounded-full px-1.5 text-xs ${filter === item.value ? "bg-white/20" : "bg-slate-100 text-slate-600"}`}>{counts[item.value] ?? 0}</span>
             </button>
@@ -216,7 +216,7 @@ export function AdminOrderManager() {
                     </ul>
                     <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
                       <span className="text-sm text-slate-500">Total · <span className={`font-semibold capitalize ${paymentStyles[order.payment_status]}`}>Payment {order.payment_status}</span></span>
-                      <span className="text-lg font-extrabold text-[#102b43]">₹{Number(order.total).toLocaleString("en-IN")}</span>
+                      <span className="text-lg font-extrabold text-brand">₹{Number(order.total).toLocaleString("en-IN")}</span>
                     </div>
                   </div>
                 </div>
@@ -225,7 +225,7 @@ export function AdminOrderManager() {
                 <OrderNote order={order} busy={busy} onSave={(note) => update(order, { admin_note: note })} />
 
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-                  {step && <button type="button" disabled={busy} onClick={() => update(order, { status: step.status })} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#102b43] px-4 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60"><CheckCircle2 className="h-4 w-4" />{busy ? "Updating…" : step.label}</button>}
+                  {step && <button type="button" disabled={busy} onClick={() => update(order, { status: step.status })} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60"><CheckCircle2 className="h-4 w-4" />{busy ? "Updating…" : step.label}</button>}
                   {order.status !== "cancelled" && order.payment_status !== "paid" && order.payment_status !== "refunded" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "paid" })} className="inline-flex min-h-11 items-center rounded-lg border border-emerald-300 px-4 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-60">Mark payment received</button>}
                   {order.payment_status === "paid" && order.status === "cancelled" && <button type="button" disabled={busy} onClick={() => update(order, { payment_status: "refunded" })} className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60">Mark refunded</button>}
                   <button type="button" onClick={() => printSlip(order)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"><Printer className="h-4 w-4" />Packing slip</button>
@@ -253,7 +253,7 @@ function OrderNote({ order, busy, onSave }: { order: AdminOrder; busy: boolean; 
       <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Internal note <span className="font-normal normal-case tracking-normal">(only your team sees this)</span>
         <textarea value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={1000} rows={2} placeholder="e.g. Customer asked to deliver after 6 pm" className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200" />
       </label>
-      {draft.trim() !== saved.trim() && <button type="button" disabled={busy} onClick={() => onSave(draft)} className="mt-2 inline-flex min-h-10 items-center rounded-lg bg-[#102b43] px-4 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60">Save note</button>}
+      {draft.trim() !== saved.trim() && <button type="button" disabled={busy} onClick={() => onSave(draft)} className="mt-2 inline-flex min-h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60">Save note</button>}
     </div>
   );
 }

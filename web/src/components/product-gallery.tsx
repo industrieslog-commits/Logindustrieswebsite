@@ -38,7 +38,7 @@ export function ProductGallery({ images, name, badge }: { images: string[]; name
               aria-label={`Show product photo ${index + 1}`}
               aria-pressed={selected === index}
               onClick={() => setSelected(index)}
-              className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-slate-50 transition ${selected === index ? "border-[#102b43] shadow-[0_0_0_2px_rgba(16,43,67,0.15)]" : "border-slate-200 hover:border-slate-400"}`}
+              className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-slate-50 transition ${selected === index ? "border-brand shadow-[0_0_0_2px_rgba(16,43,67,0.15)]" : "border-slate-200 hover:border-slate-400"}`}
             >
               <ProductPhoto src={image} alt="" width={64} height={64} className="h-full w-full object-cover" />
             </button>

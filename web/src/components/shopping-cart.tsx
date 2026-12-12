@@ -133,7 +133,7 @@ export function ShoppingCartPage() {
         <section className="bg-white px-6 py-16 text-center shadow-[0_1px_2px_rgba(15,23,42,0.12)] sm:rounded-md">
           <h2 className="text-lg font-semibold text-slate-900">Your cart is empty</h2>
           <p className="mt-2 text-sm text-slate-600">Add a product from the catalog to start an order.</p>
-          <Link href="/products" className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-[#102b43] px-6 text-sm font-semibold text-white transition hover:bg-blue-900">Browse products</Link>
+          <Link href="/products" className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-brand px-6 text-sm font-semibold text-white transition hover:bg-blue-900">Browse products</Link>
         </section>
       ) : (
         <div className="grid items-start gap-3 lg:grid-cols-[1.5fr_0.8fr]">
@@ -150,7 +150,7 @@ export function ShoppingCartPage() {
                   {unavailableLabel(product) ? <p role="alert" className="mt-1 text-xs font-semibold text-rose-700">{unavailableLabel(product)}. Please remove it.</p>
                     : product.stock != null && quantityOf(line.productId) > product.stock && <p role="alert" className="mt-1 text-xs font-semibold text-rose-700">Only {product.stock} available. Reduce the quantity.</p>}
                   <div className="mt-3 flex items-center gap-2">
-                    <button type="button" aria-label={`Decrease ${product.name} quantity`} onClick={() => setCartQuantity(line.productId, line.quantity - 1, line.withAddon)} className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-slate-700 transition hover:bg-slate-100"><Minus className="h-3.5 w-3.5" /></button>
+                    <button type="button" aria-label={`Decrease ${product.name} quantity`} disabled={line.quantity <= 1} onClick={() => setCartQuantity(line.productId, line.quantity - 1, line.withAddon)} className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"><Minus className="h-3.5 w-3.5" /></button>
                     <span aria-label="Quantity" className="min-w-6 text-center text-sm font-semibold">{line.quantity}</span>
                     <button type="button" aria-label={`Increase ${product.name} quantity`} disabled={product.stock != null && quantityOf(line.productId) >= product.stock} onClick={() => setCartQuantity(line.productId, line.quantity + 1, line.withAddon)} className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"><Plus className="h-3.5 w-3.5" /></button>
                     <button type="button" onClick={() => removeCartItem(line.productId, line.withAddon)} className="ml-2 inline-flex min-h-10 items-center gap-1 px-1 text-xs font-medium text-slate-500 hover:text-red-700"><Trash2 className="h-3.5 w-3.5" />Remove</button>
@@ -191,9 +191,9 @@ export function ShoppingCartPage() {
                 <label className="block text-xs font-medium text-slate-600">PIN code<input required inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} title="6-digit PIN code" value={address.postalCode} onChange={(event) => setAddress((current) => ({ ...current, postalCode: event.target.value }))} autoComplete="postal-code" className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-3 text-base text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" /></label>
               </div>
               {token ? (
-                <button type="submit" disabled={submitting || !cartProducts.length || quoteItems.length > 0 || stockProblems.length > 0 || belowMinimum} className="min-h-12 w-full rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-50">{submitting ? "Submitting order..." : quoteItems.length ? "Price confirmation required" : stockProblems.length ? "Adjust quantities to continue" : belowMinimum ? `Minimum order ₹${storeConfig.minOrder.toLocaleString("en-IN")}` : "Place order · home delivery"}</button>
+                <button type="submit" disabled={submitting || !cartProducts.length || quoteItems.length > 0 || stockProblems.length > 0 || belowMinimum} className="min-h-12 w-full rounded-lg bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-50">{submitting ? "Submitting order..." : quoteItems.length ? "Price confirmation required" : stockProblems.length ? "Adjust quantities to continue" : belowMinimum ? `Minimum order ₹${storeConfig.minOrder.toLocaleString("en-IN")}` : "Place order · home delivery"}</button>
               ) : (
-                <Link href="/user?next=/cart" className="flex min-h-12 items-center justify-center rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white transition hover:bg-blue-900">Sign in to place order</Link>
+                <Link href="/user?next=/cart" className="flex min-h-12 items-center justify-center rounded-lg bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900">Sign in to place order</Link>
               )}
               {message && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs leading-5 text-amber-900">{message}</p>}
             </form>

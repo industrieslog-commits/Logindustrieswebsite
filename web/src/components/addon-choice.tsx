@@ -25,7 +25,7 @@ export function ProductPrice({ product }: { product: Product }) {
   const discount = original != null && original > price ? Math.round((1 - price / original) * 100) : 0;
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
-      <span className="text-3xl font-bold tracking-tight text-[#102b43]">{rupees(price)}</span>
+      <span className="text-3xl font-bold tracking-tight text-brand">{rupees(price)}</span>
       {original != null && original > price && <span className="text-lg text-slate-400 line-through">{rupees(original)}</span>}
       {discount > 0 && <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">Save {discount}%</span>}
     </div>
@@ -55,7 +55,7 @@ export function AddonOptions({ product }: { product: Product }) {
       )}
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {options.map((option) => (
-          <label key={String(option.value)} className={`cursor-pointer rounded-xl border p-3 text-sm transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue-700 ${withAddon === option.value ? "border-[#102b43] bg-blue-50" : "border-slate-200 bg-white hover:border-blue-300"}`}>
+          <label key={String(option.value)} className={`cursor-pointer rounded-xl border p-3 text-sm transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue-700 ${withAddon === option.value ? "border-brand bg-blue-50" : "border-slate-200 bg-white hover:border-blue-300"}`}>
             <input type="radio" name="addon" checked={withAddon === option.value} onChange={() => setWithAddon(option.value)} className="sr-only" />
             <span className="block font-semibold text-slate-900">{option.label}</span>
             <span className="mt-0.5 block text-xs text-slate-500">{option.note}</span>

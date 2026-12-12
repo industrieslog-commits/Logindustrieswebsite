@@ -85,14 +85,14 @@ export default async function HomePage() {
             <p className="fade-up inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-800 shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" /> LOG Industries · Smart hardware
             </p>
-            <h1 className="fade-up mt-5 max-w-xl font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.02] tracking-tight text-[#101c2c] sm:text-6xl" style={{ animationDelay: "120ms" }}>
+            <h1 className="fade-up mt-5 max-w-xl font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl" style={{ animationDelay: "120ms" }}>
               Stop tank overflow. <span className="text-blue-800">Secure every entrance.</span>
             </h1>
             <p className="fade-up mt-5 max-w-lg text-base leading-7 text-slate-600" style={{ animationDelay: "240ms" }}>
               Reliable water controllers, smart locks, sanitizer dispensers, and hydraulic door closers for homes and businesses in New Delhi.
             </p>
             <div className="fade-up mt-7 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
-              <Link href="/products" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#102b43] px-7 text-sm font-semibold uppercase tracking-wide text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-900">
+              <Link href="/products" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-brand px-7 text-sm font-semibold uppercase tracking-wide text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-900">
                 Shop products <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-slate-300 bg-white/80 px-7 text-sm font-semibold uppercase tracking-wide text-slate-800 transition duration-200 hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">
@@ -117,7 +117,7 @@ export default async function HomePage() {
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {orderSteps.map((step, index) => (
             <li key={step} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#102b43] text-sm font-bold text-white">{index + 1}</span>
+              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white">{index + 1}</span>
               <span className="text-sm font-semibold text-slate-800">{step}</span>
             </li>
           ))}
@@ -146,7 +146,7 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[#102b43] px-7 text-sm font-semibold text-[#102b43] transition hover:bg-[#102b43] hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
+          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-brand px-7 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
         </div>
       </section>
 
@@ -160,7 +160,7 @@ export default async function HomePage() {
               {featured.map((product, index) => <Reveal key={product.id} delay={(index % 4) * 90} className="h-full"><ProductCard product={product} /></Reveal>)}
             </div>
           )}
-          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[#102b43] px-7 text-sm font-semibold text-[#102b43] transition hover:bg-[#102b43] hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
+          <Reveal className="mt-10 text-center"><Link href="/products" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-brand px-7 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">View All Products <ArrowRight className="h-4 w-4" /></Link></Reveal>
         </div>
       </section>
 
@@ -172,7 +172,7 @@ export default async function HomePage() {
                 <ProductPhoto src={aboutImage} alt="LOG Industries products" width={800} height={1000} className="h-full w-full object-cover" />
               </div>
               <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-5 py-4 shadow-xl sm:left-8">
-                <p className="text-2xl font-bold text-[#102b43]">{categories.length}</p>
+                <p className="text-2xl font-bold text-brand">{categories.length}</p>
                 <p className="text-xs font-medium text-slate-500">Product ranges</p>
               </div>
             </div>
@@ -190,11 +190,11 @@ export default async function HomePage() {
               ].map((stat) => (
                 <div key={stat.label} className="rounded-2xl border border-slate-200 bg-white px-3 py-4">
                   <dt className="text-xs text-slate-500">{stat.label}</dt>
-                  <dd className="mt-1 text-xl font-bold text-[#102b43]">{stat.value}</dd>
+                  <dd className="mt-1 text-xl font-bold text-brand">{stat.value}</dd>
                 </div>
               ))}
             </dl>
-            <Link href="/about" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#102b43] px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-900">Learn more about us <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/about" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-900">Learn more about us <ArrowRight className="h-4 w-4" /></Link>
           </Reveal>
         </div>
       </section>

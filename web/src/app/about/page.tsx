@@ -51,14 +51,14 @@ export default async function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <p className="fade-up inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-xs font-bold text-blue-800 shadow-sm"><BadgeCheck className="h-3.5 w-3.5" />Our Story</p>
-            <h1 className="fade-up mt-5 font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.05] tracking-tight text-[#101c2c] sm:text-6xl" style={{ animationDelay: "120ms" }}>
+            <h1 className="fade-up mt-5 font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl" style={{ animationDelay: "120ms" }}>
               Practical Hardware for Everyday Spaces
             </h1>
             <p className="fade-up mt-5 max-w-xl text-base leading-7 text-slate-600" style={{ animationDelay: "240ms" }}>
               LOG Industries is a unit of Raja Engineering Works in New Delhi. We bring together smart water controllers, sanitizer dispensers, smartphone security locks and automatic door closers for homes, workplaces and other spaces.
             </p>
             <div className="fade-up mt-7 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
-              <Link href="/products" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#102b43] px-6 text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition hover:-translate-y-0.5 hover:bg-blue-900">Shop Products <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/products" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgba(16,43,67,0.65)] transition hover:-translate-y-0.5 hover:bg-blue-900">Shop Products <ArrowRight className="h-4 w-4" /></Link>
               <Link href="/contact" className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-blue-700 hover:text-blue-900">Get in Touch</Link>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default async function AboutPage() {
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-5 py-12 text-center sm:px-8 lg:grid-cols-4">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 90}>
-              <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-[#102b43] [font-variant-numeric:lining-nums] sm:text-5xl">{stat.value}</dd>
+              <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-brand [font-variant-numeric:lining-nums] sm:text-5xl">{stat.value}</dd>
               <dt className="mt-2 text-sm text-slate-500">{stat.label}</dt>
             </Reveal>
           ))}
@@ -155,12 +155,12 @@ export default async function AboutPage() {
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0a1d30] via-[#102b43] to-[#164767] px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-deep via-brand to-brand-soft px-6 py-12 text-center text-white sm:px-12 sm:py-16">
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
             <h2 className="relative font-[family-name:var(--font-display)] text-4xl font-semibold sm:text-5xl">Need help choosing a product?</h2>
             <p className="relative mx-auto mt-4 max-w-xl text-base leading-7 text-slate-200/90">Talk to our team. We will help you pick the right controller, lock, dispenser or door closer.</p>
             <div className="relative mt-7 flex flex-wrap items-center justify-center gap-3">
-              <a href="tel:+919910252510" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-[#102b43] transition hover:-translate-y-0.5 hover:bg-cyan-50"><PhoneCall className="h-4 w-4" />Call +91 99102 52510</a>
+              <a href="tel:+919910252510" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-brand transition hover:-translate-y-0.5 hover:bg-cyan-50"><PhoneCall className="h-4 w-4" />Call +91 99102 52510</a>
               <a href="https://wa.me/919910252540" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/40 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"><MessageCircle className="h-4 w-4" />WhatsApp us</a>
               <Link href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/40 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10">Contact page <ArrowRight className="h-4 w-4" /></Link>
             </div>

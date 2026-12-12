@@ -7,11 +7,23 @@
   --li-navy-2: #0d2d56;
   --li-cyan: #56d4ff;
   --li-cyan-soft: rgba(86, 212, 255, 0.2);
+
+  /* Brand palette: change these once and the whole storefront follows. */
+  --brand: #102b43;
+  --brand-deep: #0a1d30;
+  --brand-soft: #164767;
+  --ink: #101c2c;
+  --surface: #f5f7f9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

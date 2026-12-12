@@ -47,7 +47,7 @@ export default function ForgotPasswordPage() {
               <label className="block text-sm font-medium text-slate-700">Email address
                 <input name="email" type="email" required autoComplete="email" className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3 text-base outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" />
               </label>
-              <button disabled={busy} className="min-h-12 w-full rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">{busy ? "Sending…" : "Send reset link"}</button>
+              <button disabled={busy} className="min-h-12 w-full rounded-lg bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">{busy ? "Sending…" : "Send reset link"}</button>
               {error && <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">{error}</p>}
             </form>
           </>

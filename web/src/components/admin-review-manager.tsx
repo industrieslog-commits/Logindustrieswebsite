@@ -57,7 +57,7 @@ export function AdminReviewManager() {
         <MessageSquareText className="h-9 w-9 text-slate-400" />
         <h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to manage reviews</h2>
         <p className="mt-2 max-w-md text-sm text-slate-600">Admin access is required to approve or reject customer reviews.</p>
-        <Link href="/admin/login" className="mt-5 inline-flex min-h-10 items-center rounded-lg bg-[#102b43] px-4 text-sm font-semibold text-white">Admin sign in</Link>
+        <Link href="/admin/login" className="mt-5 inline-flex min-h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white">Admin sign in</Link>
       </section>
     );
   }

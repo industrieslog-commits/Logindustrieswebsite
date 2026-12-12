@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="relative z-10 mt-3 pt-1">
           {product.addon && !unavailable
-            ? <Link href={href} className="inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-[#102b43] bg-white px-4 text-sm font-semibold text-[#102b43] transition hover:bg-blue-50">Choose options</Link>
+            ? <Link href={href} className="inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-brand bg-white px-4 text-sm font-semibold text-brand transition hover:bg-blue-50">Choose options</Link>
             : <AddToCartButton product={product} compact />}
         </div>
       </div>

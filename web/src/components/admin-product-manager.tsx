@@ -271,7 +271,7 @@ function ProductEditorForm({
         <legend className="mb-1.5 text-xs font-semibold text-slate-600">Stock status</legend>
         <div className="flex flex-wrap gap-2">
           {([["available", "Available"], ["coming_soon", "Coming soon"], ["sold_out", "Sold out"]] as const).map(([value, label]) =>
-            <button key={value} type="button" aria-pressed={availability === value} onClick={() => setAvailability(value)} className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${availability === value ? "border-[#102b43] bg-[#102b43] text-white" : "border-slate-300 bg-white text-slate-700"}`}>{label}</button>)}
+            <button key={value} type="button" aria-pressed={availability === value} onClick={() => setAvailability(value)} className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${availability === value ? "border-brand bg-brand text-white" : "border-slate-300 bg-white text-slate-700"}`}>{label}</button>)}
         </div>
       </fieldset>
       <label className="text-xs font-semibold text-slate-600">Add-on name (optional, e.g. Electric Lock)
@@ -362,7 +362,7 @@ function ProductEditorForm({
       </label>
       {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800 sm:col-span-2">{formError}</p>}
       <div className="flex flex-wrap gap-2 sm:col-span-2">
-        <button disabled={saving || uploading || uploadingAddon} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">
+        <button disabled={saving || uploading || uploadingAddon} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-60">
           <Save className="h-4 w-4" />{saving ? "Saving..." : product ? "Save changes" : "Create product"}
         </button>
         {onCancel && <button type="button" onClick={onCancel} className="min-h-11 rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-700">Cancel</button>}
@@ -420,7 +420,7 @@ export function AdminProductManager() {
           <h2 className="text-lg font-bold text-slate-950">{live ? "Product catalog" : "Catalog preview"}</h2>
           <p className="mt-1 text-sm text-slate-500">{live ? `${items.length} products from the connected database.` : "Preview only until admin sign-in and Supabase are configured."}</p>
         </div>
-        {token && <button type="button" onClick={() => setShowCreate((current) => !current)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#102b43] px-4 text-sm font-semibold text-white transition hover:bg-blue-900">
+        {token && <button type="button" onClick={() => setShowCreate((current) => !current)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-900">
           {showCreate ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{showCreate ? "Close" : "Add product"}
         </button>}
       </div>

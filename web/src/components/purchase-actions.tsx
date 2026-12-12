@@ -53,7 +53,7 @@ export function PurchaseActions({ product }: { product: Product }) {
           type="button"
           disabled={unavailable !== null}
           onClick={() => { if (put()) setAdded(true); }}
-          className={`inline-flex h-12 min-w-[150px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold text-white shadow-sm transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none ${added ? "bg-emerald-700" : "bg-[#102b43] hover:bg-blue-900"}`}
+          className={`inline-flex h-12 min-w-[150px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold text-white shadow-sm transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none ${added ? "bg-emerald-700" : "bg-brand hover:bg-blue-900"}`}
         >
           {added ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
           {unavailable ?? (added ? "Added" : "Add to Cart")}
@@ -62,7 +62,7 @@ export function PurchaseActions({ product }: { product: Product }) {
           type="button"
           disabled={unavailable !== null}
           onClick={() => { if (put()) router.push("/cart"); }}
-          className="inline-flex h-12 min-w-[130px] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#102b43] bg-white px-5 text-base font-semibold text-[#102b43] transition hover:bg-blue-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400 disabled:hover:bg-white"
+          className="inline-flex h-12 min-w-[130px] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-brand bg-white px-5 text-base font-semibold text-brand transition hover:bg-blue-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400 disabled:hover:bg-white"
         >
           <Zap className="h-4 w-4" />Buy Now
         </button>

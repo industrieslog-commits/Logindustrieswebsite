@@ -23,7 +23,7 @@ export function ProductVideo({ videoId, name }: { videoId: string; name: string 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100" />
             <span className="absolute inset-0 grid place-items-center">
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-white/95 text-[#102b43] shadow-lg transition group-hover:scale-105">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-white/95 text-brand shadow-lg transition group-hover:scale-105">
                 <Play className="ml-1 h-7 w-7 fill-current" />
               </span>
             </span>

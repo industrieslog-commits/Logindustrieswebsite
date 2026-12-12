@@ -59,7 +59,7 @@ export default async function ProductsPage({
     const query = params.toString();
     return query ? `/products?${query}` : "/products";
   };
-  const chip = (active: boolean) => `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${active ? "border-[#102b43] bg-[#102b43] text-white" : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"}`;
+  const chip = (active: boolean) => `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${active ? "border-brand bg-brand text-white" : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"}`;
 
   return (
     <main className="min-h-screen bg-white pb-10">
@@ -105,7 +105,7 @@ export default async function ProductsPage({
             </nav>
 
             {result.items.length === 0 ? (
-              <div className="px-4 py-16 text-center"><p className="font-semibold text-slate-800">{searchTerm ? `No products found for “${searchTerm}”` : "No products yet."}</p>{searchTerm && <><p className="mt-1 text-sm text-slate-500">Check the spelling or try a shorter word.</p><Link href="/products" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white hover:bg-blue-900">View all products</Link></>}</div>
+              <div className="px-4 py-16 text-center"><p className="font-semibold text-slate-800">{searchTerm ? `No products found for “${searchTerm}”` : "No products yet."}</p>{searchTerm && <><p className="mt-1 text-sm text-slate-500">Check the spelling or try a shorter word.</p><Link href="/products" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-blue-900">View all products</Link></>}</div>
             ) : (
               <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 sm:gap-4 sm:p-4 xl:grid-cols-4">
                 {result.items.map((product) => <ProductCard key={product.id} product={product} />)}

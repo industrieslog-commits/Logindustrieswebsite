@@ -12,7 +12,7 @@ const messages = [
 export function AnnouncementBar() {
   const loop = [...messages, ...messages, ...messages, ...messages];
   return (
-    <div className="marquee overflow-hidden bg-[#102b43] text-white" role="region" aria-label="Store announcements">
+    <div className="marquee overflow-hidden bg-brand text-white" role="region" aria-label="Store announcements">
       <p className="px-4 py-2 text-center text-xs font-medium text-cyan-50 sm:hidden">Home delivery · Orders confirmed by phone</p>
       <div className="marquee-track hidden w-max items-center py-2 text-xs font-medium sm:flex">
         {loop.map(({ icon: Icon, text }, index) => (

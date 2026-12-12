@@ -33,14 +33,14 @@ export function AdminEnquiryManager() {
     } catch (reason) { setError(reason instanceof Error ? reason.message : "Could not update enquiry."); }
   }
 
-  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><Inbox className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to see enquiries</h2><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#102b43] px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
+  if (!token) return <section className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center"><Inbox className="h-9 w-9 text-slate-400" /><h2 className="mt-4 text-lg font-semibold text-slate-950">Sign in to see enquiries</h2><Link href="/admin/login" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white">Admin sign in</Link></section>;
 
   const visible = items.filter((item) => item.status === filter);
   return (
     <section className="space-y-4">
       <div className="flex gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         {(["new", "handled"] as const).map((value) => (
-          <button key={value} type="button" onClick={() => setFilter(value)} aria-pressed={filter === value} className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold ${filter === value ? "border-[#102b43] bg-[#102b43] text-white" : "border-slate-200 text-slate-700 hover:bg-blue-50"}`}>
+          <button key={value} type="button" onClick={() => setFilter(value)} aria-pressed={filter === value} className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold ${filter === value ? "border-brand bg-brand text-white" : "border-slate-200 text-slate-700 hover:bg-blue-50"}`}>
             {value === "new" ? "New" : "Handled"}<span className={`rounded-full px-1.5 text-xs ${filter === value ? "bg-white/20" : "bg-slate-100"}`}>{items.filter((item) => item.status === value).length}</span>
           </button>
         ))}
@@ -55,7 +55,7 @@ export function AdminEnquiryManager() {
           <div className="mt-4 flex flex-wrap gap-2">
             {item.phone && <><a href={`tel:${item.phone}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-blue-50"><Phone className="h-4 w-4" />{item.phone}</a><a href={`https://wa.me/91${item.phone.slice(-10)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><MessageCircle className="h-4 w-4" />WhatsApp</a></>}
             {item.email && <a href={`mailto:${item.email}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-blue-50"><Mail className="h-4 w-4" />{item.email}</a>}
-            <button type="button" onClick={() => mark(item, item.status === "new" ? "handled" : "new")} className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#102b43] px-4 text-sm font-semibold text-white hover:bg-blue-900"><CheckCircle2 className="h-4 w-4" />{item.status === "new" ? "Mark handled" : "Reopen"}</button>
+            <button type="button" onClick={() => mark(item, item.status === "new" ? "handled" : "new")} className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-blue-900"><CheckCircle2 className="h-4 w-4" />{item.status === "new" ? "Mark handled" : "Reopen"}</button>
           </div>
         </article>
       ))}
