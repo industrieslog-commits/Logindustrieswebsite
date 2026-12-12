@@ -81,6 +81,19 @@ export default function PrivacyPolicyPage() {
             "We may update this policy from time to time. The updated version will be posted on this page.",
           ],
         },
+        {
+          title: "9. LOG smartlock iPhone app",
+          paragraphs: [
+            "This section applies to the LOG smartlock iPhone app (“the app”), offered by LOG Industries, a unit of Raja Engineering Works, New Delhi.",
+            <><strong>Data we collect:</strong> When you create an account we collect your email address and a unique user ID. When you add a lock we store the lock name and room name you enter, the lock&apos;s device ID and its status (online or offline, locked or unlocked). We do not collect your location, contacts, photos or payment details through the app.</>,
+            <><strong>How we use it:</strong> We use this data only to run the app: to create and secure your account, to show your locks and to send lock and unlock commands. We do not use it for advertising or tracking, and we do not sell it.</>,
+            <><strong>Service providers:</strong> Google Firebase (Authentication and Cloud Firestore) stores your account and lock data. Lock commands and status messages travel through an MQTT messaging service. These providers handle data only to run the app.</>,
+            <><strong>Bluetooth:</strong> The app uses Bluetooth only to find your lock during setup. The Wi-Fi name and password you enter are sent directly to the lock over Bluetooth. We do not store them on our servers.</>,
+            <><strong>Retention and deleting your account:</strong> We keep your data while your account is active. You can delete your account inside the app: open the ⋯ menu, tap Delete Account and enter your password. This permanently deletes your account and your locks. You can also email {emailLink} to ask for deletion.</>,
+            <><strong>Age:</strong> You must be 18 or older to create an account in the app.</>,
+            <><strong>Contact:</strong> {emailLink} | {phoneLink}.</>,
+          ],
+        },
       ]}
     />
   );
