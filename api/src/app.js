@@ -972,18 +972,27 @@ let googleSummaryCache = { at: 0, value: null };
 app.get("/api/google-summary", async (req, res) => {
   const key = process.env.GOOGLE_PLACES_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
-  if (!key || !placeId) return res.json({ rating: null, count: null });
+  if (!key || !placeId) return res.json({ rating: null, count: null, reviews: [] });
   if (googleSummaryCache.value && Date.now() - googleSummaryCache.at < 6 * 3_600_000) return res.json(googleSummaryCache.value);
   try {
     const response = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`, {
-      headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": "rating,userRatingCount" },
+      headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": "rating,userRatingCount,reviews" },
     });
-    if (!response.ok) return res.json(googleSummaryCache.value || { rating: null, count: null });
+    if (!response.ok) return res.json(googleSummaryCache.value || { rating: null, count: null, reviews: [] });
     const body = await response.json();
-    googleSummaryCache = { at: Date.now(), value: { rating: body.rating ?? null, count: body.userRatingCount ?? null } };
+    // Google returns at most five reviews; keep only the fields the storefront shows.
+    const reviews = (Array.isArray(body.reviews) ? body.reviews : [])
+      .map((review) => ({
+        author: review.authorAttribution?.displayName || "Google user",
+        rating: Number(review.rating) || 0,
+        text: review.text?.text || review.originalText?.text || "",
+        when: review.relativePublishTimeDescription || "",
+      }))
+      .filter((review) => review.rating >= 4 && review.text.trim());
+    googleSummaryCache = { at: Date.now(), value: { rating: body.rating ?? null, count: body.userRatingCount ?? null, reviews } };
     res.json(googleSummaryCache.value);
   } catch {
-    res.json(googleSummaryCache.value || { rating: null, count: null });
+    res.json(googleSummaryCache.value || { rating: null, count: null, reviews: [] });
   }
 });
 

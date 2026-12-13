@@ -9,14 +9,17 @@ import { googleProfileUrl } from "@/lib/google-reviews";
 // Shown until (or unless) the API returns the live Google numbers.
 const fallbackSummary = { rating: 5.0, count: 23 };
 
+type GoogleReview = { author: string; rating: number; text: string; when: string };
+
 export function GoogleReviewsSection() {
   const [summary, setSummary] = useState(fallbackSummary);
+  const [reviews, setReviews] = useState<GoogleReview[]>([]);
 
   useEffect(() => {
     let active = true;
     fetch(`${getApiBaseUrl()}/api/google-summary`)
       .then((response) => (response.ok ? response.json() : null))
-      .then((body) => { if (active && typeof body?.rating === "number" && typeof body?.count === "number") setSummary({ rating: body.rating, count: body.count }); })
+      .then((body) => { if (active && typeof body?.rating === "number" && typeof body?.count === "number") setSummary({ rating: body.rating, count: body.count }); if (active && Array.isArray(body?.reviews)) setReviews(body.reviews.slice(0, 5)); })
       .catch(() => {});
     return () => { active = false; };
   }, []);
@@ -53,6 +56,19 @@ export function GoogleReviewsSection() {
           </a>
         </div>
       </div>
+      {reviews.length > 0 && (
+        <ul className="mx-auto grid max-w-7xl gap-4 px-5 pb-10 sm:grid-cols-2 sm:px-8 sm:pb-12 lg:grid-cols-3">
+          {reviews.slice(0, 3).map((review, index) => (
+            <li key={`${review.author}-${index}`} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5">
+              <span className="flex gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
+                {Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" className={`h-4 w-4 ${star < review.rating ? "fill-amber-400 text-amber-400" : "text-slate-300"}`} />)}
+              </span>
+              <p className="mt-3 line-clamp-5 text-sm leading-6 text-slate-700">&ldquo;{review.text}&rdquo;</p>
+              <p className="mt-auto pt-4 text-sm font-semibold text-slate-900">{review.author}{review.when && <span className="ml-2 text-xs font-normal text-slate-500">{review.when}</span>}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
