@@ -967,33 +967,31 @@ async function emailCustomerAboutStatus(orderId, status) {
   }
 }
 
-// Google rating shown in the storefront; falls back to the static values when no API key is configured.
-let googleSummaryCache = { at: 0, value: null };
-app.get("/api/google-summary", async (req, res) => {
-  const key = process.env.GOOGLE_PLACES_API_KEY;
-  const placeId = process.env.GOOGLE_PLACE_ID;
-  if (!key || !placeId) return res.json({ rating: null, count: null, reviews: [] });
-  if (googleSummaryCache.value && Date.now() - googleSummaryCache.at < 6 * 3_600_000) return res.json(googleSummaryCache.value);
+// Latest approved customer reviews across all products, for the storefront reviews section.
+app.get("/api/reviews", requireDatabase, async (req, res, next) => {
   try {
-    const response = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`, {
-      headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": "rating,userRatingCount,reviews" },
+    const { data, error } = await serviceClient.from("product_reviews")
+      .select("id, rating, title, body, created_at, profiles(full_name), products(name, slug, is_active)")
+      .eq("status", "approved").order("created_at", { ascending: false }).limit(60);
+    if (error) return next(error);
+    const visible = data.filter((review) => review.products?.is_active !== false);
+    const count = visible.length;
+    const average = count ? Math.round((visible.reduce((sum, review) => sum + review.rating, 0) / count) * 10) / 10 : null;
+    res.json({
+      average,
+      count,
+      items: visible.slice(0, 6).map((review) => ({
+        id: review.id,
+        rating: review.rating,
+        title: review.title,
+        body: review.body,
+        customer_name: review.profiles?.full_name?.trim().split(/\s+/)[0] || "Verified customer",
+        product_name: review.products?.name || "",
+        product_slug: review.products?.slug || "",
+        created_at: review.created_at,
+      })),
     });
-    if (!response.ok) return res.json(googleSummaryCache.value || { rating: null, count: null, reviews: [] });
-    const body = await response.json();
-    // Google returns at most five reviews; keep only the fields the storefront shows.
-    const reviews = (Array.isArray(body.reviews) ? body.reviews : [])
-      .map((review) => ({
-        author: review.authorAttribution?.displayName || "Google user",
-        rating: Number(review.rating) || 0,
-        text: review.text?.text || review.originalText?.text || "",
-        when: review.relativePublishTimeDescription || "",
-      }))
-      .filter((review) => review.rating >= 4 && review.text.trim());
-    googleSummaryCache = { at: Date.now(), value: { rating: body.rating ?? null, count: body.userRatingCount ?? null, reviews } };
-    res.json(googleSummaryCache.value);
-  } catch {
-    res.json(googleSummaryCache.value || { rating: null, count: null, reviews: [] });
-  }
+  } catch (error) { next(error); }
 });
 
 app.use((req, res) => res.status(404).json({ error: "Route not found." }));

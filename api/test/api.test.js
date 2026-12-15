@@ -281,10 +281,7 @@ test("customers are only emailed for meaningful order status changes", async () 
   assert.equal((await sendOrderStatusEmail({ order: { id: "1", order_number: "LI-1" }, to: undefined, status: "shipped" })).reason, "no-template");
 });
 
-test("Google summary falls back to nulls without an API key", async () => {
-  const saved = [process.env.GOOGLE_PLACES_API_KEY, process.env.GOOGLE_PLACE_ID];
-  delete process.env.GOOGLE_PLACES_API_KEY; delete process.env.GOOGLE_PLACE_ID;
-  const body = await (await fetch(`${baseUrl}/api/google-summary`)).json();
-  assert.deepEqual(body, { rating: null, count: null, reviews: [] });
-  [process.env.GOOGLE_PLACES_API_KEY, process.env.GOOGLE_PLACE_ID] = saved.map((value) => value ?? "");
+test("storefront reviews need the database", async () => {
+  const response = await fetch(`${baseUrl}/api/reviews`);
+  assert.equal(response.status, 503);
 });
