@@ -88,6 +88,11 @@ function validateProductReview(input) {
 
 app.locals.validateProductReview = validateProductReview;
 
+// Admin-added reviews carry their own display name; customer reviews show the first name only.
+function reviewerDisplayName(review) {
+  return review.reviewer_name?.trim() || review.profiles?.full_name?.trim().split(/\s+/)[0] || "Verified customer";
+}
+
 const maxTaglineLength = 200;
 const maxFaqs = 20;
 const maxAddonDescriptionLength = 1000;
@@ -442,7 +447,7 @@ app.get("/api/products/:slug/reviews", requireDatabase, async (req, res, next) =
     if (!product) return res.status(404).json({ error: "Product not found." });
 
     const { data, error, count } = await serviceClient.from("product_reviews")
-      .select("id, rating, title, body, created_at, profiles(full_name)", { count: "exact" })
+      .select("id, rating, title, body, created_at, reviewer_name, user_id, profiles(full_name)", { count: "exact" })
       .eq("product_id", product.id).eq("status", "approved").order("created_at", { ascending: false });
     if (error) return next(error);
     res.json({
@@ -451,8 +456,8 @@ app.get("/api/products/:slug/reviews", requireDatabase, async (req, res, next) =
         rating: review.rating,
         title: review.title,
         body: review.body,
-        customer_name: review.profiles?.full_name?.trim().split(/\s+/)[0] || "Verified customer",
-        verified_purchase: true,
+        customer_name: reviewerDisplayName(review),
+        verified_purchase: Boolean(review.user_id),
         created_at: review.created_at,
       })),
       count: count || 0,
@@ -784,12 +789,46 @@ app.get("/api/admin/reviews", requireDatabase, admin, async (req, res, next) => 
   }
   try {
     let query = serviceClient.from("product_reviews")
-      .select("id, rating, title, body, status, created_at, profiles(full_name), products(name, slug)")
+      .select("id, rating, title, body, status, created_at, reviewer_name, profiles(full_name), products(name, slug)")
       .order("created_at", { ascending: false });
     if (req.query.status) query = query.eq("status", String(req.query.status));
     const { data, error } = await query;
     if (error) return next(error);
     res.json({ items: data, count: data.length });
+  } catch (error) { next(error); }
+});
+
+app.post("/api/admin/reviews", requireDatabase, admin, async (req, res, next) => {
+  const { product_id: productId, reviewer_name: reviewerName, review_date: reviewDate } = req.body || {};
+  const validated = validateProductReview(req.body);
+  if (validated.error) return res.status(400).json({ error: validated.error });
+  if (typeof productId !== "string" || !productId) return res.status(400).json({ error: "Choose a product." });
+  const name = typeof reviewerName === "string" ? reviewerName.trim() : "";
+  if (name.length < 2 || name.length > 80) return res.status(400).json({ error: "Reviewer name must be between 2 and 80 characters." });
+  let createdAt;
+  if (reviewDate) {
+    const parsed = new Date(reviewDate);
+    if (Number.isNaN(parsed.getTime()) || parsed > new Date()) return res.status(400).json({ error: "Review date must be a valid date that is not in the future." });
+    createdAt = parsed.toISOString();
+  }
+  try {
+    const { data, error } = await serviceClient.from("product_reviews")
+      .insert({ product_id: productId, reviewer_name: name, ...validated.value, status: "approved", ...(createdAt ? { created_at: createdAt } : {}) })
+      .select("id, rating, title, body, status, created_at, reviewer_name, profiles(full_name), products(name, slug)").single();
+    if (error) {
+      if (error.code === "23503") return res.status(404).json({ error: "Product not found." });
+      return next(error);
+    }
+    res.status(201).json({ item: data });
+  } catch (error) { next(error); }
+});
+
+app.delete("/api/admin/reviews/:id", requireDatabase, admin, async (req, res, next) => {
+  try {
+    const { data, error } = await serviceClient.from("product_reviews").delete().eq("id", req.params.id).select("id").maybeSingle();
+    if (error) return next(error);
+    if (!data) return res.status(404).json({ error: "Review not found." });
+    res.status(204).end();
   } catch (error) { next(error); }
 });
 
@@ -801,7 +840,7 @@ app.patch("/api/admin/reviews/:id", requireDatabase, admin, async (req, res, nex
   try {
     const { data, error } = await serviceClient.from("product_reviews")
       .update({ status }).eq("id", req.params.id)
-      .select("id, rating, title, body, status, created_at, profiles(full_name), products(name, slug)").maybeSingle();
+      .select("id, rating, title, body, status, created_at, reviewer_name, profiles(full_name), products(name, slug)").maybeSingle();
     if (error) return next(error);
     if (!data) return res.status(404).json({ error: "Review not found." });
     res.json({ item: data });
@@ -971,7 +1010,7 @@ async function emailCustomerAboutStatus(orderId, status) {
 app.get("/api/reviews", requireDatabase, async (req, res, next) => {
   try {
     const { data, error } = await serviceClient.from("product_reviews")
-      .select("id, rating, title, body, created_at, profiles(full_name), products(name, slug, is_active)")
+      .select("id, rating, title, body, created_at, reviewer_name, profiles(full_name), products(name, slug, is_active)")
       .eq("status", "approved").order("created_at", { ascending: false }).limit(60);
     if (error) return next(error);
     const visible = data.filter((review) => review.products?.is_active !== false);
@@ -985,7 +1024,7 @@ app.get("/api/reviews", requireDatabase, async (req, res, next) => {
         rating: review.rating,
         title: review.title,
         body: review.body,
-        customer_name: review.profiles?.full_name?.trim().split(/\s+/)[0] || "Verified customer",
+        customer_name: reviewerDisplayName(review),
         product_name: review.products?.name || "",
         product_slug: review.products?.slug || "",
         created_at: review.created_at,

@@ -285,3 +285,8 @@ test("storefront reviews need the database", async () => {
   const response = await fetch(`${baseUrl}/api/reviews`);
   assert.equal(response.status, 503);
 });
+
+test("admin review creation fails closed without Supabase", async () => {
+  const response = await fetch(`${baseUrl}/api/admin/reviews`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  assert.equal(response.status, 503);
+});
