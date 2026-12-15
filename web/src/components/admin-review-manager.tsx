@@ -27,6 +27,7 @@ export function AdminReviewManager() {
   const [products, setProducts] = useState<{ id: string; name: string }[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
   const [form, setForm] = useState({ product_id: "", reviewer_name: "", rating: 5, title: "", body: "", review_date: "" });
 
   useEffect(() => {
@@ -51,12 +52,17 @@ export function AdminReviewManager() {
     event.preventDefault();
     if (!token) return;
     setSaving(true);
+    setNotice("");
+    setError("");
     try {
       const result = await adminRequest<{ item: AdminReview }>("/api/admin/reviews", token, {
         method: "POST",
         body: JSON.stringify({ ...form, review_date: form.review_date || undefined }),
       });
-      if (filter === "all" || filter === "approved") setReviews((current) => [result.item, ...current]);
+      // New reviews go live at once, so show them under "Approved" instead of the pending list.
+      if (filter === "approved" || filter === "all") setReviews((current) => [result.item, ...current]);
+      else setFilter("approved");
+      setNotice(`Review by ${result.item.reviewer_name || "customer"} is now live on the site.`);
       setForm({ product_id: form.product_id, reviewer_name: "", rating: 5, title: "", body: "", review_date: "" });
       setShowForm(false);
       setError("");
@@ -143,6 +149,7 @@ export function AdminReviewManager() {
           <div className="sm:col-span-2"><button type="submit" disabled={saving} className="inline-flex min-h-10 items-center rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60">{saving ? "Saving…" : "Publish review"}</button><span className="ml-3 text-xs text-slate-500">Goes live immediately.</span></div>
         </form>
       )}
+      {notice && <p role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">{notice}</p>}
       {error && <p role="alert" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
       {!reviews.length ? (
         <div className="rounded-xl border border-dashed border-slate-200 py-12 text-center"><MessageSquareText className="mx-auto h-8 w-8 text-slate-400" /><p className="mt-3 text-sm text-slate-600">{filter === "pending" ? "No reviews are waiting for approval." : "No reviews in this view."}</p></div>
