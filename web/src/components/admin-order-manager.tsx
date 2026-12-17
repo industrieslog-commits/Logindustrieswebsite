@@ -14,6 +14,7 @@ type AdminOrder = {
   order_number: string;
   status: OrderStatus;
   payment_status: PaymentStatus;
+  payment_method?: string;
   total: number;
   created_at: string;
   shipping_address: { phone?: string; address?: string; city?: string; postal_code?: string } | null;
@@ -215,7 +216,7 @@ export function AdminOrderManager() {
                       {order.order_items.map((item, index) => <li key={index} className="flex justify-between gap-3"><span className="min-w-0">{item.product_name}</span><span className="shrink-0 font-semibold">× {item.quantity}</span></li>)}
                     </ul>
                     <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
-                      <span className="text-sm text-slate-500">Total · <span className={`font-semibold capitalize ${paymentStyles[order.payment_status]}`}>Payment {order.payment_status}</span></span>
+                      <span className="text-sm text-slate-500">Total · <span className={`font-semibold capitalize ${paymentStyles[order.payment_status]}`}>Payment {order.payment_status}</span> · {order.payment_method === "online" ? "Online" : "COD"}</span>
                       <span className="text-lg font-extrabold text-brand">₹{Number(order.total).toLocaleString("en-IN")}</span>
                     </div>
                   </div>
@@ -272,7 +273,7 @@ function PackingSlip({ order }: { order: AdminOrder }) {
       <table className="mt-6 w-full border-collapse text-sm"><thead><tr className="border-b-2 border-black text-left"><th className="py-2">Item</th><th className="py-2 text-right">Qty</th><th className="py-2 text-right">Amount</th></tr></thead>
         <tbody>{order.order_items.map((item, index) => <tr key={index} className="border-b border-slate-300"><td className="py-2">{item.product_name}</td><td className="py-2 text-right">{item.quantity}</td><td className="py-2 text-right">{item.line_total != null ? `₹${Number(item.line_total).toLocaleString("en-IN")}` : ""}</td></tr>)}</tbody></table>
       <p className="mt-4 text-right text-lg font-bold">Total: ₹{Number(order.total).toLocaleString("en-IN")}</p>
-      <p className="mt-1 text-right text-sm">Payment: {order.payment_status === "paid" ? "Paid" : "To be collected on delivery"}</p>
+      <p className="mt-1 text-right text-sm">Payment: {order.payment_status === "paid" ? "Paid" : order.payment_method === "online" ? "Online payment pending" : "To be collected on delivery"}</p>
       {order.admin_note && <p className="mt-6 text-sm"><span className="font-bold">Note:</span> {order.admin_note}</p>}
     </div>
   );

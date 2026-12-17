@@ -290,3 +290,23 @@ test("admin review creation fails closed without Supabase", async () => {
   const response = await fetch(`${baseUrl}/api/admin/reviews`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
   assert.equal(response.status, 503);
 });
+
+test("Razorpay signatures are verified and tampering is rejected", async () => {
+  const { createHmac } = require("node:crypto");
+  const { verifyPaymentSignature, verifyWebhookSignature, toPaise } = require("../src/razorpay");
+  const good = createHmac("sha256", "secret").update("order_1|pay_1").digest("hex");
+  assert.equal(verifyPaymentSignature({ orderId: "order_1", paymentId: "pay_1", signature: good }, "secret"), true);
+  assert.equal(verifyPaymentSignature({ orderId: "order_1", paymentId: "pay_2", signature: good }, "secret"), false);
+  assert.equal(verifyPaymentSignature({ orderId: "order_1", paymentId: "pay_1", signature: "bad" }, "secret"), false);
+  assert.equal(verifyPaymentSignature({ orderId: "order_1", paymentId: "pay_1", signature: good }, ""), false);
+  const body = '{"event":"payment.captured"}';
+  const hook = createHmac("sha256", "whsec").update(body).digest("hex");
+  assert.equal(verifyWebhookSignature(body, hook, "whsec"), true);
+  assert.equal(verifyWebhookSignature(body + " ", hook, "whsec"), false);
+  assert.equal(toPaise(1499.5), 149950);
+});
+
+test("the Razorpay webhook rejects unsigned calls", async () => {
+  const response = await fetch(`${baseUrl}/api/payments/razorpay-webhook`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  assert.ok([400, 503].includes(response.status));
+});

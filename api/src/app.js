@@ -7,6 +7,7 @@ const { randomUUID } = require("node:crypto");
 const { authClient, configured, serviceClient } = require("./supabase");
 const { authenticate } = require("./middleware/auth");
 const { notifyAdminEnquiry, notifyAdminNewOrder, sendCustomerConfirmation, sendMail, sendOrderStatusEmail } = require("./mailer");
+const { createRazorpayOrder, razorpayConfig, verifyPaymentSignature, verifyWebhookSignature } = require("./razorpay");
 const { computeDeliveryFee, customerCancellable, readStoreConfig, validateDeliveryAddress, validateEnquiry } = require("./validation");
 
 const app = express();
@@ -34,7 +35,11 @@ app.use(cors({
 }));
 // Product saves carry the description and FAQs, so they need more room than other requests.
 app.use("/api/admin/products", express.json({ limit: "256kb" }));
-app.use(express.json({ limit: "32kb" }));
+// The Razorpay webhook signature is computed over the exact bytes received, so keep them.
+app.use(express.json({
+  limit: "32kb",
+  verify(req, res, buffer) { if (req.originalUrl.startsWith("/api/payments/razorpay-webhook")) req.rawBody = buffer.toString("utf8"); },
+}));
 app.use("/api", rateLimit({ windowMs: 60_000, limit: 180, standardHeaders: "draft-8", legacyHeaders: false }));
 
 const authLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false });
@@ -374,7 +379,7 @@ app.get("/api/auth/google", authLimiter, requireDatabase, async (req, res, next)
 
 app.get("/api/store-config", (req, res) => {
   const { minOrder, servicePinPrefixes, deliveryFee, freeDeliveryAbove, currency } = readStoreConfig();
-  res.json({ minOrder, servicePinPrefixes, deliveryFee, freeDeliveryAbove, currency });
+  res.json({ minOrder, servicePinPrefixes, deliveryFee, freeDeliveryAbove, currency, onlinePayment: razorpayConfig().enabled });
 });
 
 app.get("/api/categories", requireDatabase, async (req, res, next) => {
@@ -487,7 +492,7 @@ app.patch("/api/account/profile", requireDatabase, customer, async (req, res, ne
 app.get("/api/account/orders", requireDatabase, customer, async (req, res, next) => {
   try {
     const { data, error } = await serviceClient.from("orders")
-      .select("id, order_number, status, payment_status, currency, subtotal, shipping_fee, total, shipping_address, created_at, order_items(id, product_name, product_image, quantity, unit_price, line_total)")
+      .select("id, order_number, status, payment_status, payment_method, currency, subtotal, shipping_fee, total, shipping_address, created_at, order_items(id, product_name, product_image, quantity, unit_price, line_total)")
       .eq("user_id", req.user.id).order("created_at", { ascending: false });
     if (error) return next(error);
     res.json({ items: data, count: data.length });
@@ -497,11 +502,77 @@ app.get("/api/account/orders", requireDatabase, customer, async (req, res, next)
 app.get("/api/account/orders/:id", requireDatabase, customer, async (req, res, next) => {
   try {
     const { data, error } = await serviceClient.from("orders")
-      .select("id, order_number, status, payment_status, currency, subtotal, shipping_fee, total, shipping_address, created_at, order_items(id, product_name, product_image, quantity, unit_price, line_total)")
+      .select("id, order_number, status, payment_status, payment_method, currency, subtotal, shipping_fee, total, shipping_address, created_at, order_items(id, product_name, product_image, quantity, unit_price, line_total)")
       .eq("id", req.params.id).eq("user_id", req.user.id).maybeSingle();
     if (error) return next(error);
     if (!data) return res.status(404).json({ error: "Order not found." });
     res.json({ item: data, cancellable: customerCancellable.has(data.status) });
+  } catch (error) { next(error); }
+});
+
+// Creates (or reuses) the Razorpay order for one of our orders and returns what Checkout needs.
+async function startOnlinePayment(order) {
+  const config = razorpayConfig();
+  let razorpayOrderId = order.razorpay_order_id;
+  if (!razorpayOrderId) {
+    const created = await createRazorpayOrder({ amountRupees: order.total, receipt: order.order_number, notes: { order_id: order.id, order_number: order.order_number } }, config);
+    razorpayOrderId = created.id;
+    const { error } = await serviceClient.from("orders").update({ razorpay_order_id: razorpayOrderId, payment_method: "online" }).eq("id", order.id);
+    if (error) throw error;
+  }
+  return { key_id: config.keyId, razorpay_order_id: razorpayOrderId, amount: Math.round(Number(order.total) * 100), currency: "INR", order_number: order.order_number };
+}
+
+app.post("/api/account/orders/:id/pay", requireDatabase, customer, async (req, res, next) => {
+  if (!razorpayConfig().enabled) return res.status(503).json({ error: "Online payment is not available right now." });
+  try {
+    const { data: order, error } = await serviceClient.from("orders")
+      .select("id, order_number, status, payment_status, total, razorpay_order_id").eq("id", req.params.id).eq("user_id", req.user.id).maybeSingle();
+    if (error) return next(error);
+    if (!order) return res.status(404).json({ error: "Order not found." });
+    if (order.status === "cancelled") return res.status(409).json({ error: "This order was cancelled." });
+    if (order.payment_status === "paid") return res.status(409).json({ error: "This order is already paid." });
+    res.json({ payment: await startOnlinePayment(order) });
+  } catch (error) {
+    if (error.status === 502) return res.status(502).json({ error: error.message });
+    next(error);
+  }
+});
+
+app.post("/api/account/orders/:id/verify-payment", requireDatabase, customer, async (req, res, next) => {
+  const { razorpay_order_id: razorpayOrderId, razorpay_payment_id: paymentId, razorpay_signature: signature } = req.body || {};
+  try {
+    const { data: order, error } = await serviceClient.from("orders")
+      .select("id, payment_status, razorpay_order_id").eq("id", req.params.id).eq("user_id", req.user.id).maybeSingle();
+    if (error) return next(error);
+    if (!order) return res.status(404).json({ error: "Order not found." });
+    if (!order.razorpay_order_id || order.razorpay_order_id !== razorpayOrderId
+      || !verifyPaymentSignature({ orderId: razorpayOrderId, paymentId, signature }, razorpayConfig().keySecret)) {
+      return res.status(400).json({ error: "Payment could not be verified. If money was deducted, it will be matched automatically; otherwise please call us." });
+    }
+    const { error: updateError } = await serviceClient.from("orders")
+      .update({ payment_status: "paid", razorpay_payment_id: paymentId }).eq("id", order.id).in("payment_status", ["pending", "failed"]);
+    if (updateError) return next(updateError);
+    res.json({ ok: true, payment_status: "paid" });
+  } catch (error) { next(error); }
+});
+
+// Razorpay calls this when a payment is captured, so an order is still marked paid if the customer closes the tab.
+app.post("/api/payments/razorpay-webhook", requireDatabase, async (req, res, next) => {
+  const { webhookSecret } = razorpayConfig();
+  if (!verifyWebhookSignature(req.rawBody, req.get("x-razorpay-signature"), webhookSecret)) {
+    return res.status(400).json({ error: "Invalid signature." });
+  }
+  try {
+    const event = req.body?.event;
+    const payment = req.body?.payload?.payment?.entity;
+    if ((event === "payment.captured" || event === "order.paid") && payment?.order_id) {
+      const { error } = await serviceClient.from("orders")
+        .update({ payment_status: "paid", razorpay_payment_id: payment.id })
+        .eq("razorpay_order_id", payment.order_id).in("payment_status", ["pending", "failed"]);
+      if (error) return next(error);
+    }
+    res.json({ received: true });
   } catch (error) { next(error); }
 });
 
@@ -572,7 +643,9 @@ app.post("/api/account/products/:slug/review", requireDatabase, customer, async 
 });
 
 app.post("/api/account/orders", requireDatabase, customer, async (req, res, next) => {
-  const { items, shipping_address: shippingAddress } = req.body || {};
+  const { items, shipping_address: shippingAddress, payment_method: paymentMethod = "cod" } = req.body || {};
+  if (!["cod", "online"].includes(paymentMethod)) return res.status(400).json({ error: "payment_method must be cod or online." });
+  if (paymentMethod === "online" && !razorpayConfig().enabled) return res.status(503).json({ error: "Online payment is not available right now. Please choose cash on delivery." });
   if (!Array.isArray(items) || !items.length || items.length > 50) return res.status(400).json({ error: "Order must contain between 1 and 50 items." });
   const config = readStoreConfig();
   const address = validateDeliveryAddress(shippingAddress, config);
@@ -614,6 +687,18 @@ app.post("/api/account/orders", requireDatabase, customer, async (req, res, next
       notifyAdminNewOrder({ order: data, customer: { name: req.profile.full_name }, address: address.value, items: mailItems }),
       sendCustomerConfirmation({ order: data, to: req.user.email, address: address.value, items: mailItems }),
     ]);
+    if (paymentMethod === "online") {
+      // The order and its stock are already held; a failed payment start can be retried from the order page.
+      await serviceClient.from("orders").update({ payment_method: "online" }).eq("id", data.id);
+      Object.assign(data, { payment_method: "online" });
+      try {
+        const checkout = await startOnlinePayment(data);
+        return res.status(201).json({ item: data, payment: checkout, message: "Order placed. Complete the payment to confirm it." });
+      } catch (paymentError) {
+        console.error("Could not start Razorpay payment:", paymentError.message);
+        return res.status(201).json({ item: data, payment: null, message: "Order placed, but the payment could not be started. Open the order to pay again." });
+      }
+    }
     res.status(201).json({ item: data, message: "Order placed. Our team will call you to confirm delivery." });
   } catch (error) { next(error); }
 });
@@ -866,7 +951,7 @@ app.patch("/api/admin/orders/:id", requireDatabase, admin, async (req, res, next
     }
     if (adminNote !== undefined) {
       const { data, error } = await serviceClient.from("orders").update({ admin_note: adminNote.trim() || null })
-        .eq("id", req.params.id).select("id, order_number, status, payment_status, currency, total, admin_note").maybeSingle();
+        .eq("id", req.params.id).select("id, order_number, status, payment_status, payment_method, currency, total, admin_note").maybeSingle();
       if (error) {
         if (error.code === "42703" || error.code === "PGRST204") return res.status(503).json({ error: "Order notes are not set up. Run migration 202611300001_store_operations.sql in Supabase." });
         return next(error);
@@ -876,7 +961,7 @@ app.patch("/api/admin/orders/:id", requireDatabase, admin, async (req, res, next
     }
     if (paymentStatus !== undefined) {
       const { data, error } = await serviceClient.from("orders").update({ payment_status: paymentStatus })
-        .eq("id", req.params.id).select("id, order_number, status, payment_status, currency, total").maybeSingle();
+        .eq("id", req.params.id).select("id, order_number, status, payment_status, payment_method, currency, total").maybeSingle();
       if (error) return next(error);
       if (!data) return res.status(404).json({ error: "Order not found" });
       item = data;

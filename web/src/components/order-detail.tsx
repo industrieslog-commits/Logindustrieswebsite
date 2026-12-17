@@ -7,11 +7,12 @@ import { CheckCircle2, Home, MapPin, Package, Phone, XCircle } from "lucide-reac
 
 import { ProductPhoto } from "@/components/product-photo";
 import { getApiBaseUrl } from "@/lib/api-url";
+import { payForOrder, requestPaymentSession } from "@/lib/razorpay";
 import { getCustomerToken, getServerCustomerToken, subscribeToCustomerAuth } from "@/lib/auth-store";
 
 type OrderStatus = "pending" | "confirmed" | "processing" | "shipped" | "delivered" | "cancelled";
 type Order = {
-  id: string; order_number: string; status: OrderStatus; payment_status: string; subtotal: number; shipping_fee: number; total: number; created_at: string;
+  id: string; order_number: string; status: OrderStatus; payment_status: string; payment_method?: string; subtotal: number; shipping_fee: number; total: number; created_at: string;
   shipping_address: { phone?: string; address?: string; city?: string; postal_code?: string } | null;
   order_items: { id: string; product_name: string; product_image: string | null; quantity: number; unit_price: number; line_total: number }[];
 };
@@ -32,6 +33,8 @@ export function OrderDetail({ orderId }: { orderId: string }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [cancelling, setCancelling] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [paidNow, setPaidNow] = useState(useSearchParams().get("paid") === "1");
 
   useEffect(() => {
     if (!token) return;
@@ -48,6 +51,22 @@ export function OrderDetail({ orderId }: { orderId: string }) {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [token, orderId]);
+
+  async function payNow() {
+    if (!token || !order) return;
+    setPaying(true);
+    setError("");
+    try {
+      const session = await requestPaymentSession(order.id, token);
+      const outcome = await payForOrder(order.id, session, token, { contact: order.shipping_address?.phone });
+      if (outcome === "paid") { setPaidNow(true); setOrder({ ...order, payment_status: "paid" }); }
+      else setError(outcome === "failed" ? "The payment failed. You can try again." : "Payment was not completed. You can try again.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not start the payment.");
+    } finally {
+      setPaying(false);
+    }
+  }
 
   async function cancelOrder() {
     if (!token || !order) return;
@@ -126,7 +145,7 @@ export function OrderDetail({ orderId }: { orderId: string }) {
           <div className="flex justify-between text-slate-600"><dt>Items</dt><dd>₹{Number(order.subtotal).toLocaleString("en-IN")}</dd></div>
           <div className="flex justify-between text-slate-600"><dt>Home delivery</dt><dd>{Number(order.shipping_fee) ? `₹${Number(order.shipping_fee).toLocaleString("en-IN")}` : "Free"}</dd></div>
           <div className="flex justify-between text-base font-extrabold text-brand"><dt>Total</dt><dd>₹{Number(order.total).toLocaleString("en-IN")}</dd></div>
-          <div className="flex justify-between text-slate-600"><dt>Payment</dt><dd className="capitalize">{order.payment_status === "pending" ? "Pay on delivery / as confirmed by our team" : order.payment_status}</dd></div>
+          <div className="flex justify-between text-slate-600"><dt>Payment</dt><dd className="capitalize">{order.payment_status === "pending" ? (order.payment_method === "online" ? "Payment pending" : "Pay on delivery / as confirmed by our team") : order.payment_status}</dd></div>
         </dl>
       </section>
 
@@ -136,6 +155,13 @@ export function OrderDetail({ orderId }: { orderId: string }) {
         {address?.phone && <p className="mt-1 flex gap-2 text-sm text-slate-700"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />{address.phone}</p>}
       </section>
 
+      {paidNow && <p role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">Payment received. Thank you!</p>}
+      {order.payment_method === "online" && order.payment_status === "pending" && order.status !== "cancelled" && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
+          <p className="text-sm text-slate-700">Your payment of ₹{Number(order.total).toLocaleString("en-IN")} is pending.</p>
+          <button type="button" onClick={payNow} disabled={paying} className="inline-flex min-h-10 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-soft disabled:opacity-60">{paying ? "Opening payment..." : "Pay now"}</button>
+        </div>
+      )}
       {error && <p role="alert" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</p>}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

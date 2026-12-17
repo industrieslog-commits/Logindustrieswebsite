@@ -12,6 +12,7 @@ import { getCatalogProducts } from "@/lib/store-api";
 import { getApiBaseUrl } from "@/lib/api-url";
 import { ProductPhoto } from "@/components/product-photo";
 import { unavailableLabel } from "@/lib/availability";
+import { payForOrder, type PaymentSession } from "@/lib/razorpay";
 
 export function ShoppingCartPage() {
   const router = useRouter();
@@ -21,7 +22,8 @@ export function ShoppingCartPage() {
   const [address, setAddress] = useState({ phone: "", street: "", city: "", postalCode: "" });
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [storeConfig, setStoreConfig] = useState<{ minOrder: number; servicePinPrefixes: string[]; deliveryFee: number; freeDeliveryAbove: number }>({ minOrder: 0, servicePinPrefixes: [], deliveryFee: 0, freeDeliveryAbove: 0 });
+  const [storeConfig, setStoreConfig] = useState<{ minOrder: number; servicePinPrefixes: string[]; deliveryFee: number; freeDeliveryAbove: number; onlinePayment: boolean }>({ minOrder: 0, servicePinPrefixes: [], deliveryFee: 0, freeDeliveryAbove: 0, onlinePayment: false });
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "online">("cod");
 
   useEffect(() => {
     let active = true;
@@ -33,7 +35,7 @@ export function ShoppingCartPage() {
     let active = true;
     fetch(`${getApiBaseUrl()}/api/store-config`)
       .then((response) => (response.ok ? response.json() : null))
-      .then((body) => { if (active && body) setStoreConfig({ minOrder: Number(body.minOrder) || 0, servicePinPrefixes: Array.isArray(body.servicePinPrefixes) ? body.servicePinPrefixes : [], deliveryFee: Number(body.deliveryFee) || 0, freeDeliveryAbove: Number(body.freeDeliveryAbove) || 0 }); })
+      .then((body) => { if (active && body) setStoreConfig({ minOrder: Number(body.minOrder) || 0, servicePinPrefixes: Array.isArray(body.servicePinPrefixes) ? body.servicePinPrefixes : [], deliveryFee: Number(body.deliveryFee) || 0, freeDeliveryAbove: Number(body.freeDeliveryAbove) || 0, onlinePayment: body.onlinePayment === true }); })
       .catch(() => {});
     return () => { active = false; };
   }, []);
@@ -103,6 +105,7 @@ export function ShoppingCartPage() {
       setMessage("Request a price for items marked “Price on request” before placing this order.");
       return;
     }
+    const online = paymentMethod === "online" && storeConfig.onlinePayment;
     setSubmitting(true);
     try {
       const response = await fetch(`${getApiBaseUrl()}/api/account/orders`, {
@@ -111,12 +114,19 @@ export function ShoppingCartPage() {
         body: JSON.stringify({
           items: cartProducts.map(({ line, product }) => ({ product_id: product!.id, quantity: line.quantity, with_addon: Boolean(line.withAddon) })),
           shipping_address: { phone: address.phone.trim(), address: address.street.trim(), city: address.city.trim(), postal_code: address.postalCode.trim() },
+          payment_method: online ? "online" : "cod",
         }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not create order.");
+      // The order exists from here on, so the cart is cleared even if the payment is not completed.
       clearCart();
-      router.push(`/user/orders/${result.item.id}?placed=1`);
+      if (online && result.payment) {
+        const outcome = await payForOrder(result.item.id, result.payment as PaymentSession, token, { contact: address.phone.trim() }).catch(() => "failed" as const);
+        router.push(`/user/orders/${result.item.id}?placed=1${outcome === "paid" ? "&paid=1" : "&unpaid=1"}`);
+        return;
+      }
+      router.push(`/user/orders/${result.item.id}?placed=1${online ? "&unpaid=1" : ""}`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to place order. Try again.");
     } finally {
@@ -179,7 +189,7 @@ export function ShoppingCartPage() {
             )}
             <div className="mt-4 flex justify-between text-sm text-slate-600"><span>Home delivery</span>{deliveryFee > 0 ? <span className="font-semibold text-slate-900">₹{deliveryFee.toLocaleString("en-IN")}</span> : <span className="font-semibold text-emerald-700">Free</span>}</div>
             {deliveryFee > 0 && storeConfig.freeDeliveryAbove > 0 && <p className="mt-1 text-xs text-emerald-700">Add ₹{(storeConfig.freeDeliveryAbove - subtotal).toLocaleString("en-IN")} more for free delivery.</p>}
-            <p className="mt-2 text-xs leading-5 text-slate-500">Our team will call you to confirm delivery and payment. No online payment is taken.</p>
+            <p className="mt-2 text-xs leading-5 text-slate-500">Our team will call you to confirm delivery.</p>
             <div className="mt-5 border-t border-dashed border-slate-300 pt-4 text-base font-bold text-slate-950">Total amount <span className="float-right">₹{(subtotal + deliveryFee).toLocaleString("en-IN")}</span></div>
 
             <form onSubmit={submitOrder} className="mt-6 space-y-4 border-t border-slate-200 pt-5">
@@ -190,8 +200,19 @@ export function ShoppingCartPage() {
                 <label className="block text-xs font-medium text-slate-600">City<input required value={address.city} onChange={(event) => setAddress((current) => ({ ...current, city: event.target.value }))} autoComplete="address-level2" className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" /></label>
                 <label className="block text-xs font-medium text-slate-600">PIN code<input required inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} title="6-digit PIN code" value={address.postalCode} onChange={(event) => setAddress((current) => ({ ...current, postalCode: event.target.value }))} autoComplete="postal-code" className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-200 sm:text-sm" /></label>
               </div>
+              {storeConfig.onlinePayment && (
+                <fieldset className="space-y-2">
+                  <legend className="text-sm font-bold text-slate-900">Payment method</legend>
+                  {([["online", "Pay online", "UPI, cards, netbanking, wallets"], ["cod", "Cash on delivery", "Pay when your order arrives"]] as const).map(([value, label, hint]) => (
+                    <label key={value} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition ${paymentMethod === value ? "border-blue-700 bg-blue-50" : "border-slate-300 hover:bg-slate-50"}`}>
+                      <input type="radio" name="payment-method" value={value} checked={paymentMethod === value} onChange={() => setPaymentMethod(value)} className="mt-1 accent-blue-800" />
+                      <span><span className="block font-semibold text-slate-900">{label}</span><span className="block text-xs text-slate-500">{hint}</span></span>
+                    </label>
+                  ))}
+                </fieldset>
+              )}
               {token ? (
-                <button type="submit" disabled={submitting || !cartProducts.length || quoteItems.length > 0 || stockProblems.length > 0 || belowMinimum} className="min-h-12 w-full rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-soft disabled:opacity-50">{submitting ? "Submitting order..." : quoteItems.length ? "Price confirmation required" : stockProblems.length ? "Adjust quantities to continue" : belowMinimum ? `Minimum order ₹${storeConfig.minOrder.toLocaleString("en-IN")}` : "Place order · home delivery"}</button>
+                <button type="submit" disabled={submitting || !cartProducts.length || quoteItems.length > 0 || stockProblems.length > 0 || belowMinimum} className="min-h-12 w-full rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-soft disabled:opacity-50">{submitting ? (paymentMethod === "online" && storeConfig.onlinePayment ? "Starting payment..." : "Submitting order...") : quoteItems.length ? "Price confirmation required" : stockProblems.length ? "Adjust quantities to continue" : belowMinimum ? `Minimum order ₹${storeConfig.minOrder.toLocaleString("en-IN")}` : paymentMethod === "online" && storeConfig.onlinePayment ? `Pay ₹${(subtotal + deliveryFee).toLocaleString("en-IN")} online` : "Place order · home delivery"}</button>
               ) : (
                 <Link href="/user?next=/cart" className="flex min-h-12 items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-soft">Sign in to place order</Link>
               )}

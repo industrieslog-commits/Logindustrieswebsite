@@ -247,3 +247,12 @@ alter table public.product_reviews drop constraint if exists product_reviews_has
 alter table public.product_reviews add constraint product_reviews_has_author
   check ((user_id is not null and order_item_id is not null) or reviewer_name is not null);
 notify pgrst, 'reload schema';
+
+-- ===== 202612170001_razorpay_payments.sql =====
+alter table public.orders add column if not exists payment_method text not null default 'cod';
+alter table public.orders drop constraint if exists orders_payment_method_check;
+alter table public.orders add constraint orders_payment_method_check check (payment_method in ('cod', 'online'));
+alter table public.orders add column if not exists razorpay_order_id text;
+alter table public.orders add column if not exists razorpay_payment_id text;
+create unique index if not exists orders_razorpay_order_id_key on public.orders(razorpay_order_id) where razorpay_order_id is not null;
+notify pgrst, 'reload schema';
