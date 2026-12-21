@@ -1008,7 +1008,7 @@ app.post("/api/admin/categories", requireDatabase, admin, async (req, res, next)
   const validated = validateCategory(req.body);
   if (validated.error) return res.status(400).json({ error: validated.error });
   try {
-    const { data, error } = await serviceClient.from("categories").insert(validated.value).select("slug, name, image_url, sort_order").single();
+    const { data, error } = await serviceClient.from("categories").insert({ image_url: "", ...validated.value }).select("slug, name, image_url, sort_order").single();
     if (error) return next(error);
     res.status(201).json({ item: data });
   } catch (error) { next(error); }

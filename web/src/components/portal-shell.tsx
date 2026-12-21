@@ -19,7 +19,8 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const isAdmin = pathname.startsWith("/admin");
   const isAdminLogin = pathname === "/admin/login";
-  const signedInAdmin = useSyncExternalStore(subscribeToAdminAuth, hasAdminSession, () => false);
+  // null until the browser session has been read, so a refresh is not mistaken for being signed out.
+  const signedInAdmin = useSyncExternalStore<boolean | null>(subscribeToAdminAuth, hasAdminSession, () => null);
 
   useEffect(() => {
     const stopCustomer = startCustomerSessionKeeper();
@@ -28,7 +29,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!isAdmin) return;
+    if (!isAdmin || signedInAdmin === null) return;
     if (!signedInAdmin && !isAdminLogin) {
       router.replace("/admin/login");
     } else if (signedInAdmin && isAdminLogin) {

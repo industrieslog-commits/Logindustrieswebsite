@@ -154,7 +154,7 @@ export function AdminOrderManager() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950">Home delivery orders</h2>
-            <p className="mt-0.5 text-sm text-slate-500">Payment is collected by the team at delivery or confirmed separately.</p>
+            <p className="mt-0.5 text-sm text-slate-500">Online orders show Paid once the payment succeeds. Collect payment on delivery for COD orders.</p>
           </div>
           <label className="relative block w-full sm:w-72">
             <span className="sr-only">Search orders</span>
