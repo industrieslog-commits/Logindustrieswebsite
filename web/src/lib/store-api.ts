@@ -102,6 +102,20 @@ export async function getCatalogProducts(query: CatalogQuery = {}): Promise<Prod
   }
 }
 
+export type VerifiedReview = { rating: number; title: string; body: string; customer_name: string; created_at: string };
+
+// Reviews from customers who bought the product. Only these are sent to Google; admin-added ones are left out.
+export async function getVerifiedReviews(slug: string): Promise<VerifiedReview[]> {
+  try {
+    const response = await fetch(`${getApiBaseUrl()}/api/products/${encodeURIComponent(slug)}/reviews`, { next: { revalidate: 60, tags: ["catalog"] } });
+    if (!response.ok) return [];
+    const result = (await response.json()) as { items?: (VerifiedReview & { verified_purchase?: boolean })[] };
+    return Array.isArray(result.items) ? result.items.filter((review) => review.verified_purchase === true) : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function getCatalogProduct(slug: string): Promise<Product | null> {
   const apiBaseUrl = getApiBaseUrl();
   try {

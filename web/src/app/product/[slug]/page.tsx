@@ -19,7 +19,7 @@ import { StickyBuyBar } from "@/components/sticky-buy-bar";
 import { unavailableLabel } from "@/lib/availability";
 import { parseDescription, plainDescription } from "@/lib/description";
 import { canonicalMetadata } from "@/lib/seo";
-import { getCatalogProduct, getCatalogProducts } from "@/lib/store-api";
+import { getCatalogProduct, getCatalogProducts, getVerifiedReviews } from "@/lib/store-api";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -49,6 +49,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const relatedProducts = categoryProducts.filter((item) => item.id !== product.id).slice(0, 4);
 
   const image = product.images?.[0] || product.image;
+  const reviews = await getVerifiedReviews(product.slug);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -57,6 +58,17 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     image: image || undefined,
     category: product.category,
     brand: { "@type": "Brand", name: "LOG Industries" },
+    ...(reviews.length ? {
+      aggregateRating: { "@type": "AggregateRating", ratingValue: Math.round((reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length) * 10) / 10, reviewCount: reviews.length, bestRating: 5, worstRating: 1 },
+      review: reviews.slice(0, 5).map((review) => ({
+        "@type": "Review",
+        name: review.title,
+        reviewBody: review.body,
+        datePublished: review.created_at.slice(0, 10),
+        author: { "@type": "Person", name: review.customer_name },
+        reviewRating: { "@type": "Rating", ratingValue: review.rating, bestRating: 5, worstRating: 1 },
+      })),
+    } : {}),
     ...(product.price != null ? { offers: { "@type": "Offer", priceCurrency: "INR", price: product.price, availability: product.availability === "coming_soon" ? "https://schema.org/PreOrder" : unavailableLabel(product) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock", url: `https://www.logindustries.com/product/${product.slug}` } } : {}),
   };
 
