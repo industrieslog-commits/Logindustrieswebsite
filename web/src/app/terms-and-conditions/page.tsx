@@ -20,8 +20,8 @@ export default function TermsAndConditionsPage() {
         {
           title: "Orders, payment, and delivery",
           paragraphs: [
-            "Submitting an order or enquiry through the store is not by itself confirmation of availability, dispatch, or delivery timing. Our team will confirm order details, shipping, and payment arrangements separately.",
-            "The store currently does not collect online payment. Do not treat an order as confirmed until you receive confirmation from LOG Industries.",
+            "Submitting an order or enquiry through the store is not by itself confirmation of availability, dispatch, or delivery timing. You can pay online through Razorpay or choose Cash on Delivery. We will contact you if there is any problem with availability or delivery.",
+            "If an online payment is not completed, the order stays unpaid and may be cancelled. If we cannot fulfil a paid order, we refund the amount.",
           ],
         },
         {

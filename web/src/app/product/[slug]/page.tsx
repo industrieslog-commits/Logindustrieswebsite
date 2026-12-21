@@ -136,8 +136,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div className="mt-4 flex gap-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3.5">
               <PhoneCall className="mt-0.5 h-4 w-4 shrink-0 text-blue-800" />
               <div className="text-xs leading-5 text-slate-600">
-                <p className="text-sm font-semibold text-slate-900">We confirm every order by phone</p>
-                Our team calls to confirm delivery and payment. No online payment is taken at checkout. <Link href="/shipping-policy" className="font-semibold text-blue-800 hover:underline">Read Policy</Link>
+                <p className="text-sm font-semibold text-slate-900">Secure online payment or Cash on Delivery</p>
+                Pay by UPI, card, netbanking or wallet through Razorpay, or pay when your order arrives. <Link href="/shipping-policy" className="font-semibold text-blue-800 hover:underline">Read Policy</Link>
               </div>
             </div>
 

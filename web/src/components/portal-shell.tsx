@@ -91,7 +91,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       <div id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</div>
       {!hideReviews && <GoogleReviewsSection />}
       <SiteFooter />
-      <FloatingContactActions raised={pathname.startsWith("/product/")} />
+      <FloatingContactActions raised={pathname.startsWith("/product/")} hideOnMobile={hideReviews} />
     </div>
   );
 }

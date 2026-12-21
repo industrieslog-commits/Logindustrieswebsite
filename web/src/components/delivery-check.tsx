@@ -36,7 +36,7 @@ export function DeliveryCheck() {
           <input id="delivery-pin" inputMode="numeric" maxLength={6} value={pin} onChange={(event) => { setPin(event.target.value.replace(/\D/g, "")); setResult(null); }} placeholder="Enter delivery PIN code" className="min-w-0 flex-1 bg-transparent py-1 text-sm outline-none placeholder:text-slate-400" />
           <button type="submit" className="text-sm font-bold text-blue-700 hover:text-blue-900">Check</button>
         </form>
-        {result === "ok" && <p role="status" className="mt-2 text-sm font-semibold text-emerald-700">Home delivery is available to {pin}. Our team will call to confirm.</p>}
+        {result === "ok" && <p role="status" className="mt-2 text-sm font-semibold text-emerald-700">Home delivery is available to {pin}.</p>}
         {result === "no" && <p role="status" className="mt-2 text-sm font-semibold text-rose-700">We do not deliver to {pin} yet. Call +91 99102 52510 and we will try to help.</p>}
         {result === "invalid" && <p role="status" className="mt-2 text-sm font-semibold text-rose-700">Enter a valid 6-digit PIN code.</p>}
         {result === null && <p className="mt-2 text-xs text-slate-500">Free or paid delivery is shown at checkout.</p>}

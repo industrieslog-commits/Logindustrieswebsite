@@ -77,9 +77,9 @@ export function SiteFooter() {
   );
 }
 
-export function FloatingContactActions({ raised = false }: { raised?: boolean }) {
+export function FloatingContactActions({ raised = false, hideOnMobile = false }: { raised?: boolean; hideOnMobile?: boolean }) {
   return (
-    <div className={`fixed right-4 z-40 ${raised ? "bottom-24 sm:bottom-24 lg:bottom-8" : "bottom-4 sm:bottom-8"} flex flex-col gap-3 sm:right-8`}>
+    <div className={`fixed right-4 z-40 ${raised ? "bottom-24 sm:bottom-24 lg:bottom-8" : "bottom-4 sm:bottom-8"} ${hideOnMobile ? "hidden sm:flex" : "flex"} flex-col gap-3 sm:right-8`}>
       <a
         href="tel:+919910252510"
         aria-label="Call LOG Industries at +91 99102 52510"

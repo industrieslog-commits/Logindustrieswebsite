@@ -580,7 +580,7 @@ app.post("/api/account/orders/:id/cancel", requireDatabase, customer, async (req
   const reason = typeof req.body?.reason === "string" ? req.body.reason.trim().slice(0, 300) : "";
   try {
     const { data: order, error: lookupError } = await serviceClient.from("orders")
-      .select("id, order_number, status, total").eq("id", req.params.id).eq("user_id", req.user.id).maybeSingle();
+      .select("id, order_number, status, total, payment_status").eq("id", req.params.id).eq("user_id", req.user.id).maybeSingle();
     if (lookupError) return next(lookupError);
     if (!order) return res.status(404).json({ error: "Order not found." });
     if (!customerCancellable.has(order.status)) {
@@ -593,7 +593,7 @@ app.post("/api/account/orders/:id/cancel", requireDatabase, customer, async (req
     await sendMail({
       to: process.env.ADMIN_NOTIFY_EMAIL || "industrieslog@gmail.com",
       subject: `Order ${order.order_number} cancelled by customer`,
-      text: `${req.profile.full_name || "A customer"} cancelled order ${order.order_number}.\nReason: ${reason || "not given"}\nStock has been returned.`,
+      text: `${req.profile.full_name || "A customer"} cancelled order ${order.order_number}.\nReason: ${reason || "not given"}\nStock has been returned.${order.payment_status === "paid" ? `\n\nREFUND NEEDED: this order was paid online (Rs ${order.total}). Refund it from the Razorpay Dashboard, then mark it refunded in admin.` : ""}`,
     });
     res.json({ item: data });
   } catch (error) { next(error); }
@@ -683,6 +683,7 @@ app.post("/api/account/orders", requireDatabase, customer, async (req, res, next
     await serviceClient.from("profiles").update({ phone: address.value.phone, shipping_address: { address: address.value.address, city: address.value.city, postal_code: address.value.postal_code } }).eq("id", req.user.id);
     const { data: lines } = await serviceClient.from("order_items").select("product_name, quantity").eq("order_id", data.id);
     const mailItems = (lines || []).map((line) => ({ name: line.product_name, quantity: line.quantity }));
+    data.payment_method = paymentMethod;
     await Promise.allSettled([
       notifyAdminNewOrder({ order: data, customer: { name: req.profile.full_name }, address: address.value, items: mailItems }),
       sendCustomerConfirmation({ order: data, to: req.user.email, address: address.value, items: mailItems }),
@@ -699,7 +700,7 @@ app.post("/api/account/orders", requireDatabase, customer, async (req, res, next
         return res.status(201).json({ item: data, payment: null, message: "Order placed, but the payment could not be started. Open the order to pay again." });
       }
     }
-    res.status(201).json({ item: data, message: "Order placed. Our team will call you to confirm delivery." });
+    res.status(201).json({ item: data, message: "Order placed. Pay when it is delivered." });
   } catch (error) { next(error); }
 });
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CheckCircle2, Headphones, MapPin, MessageCircle, PackageSearch, PhoneCall, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, CheckCircle2, Headphones, MapPin, MessageCircle, PackageSearch, PhoneCall, ShieldCheck, Truck } from "lucide-react";
 
 import { ProductPhoto } from "@/components/product-photo";
 import { Reveal } from "@/components/reveal";
@@ -12,13 +12,13 @@ export const metadata = { ...canonicalMetadata(publicRoutes.about), title: "Abou
 const values = [
   { icon: PackageSearch, title: "Clear Product Information", body: "Every product shows its photos, listed price and details before you decide." },
   { icon: Truck, title: "Home Delivery", body: "Order online and have it delivered to your door in our service area." },
-  { icon: PhoneCall, title: "Confirmed by Phone", body: "Our team calls to confirm each order, so you know exactly what is coming." },
+  { icon: ShieldCheck, title: "Secure Payment", body: "Pay online by UPI, card or netbanking, or choose Cash on Delivery." },
   { icon: Headphones, title: "Support You Can Reach", body: "Call, WhatsApp or email us for product questions and after-sales help." },
 ];
 
 const commitments = [
   "Show product photos and prices clearly",
-  "Confirm every order with a phone call",
+  "Offer secure online payment and Cash on Delivery",
   "Deliver to your home across our service area",
   "Stay reachable by call, WhatsApp and email",
 ];
@@ -26,8 +26,8 @@ const commitments = [
 const steps = [
   { label: "Step 1", title: "Browse", body: "Look through water controllers, smart locks, sanitizer dispensers and door closers." },
   { label: "Step 2", title: "Add to cart", body: "Pick the quantity and any optional add-on, then go to your cart." },
-  { label: "Step 3", title: "Place your order", body: "Sign in, enter your delivery details and place the order." },
-  { label: "Step 4", title: "We call to confirm", body: "Our team phones you to confirm delivery and payment. No online payment is taken." },
+  { label: "Step 3", title: "Enter delivery details", body: "Sign in and add your mobile number and delivery address." },
+  { label: "Step 4", title: "Pay your way", body: "Pay online by UPI, card, netbanking or wallet, or choose Cash on Delivery." },
   { label: "Step 5", title: "Delivered to you", body: "Your order is delivered to your address, and our team stays available for support." },
 ];
 

@@ -189,7 +189,7 @@ export function ShoppingCartPage() {
             )}
             <div className="mt-4 flex justify-between text-sm text-slate-600"><span>Home delivery</span>{deliveryFee > 0 ? <span className="font-semibold text-slate-900">₹{deliveryFee.toLocaleString("en-IN")}</span> : <span className="font-semibold text-emerald-700">Free</span>}</div>
             {deliveryFee > 0 && storeConfig.freeDeliveryAbove > 0 && <p className="mt-1 text-xs text-emerald-700">Add ₹{(storeConfig.freeDeliveryAbove - subtotal).toLocaleString("en-IN")} more for free delivery.</p>}
-            <p className="mt-2 text-xs leading-5 text-slate-500">Our team will call you to confirm delivery.</p>
+            <p className="mt-2 text-xs leading-5 text-slate-500">{storeConfig.onlinePayment ? "Pay online securely or choose Cash on Delivery." : "Pay with Cash on Delivery."}</p>
             <div className="mt-5 border-t border-dashed border-slate-300 pt-4 text-base font-bold text-slate-950">Total amount <span className="float-right">₹{(subtotal + deliveryFee).toLocaleString("en-IN")}</span></div>
 
             <form onSubmit={submitOrder} className="mt-6 space-y-4 border-t border-slate-200 pt-5">
@@ -221,7 +221,7 @@ export function ShoppingCartPage() {
           </aside>
         </div>
       )}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 px-4 sm:px-0">
         <Link href="/products" className="text-sm font-semibold text-slate-700 underline underline-offset-4 hover:text-blue-900">Continue shopping</Link>
         {lines.length > 0 && <button type="button" onClick={clearCart} className="text-sm text-slate-500 underline underline-offset-4 hover:text-red-700">Clear cart</button>}
       </div>

@@ -48,11 +48,17 @@ function orderLines(order, items) {
   return items.map((item) => `${item.name} × ${item.quantity}`).join("\n");
 }
 
+// The new-order email goes out before an online payment completes, so say so.
+function paymentLabel(order) {
+  return order.payment_method === "online" ? "Online (check it shows Paid in admin before dispatch)" : "Cash on delivery";
+}
+
 function notifyAdminNewOrder({ order, customer, address, items }) {
   const addressText = [address.address, address.city, address.postal_code].filter(Boolean).join(", ");
   const text = [
     `New home delivery order ${order.order_number}`,
     `Total: ${money(order.total)}`,
+    `Payment: ${paymentLabel(order)}`,
     "",
     `Customer: ${customer.name || "Customer"}`,
     `Phone: ${address.phone}`,
@@ -62,7 +68,7 @@ function notifyAdminNewOrder({ order, customer, address, items }) {
     "",
     `Manage it: ${siteUrl()}/admin/orders`,
   ].join("\n");
-  const html = `<h2>New order ${escapeHtml(order.order_number)}</h2><p><strong>Total ${escapeHtml(money(order.total))}</strong> · Home delivery</p>
+  const html = `<h2>New order ${escapeHtml(order.order_number)}</h2><p><strong>Total ${escapeHtml(money(order.total))}</strong> · Home delivery<br>Payment: ${paymentLabel(order)}</p>
 <p>${escapeHtml(customer.name || "Customer")}<br>📞 <a href="tel:${escapeHtml(address.phone)}">${escapeHtml(address.phone)}</a><br>${escapeHtml(addressText)}</p>
 <ul>${items.map((item) => `<li>${escapeHtml(item.name)} × ${item.quantity}</li>`).join("")}</ul>
 <p><a href="${siteUrl()}/admin/orders">Open orders in admin</a></p>`;
@@ -79,7 +85,7 @@ function sendCustomerConfirmation({ order, to, address, items }) {
     `Order value: ${money(order.total)} (home delivery)`,
     `Delivery address: ${addressText}`,
     "",
-    "Our team will call you to confirm delivery and payment. You can follow the order here:",
+    "You can follow your order and its payment status here:",
     `${siteUrl()}/user/orders/${order.id}`,
     "",
     "LOG Industries · +91 99102 52510",
@@ -87,7 +93,6 @@ function sendCustomerConfirmation({ order, to, address, items }) {
   const html = `<h2>Thank you for your order ${escapeHtml(order.order_number)}</h2>
 <ul>${items.map((item) => `<li>${escapeHtml(item.name)} × ${item.quantity}</li>`).join("")}</ul>
 <p>Order value: <strong>${escapeHtml(money(order.total))}</strong> (home delivery)<br>Delivery address: ${escapeHtml(addressText)}</p>
-<p>Our team will call you to confirm delivery and payment.</p>
 <p><a href="${siteUrl()}/user/orders/${order.id}">Track your order</a></p><p>LOG Industries · +91 99102 52510</p>`;
   return sendMail({ to, subject: `Order ${order.order_number} received`, text, html, replyTo: adminEmail() });
 }

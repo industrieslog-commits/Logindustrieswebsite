@@ -12,7 +12,7 @@ import { PasswordInput } from "@/components/password-input";
 
 type AccountSection = "profile" | "orders" | "addresses" | "reviews";
 type Profile = { fullName: string; email: string; phone: string; address: string; city: string; postalCode: string };
-type Order = { id: string; order_number: string; status: string; payment_status: string; total: number; created_at: string };
+type Order = { id: string; order_number: string; status: string; payment_status: string; payment_method?: string; total: number; created_at: string };
 type AccountReview = {
   id: string;
   rating: number;
@@ -266,7 +266,7 @@ export function CustomerAccount() {
               {orders.length ? <div className="divide-y divide-slate-200 border-y border-slate-200">
                 {orders.map((order) => <Link key={order.id} href={`/user/orders/${order.id}`} className="flex flex-wrap items-center justify-between gap-4 py-4 transition hover:bg-slate-50">
                   <div><p className="font-semibold text-slate-900">{order.order_number}</p><p className="text-sm text-slate-500">{new Date(order.created_at).toLocaleDateString("en-IN")}</p></div>
-                  <div className="text-right"><p className="font-bold text-slate-900">₹{Number(order.total).toLocaleString("en-IN")}</p><p className="text-xs font-semibold uppercase text-slate-600">{order.status} · payment {order.payment_status}</p><p className="mt-1 text-xs font-semibold text-blue-800">View details →</p></div>
+                  <div className="text-right"><p className="font-bold text-slate-900">₹{Number(order.total).toLocaleString("en-IN")}</p><p className="text-xs font-semibold uppercase text-slate-600">{order.status} · {order.payment_status !== "pending" ? order.payment_status : order.status === "cancelled" ? "not charged" : order.payment_method === "online" ? "payment pending" : "cash on delivery"}</p><p className="mt-1 text-xs font-semibold text-blue-800">View details →</p></div>
                 </Link>)}
               </div> : <div className="border border-dashed border-slate-300 bg-slate-50 px-6 py-12 text-center"><PackageCheck className="mx-auto h-8 w-8 text-slate-400" /><h3 className="mt-4 text-base font-semibold text-slate-900">No orders yet</h3><p className="mt-2 text-sm leading-6 text-slate-600">Orders placed through this account will appear here.</p><Link href="/products" className="mt-6 inline-flex min-h-10 items-center bg-brand px-4 text-sm font-semibold text-white">Browse products</Link></div>}
             </div>

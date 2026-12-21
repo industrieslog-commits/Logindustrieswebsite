@@ -13,13 +13,13 @@ export default function ShippingPolicyPage() {
   return (
     <InfoPage
       title="Shipping Policy"
-      intro="Our team will confirm order details, shipping, and payment arrangements separately."
+      intro="How orders, payment and home delivery work at LOG Industries."
       sections={[
         {
           title: "Order and delivery confirmation",
           paragraphs: [
             "Submitting an order or enquiry through the store is not by itself confirmation of availability, dispatch, or delivery timing.",
-            "Our team will confirm order details, shipping, and payment arrangements separately.",
+            "You can pay online or choose Cash on Delivery. We will contact you if there is any problem with availability or delivery.",
           ],
         },
       ]}

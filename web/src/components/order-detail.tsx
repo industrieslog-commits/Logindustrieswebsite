@@ -106,7 +106,7 @@ export function OrderDetail({ orderId }: { orderId: string }) {
       {justPlaced && !cancelled && (
         <div role="status" className="mb-6 flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" />
-          <div><h2 className="font-bold text-emerald-900">Thank you! Your order is placed.</h2><p className="mt-1 text-sm leading-6 text-emerald-800">Our team will call you on {address?.phone || "your number"} to confirm delivery and payment. We&apos;ve also emailed you the details.</p></div>
+          <div><h2 className="font-bold text-emerald-900">Thank you! Your order is placed.</h2><p className="mt-1 text-sm leading-6 text-emerald-800">{order.payment_status === "paid" ? "Your payment is received and we are preparing your order." : order.payment_method === "online" ? "Complete the payment to confirm your order." : "Keep the amount ready to pay on delivery."} We&apos;ve also emailed you the details.</p></div>
         </div>
       )}
 
@@ -145,7 +145,7 @@ export function OrderDetail({ orderId }: { orderId: string }) {
           <div className="flex justify-between text-slate-600"><dt>Items</dt><dd>₹{Number(order.subtotal).toLocaleString("en-IN")}</dd></div>
           <div className="flex justify-between text-slate-600"><dt>Home delivery</dt><dd>{Number(order.shipping_fee) ? `₹${Number(order.shipping_fee).toLocaleString("en-IN")}` : "Free"}</dd></div>
           <div className="flex justify-between text-base font-extrabold text-brand"><dt>Total</dt><dd>₹{Number(order.total).toLocaleString("en-IN")}</dd></div>
-          <div className="flex justify-between text-slate-600"><dt>Payment</dt><dd className="capitalize">{order.payment_status === "pending" ? (order.payment_method === "online" ? "Payment pending" : "Pay on delivery / as confirmed by our team") : order.payment_status}</dd></div>
+          <div className="flex justify-between text-slate-600"><dt>Payment</dt><dd className="capitalize">{order.payment_status === "pending" ? (order.status === "cancelled" ? "Not charged" : order.payment_method === "online" ? "Payment pending" : "Cash on delivery") : order.payment_status}</dd></div>
         </dl>
       </section>
 
@@ -155,7 +155,8 @@ export function OrderDetail({ orderId }: { orderId: string }) {
         {address?.phone && <p className="mt-1 flex gap-2 text-sm text-slate-700"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />{address.phone}</p>}
       </section>
 
-      {paidNow && <p role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">Payment received. Thank you!</p>}
+      {cancelled && order.payment_status === "paid" && <p role="status" className="mt-6 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-slate-700">This order was paid online. Your refund of ₹{Number(order.total).toLocaleString("en-IN")} will be processed by our team.</p>}
+      {paidNow && !cancelled && <p role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">Payment received. Thank you!</p>}
       {order.payment_method === "online" && order.payment_status === "pending" && order.status !== "cancelled" && (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
           <p className="text-sm text-slate-700">Your payment of ₹{Number(order.total).toLocaleString("en-IN")} is pending.</p>

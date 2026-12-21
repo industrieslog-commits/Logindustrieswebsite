@@ -1,8 +1,8 @@
-import { Headphones, PhoneCall, Truck, Wrench } from "lucide-react";
+import { Headphones, ShieldCheck, Truck, Wrench } from "lucide-react";
 
 const messages = [
   { icon: Truck, text: "Home delivery available" },
-  { icon: PhoneCall, text: "Every order is confirmed by a phone call" },
+  { icon: ShieldCheck, text: "Pay online or Cash on Delivery" },
   { icon: Wrench, text: "Smart hardware from Raja Engineering Works, New Delhi" },
   { icon: Headphones, text: "Call or WhatsApp +91 99102 52540" },
 ];
@@ -13,7 +13,7 @@ export function AnnouncementBar() {
   const loop = [...messages, ...messages, ...messages, ...messages];
   return (
     <div className="marquee overflow-hidden bg-brand text-white" role="region" aria-label="Store announcements">
-      <p className="px-4 py-2 text-center text-xs font-medium text-cyan-50 sm:hidden">Home delivery · Orders confirmed by phone</p>
+      <p className="px-4 py-2 text-center text-xs font-medium text-cyan-50 sm:hidden">Home delivery · Pay online or on delivery</p>
       <div className="marquee-track hidden w-max items-center py-2 text-xs font-medium sm:flex">
         {loop.map(({ icon: Icon, text }, index) => (
           <span key={index} aria-hidden={index >= messages.length} className="flex shrink-0 items-center gap-2 px-8 text-cyan-50">

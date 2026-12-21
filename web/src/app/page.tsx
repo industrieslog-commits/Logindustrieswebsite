@@ -17,7 +17,7 @@ const heroChips = [
   { icon: ShieldCheck, label: "Product support" },
 ];
 
-const orderSteps = ["Choose a product", "Check the details", "Call or WhatsApp to confirm", "Get delivery and support"];
+const orderSteps = ["Choose a product", "Add to cart", "Pay online or Cash on Delivery", "Get it delivered to your door"];
 
 const organizationId = `${BASE_URL}/#organization`;
 
@@ -175,7 +175,7 @@ export default async function HomePage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-800">About us</p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">Practical hardware for homes and businesses</h2>
             <p className="mt-5 text-base leading-7 text-slate-600">LOG Industries is a unit of Raja Engineering Works in New Delhi. We supply automatic water controllers, sanitizer dispensers, smart lock controllers, and hydraulic door closers for homes, offices, shops, and public spaces.</p>
-            <p className="mt-4 text-base leading-7 text-slate-600">Browse product details, photos, and listed prices, then order for home delivery. Our team calls to confirm every order.</p>
+            <p className="mt-4 text-base leading-7 text-slate-600">Browse product details, photos, and listed prices, then order online for home delivery. Pay by UPI, card, netbanking or Cash on Delivery.</p>
             <dl className="mt-8 grid grid-cols-3 gap-4 text-center">
               {[
                 { value: String(categories.length), label: "Product ranges" },
@@ -197,7 +197,7 @@ export default async function HomePage() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl bg-brand px-6 py-10 text-white sm:px-10 md:flex-row md:items-center">
           <div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight sm:text-4xl">Not sure which product fits?</h2>
-            <p className="mt-2 max-w-xl text-base leading-7 text-cyan-50/90">Tell us about your tank, door or space. Our team will suggest the right product and confirm your order by phone.</p>
+            <p className="mt-2 max-w-xl text-base leading-7 text-cyan-50/90">Tell us about your tank, door or space. Our team will help you choose the right product.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a href="tel:+919910252510" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-brand transition hover:bg-cyan-50"><PhoneCall className="h-4 w-4" />Call +91 99102 52510</a>
