@@ -11,6 +11,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { ProductReviews } from "@/components/product-reviews";
 import { ProductVideo } from "@/components/product-video";
 import { PurchaseActions } from "@/components/purchase-actions";
+import { SmartlockApp } from "@/components/smartlock-app";
 import { ShortDescription } from "@/components/short-description";
 import { DeliveryCheck } from "@/components/delivery-check";
 import { ProductRating } from "@/components/product-rating";
@@ -147,6 +148,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
         {product.description?.trim() && <ProductSection title="Product Description"><div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><ProductDescription description={product.description} /></div></ProductSection>}
         {!!product.faqs?.length && <ProductSection title="Questions & Answers"><div className="rounded-2xl border border-slate-200 bg-white px-5 py-2 sm:px-6"><ProductFaqs faqs={product.faqs} /></div></ProductSection>}
+        {product.categorySlug === "smartphones-security-lock" && <SmartlockApp />}
         {product.videoId && <ProductSection title="Product Video"><ProductVideo videoId={product.videoId} name={product.name} /></ProductSection>}
 
         <ProductReviews slug={product.slug} productName={product.name} />
